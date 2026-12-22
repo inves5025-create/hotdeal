@@ -41,6 +41,7 @@
   .chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;min-height:40px;font-size:14px;font-weight:600;cursor:pointer}
   .chip[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
   .chip .n{opacity:.75;font-weight:500;margin-left:3px}
+  #note strong{display:block;margin-top:4px;color:var(--ink)}
   #note{font-size:13px;color:var(--sub);padding:10px 16px 0;max-width:720px;margin:0 auto}
   main{padding:10px 12px;display:grid;gap:10px;max-width:720px;margin:0 auto}
   .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:12px;color:inherit;text-decoration:none}
@@ -145,10 +146,11 @@
 <script>
 // 방문자에게는 앞의 세 탭만, 관리자 화면에는 확인용 탭도 보인다
 const TABS = [
-  {key:"coupang",  label:"🟠 쿠팡 핫딜",   note:"지금 살 만한 쿠팡 특가만 골랐습니다."},
+  {key:"coupang",  label:"⚡ 실시간 핫딜", note:"지금 살 만한 특가만 골랐습니다."},
   {key:"picks",    label:"🏆 쿠팡 베스트", note:"쿠팡에서 잘 팔리는 인기 식품만 추렸습니다."},
   {key:"tossbest", label:"🔥 토스 베스트", note:"토스쇼핑 인기 식품입니다. 과일은 직접 테스트해 보니 가격이 저렴해도 품질이 안 좋아서 싹 뺐습니다. 가격은 앱에서 바로 확인하실 수 있습니다."},
 ];
+const CAUTION = "✔️ 인기 딜은 빠르게 품절되거나 가격이 올라갈 수 있어요!";
 const ADMIN_TABS = [
   {key:"verified",   label:"✅ 검증 완료", note:"판매 페이지에서 가격을 직접 확인한 특가만 모았습니다."},
   {key:"unverified", label:"🔎 확인 전", note:"아직 가격을 확인하지 않은 상품입니다. 품절이거나 가격이 올랐을 수 있습니다."},
@@ -171,7 +173,7 @@ const REPO  = location.pathname.split("/").filter(Boolean)[0] || "hotdeal";
 let admin = location.hash==="#admin", token = "";
 try { localStorage.removeItem("hd_admin"); token = localStorage.getItem("hd_token")||""; } catch(e){}
 const localLinks = {};
-let state = {tab:"coupang", cat:"전체", data:null, tossBest:null, picks:null, coupangBest:null, onlyUnlinked:false};
+let state = {tab:"coupang", cat:"전체", data:null, tossBest:null, picks:null, hot:null, coupangBest:null, onlyUnlinked:false};
 try { const s = JSON.parse(localStorage.getItem("hd_state")||"{}"); if (s.tab) state.tab=s.tab; } catch(e){}
 
 const $ = s => document.querySelector(s);
@@ -201,7 +203,17 @@ const buyable = d => admin || isHot(d);
 // 쿠팡 핫딜: 가격 확인, 내 링크, 사진이 모두 있는 상품만 방문자에게 보인다
 const isHot = d => d.store==="coupang" && d.verdict==="verified" && !!mineOf(d) && !!safeUrl(d.img) && d.category!=="생활용품";
 const tabCount = k => k==="tossbest" ? ((state.tossBest||{}).items||[]).length : k==="picks" ? ((state.picks||{}).items||[]).length
-  : k==="coupang" ? coupangDeals().length : allDeals().filter(d => d.verdict===k).length;
+  : k==="coupang" ? (admin ? coupangDeals() : hotItems()).length : allDeals().filter(d => d.verdict===k).length;
+// 실시간 핫딜: 확인한 지 6시간이 안 된 상품은 모두, 모자라면 30시간 안에 확인한 상품으로 최소 5개를 채운다
+const HOT_MIN = 5, HOT_KEEP_MS = 30*3600000;
+function hotItems(){
+  const mine = ((state.hot||{}).items||[]).filter(it => safeUrl(it.url) && safeUrl(it.img) && it.price);
+  const ids = new Set(mine.map(it => it.id));
+  const found = allDeals().filter(d => isHot(d) && !ids.has(d.id)).map(d => ({id:d.id, name:cleanTitle(d), price:d.price, url:mineOf(d), img:d.img, at:d.confirmed.at}));
+  const age = it => Date.now() - new Date(it.at);
+  const all = mine.concat(found).filter(it => age(it) < HOT_KEEP_MS).sort((a,b) => new Date(b.at) - new Date(a.at));
+  return all.filter((it,i) => age(it) < CONFIRM_MS || i < HOT_MIN);
+}
 const tabs = () => admin ? TABS.concat(ADMIN_TABS) : TABS.filter(t => tabCount(t.key));
 const allDeals = () => state.data ? state.data.deals.filter(buyable) : [];
 const mineOf = d => safeUrl(localLinks[d.id] !== undefined ? localLinks[d.id] : d.my_link);
@@ -226,6 +238,7 @@ function chips(){
     t.append(b);
   });
   $("#note").textContent = (shown.find(x=>x.key===state.tab)||{}).note || "";
+  if (shown.some(x => TABS.includes(x) && x.key===state.tab)) $("#note").append(el("strong",null,CAUTION));
 }
 function save(){ try{ localStorage.setItem("hd_state", JSON.stringify({tab:state.tab,cat:state.cat})); }catch(e){} }
 
@@ -236,8 +249,8 @@ function shareBtn(d){
     e.stopPropagation();
     const url = location.origin + location.pathname + "?d=" + encodeURIComponent(d.id);
     try{
-      if (navigator.share) await navigator.share({title:"알짜 핫딜", text:cleanTitle(d), url});
-      else { await navigator.clipboard.writeText(cleanTitle(d)+"\n"+url); b.textContent = "복사됨"; setTimeout(()=>b.textContent="공유",1500); }
+      if (navigator.share) await navigator.share({title:"알짜 핫딜", text:d.name || cleanTitle(d), url});
+      else { await navigator.clipboard.writeText((d.name || cleanTitle(d))+"\n"+url); b.textContent = "복사됨"; setTimeout(()=>b.textContent="공유",1500); }
     }catch(err){ if (err.name!=="AbortError") window.prompt("주소를 길게 눌러 복사하세요", url); }
   };
   return b;
@@ -245,9 +258,9 @@ function shareBtn(d){
 let sharedId = new URLSearchParams(location.search).get("d");
 function renderShared(list){
   if (!sharedId || !state.data) return;
-  const d = allDeals().find(x => x.id===sharedId), box = el("div","shared");
+  const d = (admin ? allDeals() : hotItems()).find(x => x.id===sharedId), box = el("div","shared");
   box.append(el("p",null, d ? "공유받은 딜" : "공유받은 특가는 끝났습니다. 지금 살 만한 상품을 보여 드립니다."));
-  if (d) box.append(card(d));
+  if (d) box.append(admin ? card(d) : pickCard(d));
   list.append(box);
 }
 // 원래 사이트가 막혀 이전 정보를 보여 주는 딜인지
@@ -495,8 +508,13 @@ function pickCard(it){
   if (u) openable(a, u);
   if (img){ const i=el("img","thumb"); i.src=img; i.loading="lazy"; i.alt=""; i.referrerPolicy="no-referrer"; i.onerror=()=>i.remove(); a.append(i); }
   const b = el("div","body"), meta = el("div","meta"); meta.append(el("span","store","쿠팡"));
-  b.append(meta, el("div","title", it.name));
-  if (u){ const l=el("a","buy","쿠팡에서 가격 보기"); l.href=u; l.target="_blank"; l.rel="noopener sponsored"; l.onclick=e=>e.stopPropagation(); b.append(l); }
+  // 하루 넘게 갱신되지 않은 가격은 보이지 않는다
+  const at = it.at || (state.picks||{}).updated, price = it.price && Date.now()-new Date(at) < HOT_KEEP_MS ? it.price : null;
+  b.append(meta, el("div","title", it.name)); if (price) b.append(el("div","price", won(price)));
+  const acts = el("div","acts");
+  if (u){ const l=el("a","buy", price ? "바로 구매하기" : "쿠팡에서 가격 보기"); l.href=u; l.target="_blank"; l.rel="noopener sponsored"; l.onclick=e=>e.stopPropagation(); acts.append(l); }
+  if (it.id) acts.append(shareBtn(it));
+  b.append(acts);
   a.append(b); return a;
 }
 function tossBestCard(it){
@@ -566,6 +584,11 @@ function render(){
     return;
   }
   if (!state.data) return;
+  if (state.tab==="coupang" && !admin){
+    hotItems().forEach(it => list.append(pickCard(it)));
+    if (!renderCoupangBest(list) && !hotItems().length) list.append(el("div","empty","지금은 이 조건에 맞는 딜이 없습니다."));
+    return;
+  }
   if (state.tab==="coupang"){
     const todo = admin ? bulkDeals : [];
     const items = admin && state.onlyUnlinked ? todo : coupangDeals();
@@ -584,15 +607,17 @@ let loadedAt = 0;
 async function load(){
   $("#reload").disabled = true; if (!state.data) $("#updated").textContent = "불러오는 중…";
   try{
-    const [r, tb, pk, cb] = await Promise.all([
+    const [r, tb, pk, cb, ht] = await Promise.all([
       fetch("deals.json?t=" + Date.now(), {cache:"no-store"}),
       fetch("toss_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
       fetch("coupang_picks.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
-      fetch("coupang_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null)
+      fetch("coupang_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
+      fetch("coupang_hot.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null)
     ]);
     if (tb && tb.ok) state.tossBest = await tb.json();
     if (pk && pk.ok) state.picks = await pk.json().catch(()=>null);
     if (cb && cb.ok) state.coupangBest = await cb.json().catch(()=>null);
+    if (ht && ht.ok) state.hot = await ht.json().catch(()=>null);
     if (!r.ok) throw new Error(r.status);
     state.data = expire(await r.json());
     state.loaded = true; loadedAt = Date.now(); showUpdated();
