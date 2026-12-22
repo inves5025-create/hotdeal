@@ -270,13 +270,12 @@ def enuri_lookup(query):
     if r.status_code != 200:
         raise RuntimeError(f"다나와/에누리 HTTP {r.status_code}")
     out = []
-    # Next.js payload 안에 이스케이프된 JSON-LD가 들어 있는 경우 모두 정규화해서 파싱
     text = r.text.replace('\\"', '"')
     for m in re.finditer(
-        r'"@type":"Product","name":"([^"]+)","sku":"([^"]+)".*?"offers":\{[^}]*"price":(\d+)',
+        r'"offers":\{[^}]*"price":(\d+)[^}]*\}.{0,600}?"name":"([^"]+)","sku":"([^"]+)"',
         text,
     ):
-        name, sku, price_s = m.groups()
+        price_s, name, sku = m.groups()
         price = int(price_s)
         if price <= 0:
             continue
@@ -287,14 +286,14 @@ def enuri_lookup(query):
             total=price,
             url=f"https://price.enuri.com/catalog/{sku}",
         ))
-        if len(out) >= 20:
+        if len(out) >= 25:
             break
     if not out:
         for m in re.finditer(
-            r'"offers":\{[^}]*"price":(\d+)[^}]*\}.*?"@type":"Product","name":"([^"]+)","sku":"([^"]+)"',
+            r'"@type":"Product","name":"([^"]+)","sku":"([^"]+)".{0,600}?"offers":\{[^}]*"price":(\d+)',
             text,
         ):
-            price_s, name, sku = m.groups()
+            name, sku, price_s = m.groups()
             price = int(price_s)
             if price <= 0:
                 continue
@@ -305,7 +304,7 @@ def enuri_lookup(query):
                 total=price,
                 url=f"https://price.enuri.com/catalog/{sku}",
             ))
-            if len(out) >= 20:
+            if len(out) >= 25:
                 break
     return out
 
@@ -476,7 +475,7 @@ def main():
             continue
         q = clean_for_search(d["title"])
         hit = cache.get(q)
-        if not hit or now_ts - hit["ts"] > DANAWA_CACHE_HOURS * 3600:
+        if not hit or not hit.get("products") or now_ts - hit["ts"] > DANAWA_CACHE_HOURS * 3600:
             try:
                 hit = {"ts": now_ts, "products": danawa_lookup(q)}
                 cache[q] = hit
@@ -499,7 +498,9 @@ def main():
             except Exception as e:
                 errors.append(f"본문({d['id']}): {e}")
                 continue
-        pu = (posts.get(d["id"]) or {}).get("product_url")
+        pu = unwrap_ruliweb_url((posts.get(d["id"]) or {}).get("product_url"))
+        if d["id"] in posts and pu:
+            posts[d["id"]]["product_url"] = pu
         d["product_url"] = pu
         d["store"] = detect_store(d["title"], pu or "")
         if d["store"] == "toss":
