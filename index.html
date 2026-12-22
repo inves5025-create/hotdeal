@@ -50,6 +50,7 @@
   .src{font-weight:700;color:var(--ink)}
   .title{font-size:15px;font-weight:600;margin:3px 0 6px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .price{font-size:18px;font-weight:800;letter-spacing:-.02em}
+  .unit{font-size:13px;color:var(--sub);margin-top:2px}
   .price s{font-size:13px;font-weight:500;color:var(--sub);margin-right:6px}
   .price b{color:#d92d20;margin-right:6px}
   @media (prefers-color-scheme:dark){.price b{color:#ff8a80}}
@@ -512,6 +513,16 @@ function priceBox(price, was){
   if (pct >= 5) p.append(el("s",null,won(was)), el("b",null,pct+"%"));
   p.append(document.createTextNode(won(price))); return p;
 }
+// 상품명 끝의 개수로 한 개당 가격을, 낱개면 100g(ml)당 가격을 계산한다. 확실하지 않으면 보이지 않는다
+function unitPrice(name, price){
+  const n = String(name).match(/(\d+)\s*(개|캔|병|봉|팩|입)\s*$/), w = [...String(name).matchAll(/(\d+(?:\.\d+)?)\s*(kg|g|ml|l)(?![a-z])/gi)];
+  if (n && +n[1] > 1) return `1${n[2]==="입" ? "개" : n[2]}당 ${won(Math.round(price/+n[1]))}`;
+  if (n && w.length===1){
+    const u = w[0][2].toLowerCase(), size = +w[0][1] * (u==="kg" || u==="l" ? 1000 : 1);
+    if (size >= 300) return `100${u.endsWith("g") ? "g" : "ml"}당 ${won(Math.round(price/size*100))}`;
+  }
+  return "";
+}
 function pickCard(it){
   const a = el("div","card"), u = safeUrl(it.url), img = safeUrl(it.img);
   if (u) openable(a, u);
@@ -519,7 +530,7 @@ function pickCard(it){
   const b = el("div","body"), meta = el("div","meta"); meta.append(el("span","store","쿠팡"));
   // 하루 넘게 갱신되지 않은 가격은 보이지 않는다
   const at = it.at || (state.picks||{}).updated, price = it.price && Date.now()-new Date(at) < HOT_KEEP_MS ? it.price : null;
-  b.append(meta, el("div","title", it.name)); if (price) b.append(priceBox(price, it.was));
+  b.append(meta, el("div","title", it.name)); if (price){ b.append(priceBox(price, it.was)); const up = unitPrice(it.name, price); if (up) b.append(el("div","unit",up)); }
   const acts = el("div","acts");
   if (u){ const l=el("a","buy", price ? "바로 구매하기" : "쿠팡에서 가격 보기"); l.href=u; l.target="_blank"; l.rel="noopener sponsored"; l.onclick=e=>e.stopPropagation(); acts.append(l); }
   if (it.id) acts.append(shareBtn(it));
