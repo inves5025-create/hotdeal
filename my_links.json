@@ -2,5 +2,40 @@
  "ac192878096": "https://toss.shopping/_m/DGz3Vt18",
  "https://toss.shopping/_m/D8VXK4gD": "https://toss.shopping/_m/DGz3Vt18",
  "ac192973258": "https://toss.shopping/_m/TIp5YhYe",
- "https://toss.shopping/_m/dW6smQCu": "https://toss.shopping/_m/TIp5YhYe"
+ "https://toss.shopping/_m/dW6smQCu": "https://toss.shopping/_m/TIp5YhYe",
+ "ac193005848": "https://link.coupang.com/a/jGQOm3jRlc",
+ "https://www.coupang.com/vp/products/9545303197?itemId=28478844315&vendorItemId=95453082090": "https://link.coupang.com/a/jGQOm3jRlc",
+ "_confirmed": {
+  "ac193005848": {
+   "at": "2026-12-22T12:25:30Z",
+   "price": 15520
+  },
+  "ac193007090": {
+   "at": "2026-12-22T12:25:30Z",
+   "price": 15330
+  },
+  "ac193018656": {
+   "at": "2026-12-22T12:25:30Z",
+   "price": 8400
+  }
+ },
+ "ac193007090": "https://link.coupang.com/a/jGQTkodbYy",
+ "https://www.coupang.com/vp/products/6175597730?itemId=23908951859": "https://link.coupang.com/a/jGQTkodbYy",
+ "ac193018656": "https://link.coupang.com/a/jGQTXIM6qO",
+ "https://www.coupang.com/vp/products/8289326330?itemId=20133313189&vendorItemId=85072694767": "https://link.coupang.com/a/jGQTXIM6qO",
+ "_ended": {
+  "ru110074": "2026-12-22T12:25:30Z",
+  "ac193000528": "2026-12-22T12:25:30Z",
+  "ac192940399": "2026-12-22T12:25:30Z",
+  "ac192974382": "2026-12-22T12:25:30Z",
+  "ac193002913": "2026-12-22T12:25:30Z",
+  "ac193013084": "2026-12-22T12:25:30Z",
+  "ru110105": "2026-12-22T12:25:30Z",
+  "ac193005627": "2026-12-22T12:25:30Z",
+  "ac192975757": "2026-12-22T12:25:30Z",
+  "ac192974323": "2026-12-22T12:25:30Z",
+  "ac192975054": "2026-12-22T12:25:30Z",
+  "ac193033934": "2026-12-22T12:25:30Z",
+  "ac193013034": "2026-12-22T12:25:30Z"
+ }
 }
