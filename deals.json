@@ -1,6 +1,8 @@
 {
- "updated": "2026-12-22T09:14:06.543064+09:00",
- "errors": [],
+ "updated": "2026-12-22T09:26:52.680853+09:00",
+ "errors": [
+  "뽐뿌: HTTP 403 차단"
+ ],
  "deals": [
   {
    "source": "루리웹",
@@ -26,7 +28,7 @@
    "id": "ru110080",
    "title": "[KFC] 올데이 치킨나이트 치킨 단품 1+1 (12/22)",
    "url": "https://bbs.ruliweb.com/market/board/1020/read/110080",
-   "votes": 25,
+   "votes": 26,
    "comments": 33,
    "posted": "2026-12-21T00:00:00+09:00",
    "img": null,
@@ -308,6 +310,25 @@
   },
   {
    "source": "루리웹",
+   "id": "ru110097",
+   "title": "[땡겨요/배달의민족] 노랑통닭6500원,뚜레쥬르 케이크 50%할인 외(1...",
+   "url": "https://bbs.ruliweb.com/market/board/1020/read/110097",
+   "votes": 4,
+   "comments": 1,
+   "posted": "2026-12-22T08:34:00+09:00",
+   "img": null,
+   "category": "식품",
+   "price": null,
+   "free_ship": false,
+   "popular": true,
+   "danawa": null,
+   "product_url": "https://fdofd.ddangyo.com/gateway.html?efK158D",
+   "store": null,
+   "my_link": null,
+   "verdict": "unverified"
+  },
+  {
+   "source": "루리웹",
    "id": "ru110056",
    "title": "[롯데온] 썬키스트 제로 소다 355ml 24캔 (카드9,860원 / 무...",
    "url": "https://bbs.ruliweb.com/market/board/1020/read/110056",
@@ -321,25 +342,6 @@
    "popular": true,
    "danawa": null,
    "product_url": "https://bbs.ruliweb.com/link?ol=https%3A%2F%2Fwww.lotteon.com%2Fp%2Fproduct%2FLO2839717432&bbs=1020",
-   "store": null,
-   "my_link": null,
-   "verdict": "unverified"
-  },
-  {
-   "source": "루리웹",
-   "id": "ru110097",
-   "title": "[땡겨요/배달의민족] 노랑통닭6500원,뚜레쥬르 케이크 50%할인 외(1...",
-   "url": "https://bbs.ruliweb.com/market/board/1020/read/110097",
-   "votes": 3,
-   "comments": 1,
-   "posted": "2026-12-22T08:34:00+09:00",
-   "img": null,
-   "category": "식품",
-   "price": null,
-   "free_ship": false,
-   "popular": true,
-   "danawa": null,
-   "product_url": "https://fdofd.ddangyo.com/gateway.html?efK158D",
    "store": null,
    "my_link": null,
    "verdict": "unverified"
