@@ -85,8 +85,14 @@ def scrape_ppomppu():
         "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu&page=2",
         "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu&page=3",
     ]
+    blocked = 0
     for url in urls:
         r = S.get(url, timeout=20)
+        if r.status_code != 200:
+            blocked += 1
+            if blocked >= 2 and not out:
+                raise RuntimeError(f"HTTP {r.status_code} 차단")
+            continue
         html = r.content.decode("cp949", "replace")
         soup = BeautifulSoup(html, "html.parser")
         for tr in soup.select("tr.baseList"):
@@ -116,6 +122,8 @@ def scrape_ppomppu():
                             votes=votes, comments=comments, ended=ended, hot_badge=hot,
                             posted=posted, img=img))
         time.sleep(1)
+    if not out:
+        raise RuntimeError(f"0건 수집 (차단 {blocked}/{len(urls)})")
     return out
 
 
@@ -167,17 +175,30 @@ def scrape_clien():
     out = []
     for po in (0, 1, 2):
         url = f"https://www.clien.net/service/board/jirum?category=1000236&po={po}"
-        soup = BeautifulSoup(S.get(url, timeout=20).text, "html.parser")
+        r = S.get(url, timeout=20)
+        if r.status_code != 200:
+            raise RuntimeError(f"HTTP {r.status_code}")
+        soup = BeautifulSoup(r.text, "html.parser")
         for row in soup.select("div.list_item.symph_row"):
-            sn = row.get("data-board-sn")
             subj = row.select_one("span.list_subject")
-            a = row.select_one('a[data-role="list-title-text"]')
-            if not (sn and subj and a):
+            a = (row.select_one('a[data-role="list-title-text"]')
+                 or (subj.select_one('a[href*="/service/board/jirum/"]') if subj else None))
+            if not (subj and a):
                 continue
-            title = subj.get("title") or a.get_text(" ", strip=True)
-            votes_el = row.select_one(".list_symph em")
+            href = a.get("href", "")
+            sn = row.get("data-board-sn")
+            if not sn:
+                m_sn = re.search(r"/service/board/jirum/(\d+)", href)
+                sn = m_sn.group(1) if m_sn else None
+            if not sn:
+                continue
+            title = (subj.get("title") or a.get_text(" ", strip=True)).strip()
+            if not title or "삭제된 게시물" in title:
+                continue
+            votes_el = row.select_one(".list_symph em, .list_symph span")
             votes = to_int(votes_el.get_text()) if votes_el else 0
-            comments = to_int(row.get("data-comment-count", "0"))
+            c_el = row.select_one(".rSymph05, .reply_symph")
+            comments = to_int(row.get("data-comment-count") or (c_el.get_text() if c_el else "0"))
             ended = "sold_out" in row.get("class", []) or bool(row.select_one(".icon_info"))
             ts = row.select_one(".timestamp")
             posted = None
@@ -215,26 +236,77 @@ def norm(s):
 
 
 def danawa_lookup(query):
-    """다나와 통합검색 결과(페이지에 들어 있는 상품 데이터)를 읽는다."""
+    """다나와 통합검색 결과를 읽는다. 403 등 차단 시 에누리 Schema.org JSON-LD로 대체한다."""
     url = "https://search.danawa.com/dsearch.php?query=" + quote(query)
-    t = S.get(url, timeout=25).text
-    u = t.replace('\\\\\\"', '"').replace('\\"', '"')
+    r = S.get(url, timeout=25)
+    if r.status_code == 200:
+        t = r.text
+        u = t.replace('\\\\\\"', '"').replace('\\"', '"')
+        out = []
+        for chunk in u.split('"prodType":')[1:]:
+            head = re.match(r'(\d),"productSeq":"([^"]+)"', chunk)
+            nm = re.search(r'"productName":"([^"]*)"', chunk)
+            mp = re.search(r'"minPrice":(\d+)', chunk)
+            tp = re.search(r'"totalPrice":(\d+)', chunk)
+            if not (head and nm and mp) or int(mp.group(1)) <= 0:
+                continue
+            ptype, seq = head.groups()
+            name = re.sub(r"\\u003c/?b\\u003e|<.*?>", "", nm.group(1)).strip()
+            link = (f"https://prod.danawa.com/info/?pcode={seq}" if ptype == "1"
+                    else "https://search.danawa.com/dsearch.php?query=" + quote(query))
+            out.append(dict(code=seq, name=name, min=int(mp.group(1)),
+                            total=int(tp.group(1)) if tp else int(mp.group(1)), url=link))
+            if len(out) >= 15:
+                break
+        if out:
+            return out
+    return enuri_lookup(query)
+
+
+def enuri_lookup(query):
+    """에누리 검색 결과 내 Schema.org JSON-LD에서 최저가 상품 목록을 읽는다."""
+    url = "https://www.enuri.com/search.jsp?keyword=" + quote(query)
+    r = S.get(url, timeout=25)
+    if r.status_code != 200:
+        raise RuntimeError(f"다나와/에누리 HTTP {r.status_code}")
     out = []
-    for chunk in u.split('"prodType":')[1:]:
-        head = re.match(r'(\d),"productSeq":"([^"]+)"', chunk)
-        nm = re.search(r'"productName":"([^"]*)"', chunk)
-        mp = re.search(r'"minPrice":(\d+)', chunk)
-        tp = re.search(r'"totalPrice":(\d+)', chunk)
-        if not (head and nm and mp) or int(mp.group(1)) <= 0:
+    # Next.js payload 안에 이스케이프된 JSON-LD가 들어 있는 경우 모두 정규화해서 파싱
+    text = r.text.replace('\\"', '"')
+    for m in re.finditer(
+        r'"@type":"Product","name":"([^"]+)","sku":"([^"]+)".*?"offers":\{[^}]*"price":(\d+)',
+        text,
+    ):
+        name, sku, price_s = m.groups()
+        price = int(price_s)
+        if price <= 0:
             continue
-        ptype, seq = head.groups()
-        name = re.sub(r"\\u003c/?b\\u003e|<.*?>", "", nm.group(1)).strip()
-        link = (f"https://prod.danawa.com/info/?pcode={seq}" if ptype == "1"
-                else "https://search.danawa.com/dsearch.php?query=" + quote(query))
-        out.append(dict(code=seq, name=name, min=int(mp.group(1)),
-                        total=int(tp.group(1)) if tp else int(mp.group(1)), url=link))
-        if len(out) >= 15:
+        out.append(dict(
+            code=f"en{sku}",
+            name=name.strip(),
+            min=price,
+            total=price,
+            url=f"https://price.enuri.com/catalog/{sku}",
+        ))
+        if len(out) >= 20:
             break
+    if not out:
+        for m in re.finditer(
+            r'"offers":\{[^}]*"price":(\d+)[^}]*\}.*?"@type":"Product","name":"([^"]+)","sku":"([^"]+)"',
+            text,
+        ):
+            price_s, name, sku = m.groups()
+            price = int(price_s)
+            if price <= 0:
+                continue
+            out.append(dict(
+                code=f"en{sku}",
+                name=name.strip(),
+                min=price,
+                total=price,
+                url=f"https://price.enuri.com/catalog/{sku}",
+            ))
+            if len(out) >= 20:
+                break
     return out
 
 
@@ -305,6 +377,24 @@ def load_json(path, default):
         return default
 
 
+def unwrap_ruliweb_url(url):
+    """bbs.ruliweb.com/link?ol=... 리다이렉트 주소를 실제 쇼핑몰 URL로 푼다."""
+    if not url or "bbs.ruliweb.com/link" not in url:
+        return url
+    qs = parse_qs(urlparse(url).query)
+    ol = qs.get("ol", [""])[0]
+    if ol and ol.startswith("http"):
+        return ol
+    try:
+        r = S.get(url, timeout=10, allow_redirects=False)
+        loc = r.headers.get("Location", "")
+        if loc.startswith("http"):
+            return loc
+    except requests.RequestException:
+        pass
+    return url
+
+
 def fetch_product_url(d):
     """게시글 본문에서 실제 쇼핑몰 주소를 꺼낸다."""
     if d["source"] == "뽐뿌":
@@ -323,7 +413,7 @@ def fetch_product_url(d):
     soup = BeautifulSoup(S.get(d["url"], timeout=20).text, "html.parser")
     if d["source"] == "루리웹":
         a = soup.select_one(".source_url a[href^=http]")
-        return a["href"] if a else None
+        return unwrap_ruliweb_url(a["href"]) if a else None
     if d["source"] == "클리앙":
         for a in soup.select(".post_article a[href^=http]"):
             if "clien.net" not in a["href"]:
