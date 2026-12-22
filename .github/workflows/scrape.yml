@@ -1,0 +1,68 @@
+name: 핫딜 수집
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'my_links.json'
+      - 'scraper.py'
+      - '.github/workflows/scrape.yml'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: hotdeal-scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 패키지 설치
+        run: pip install requests beautifulsoup4
+
+      - name: 핫딜 수집 실행
+        run: python scraper.py
+
+      - name: 변경 사항 커밋 및 푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deals.json danawa_cache.json posts_cache.json
+          if ! git diff --cached --quiet; then
+            git commit -m "핫딜 데이터 자동 갱신"
+            git pull --rebase origin main || true
+            git push origin main
+          fi
+
+      - name: GitHub Pages 설정
+        uses: actions/configure-pages@v5
+
+      - name: 정적 파일 업로드
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: GitHub Pages 배포
+        id: deployment
+        uses: actions/deploy-pages@v4
