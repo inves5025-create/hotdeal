@@ -145,9 +145,9 @@
 
 <script>
 const TABS = [
+  {key:"coupang",    label:"🟠 쿠팡 핫딜", note:"커뮤니티에서 올라온 쿠팡 핫딜만 따로 모았습니다. 파트너스 링크가 연결된 상품은 바로 구매하기로 열립니다."},
   {key:"verified",   label:"✅ 검증 완료", note:"판매 페이지에서 지금 가격을 확인한 딜만 모았습니다. 확인한 지 6시간이 지나면 자동으로 내려갑니다."},
   {key:"tossbest",   label:"🔥 토스 BEST", note:"토스쇼핑 인기 상품입니다. 과일은 직접 테스트해 보니 가격이 저렴해도 품질이 안 좋아서 싹 뺐습니다. 가격은 앱에서 실시간으로 확인해 주세요."},
-  {key:"coupang",    label:"🟠 쿠팡 핫딜", note:"커뮤니티에서 올라온 쿠팡 핫딜만 따로 모았습니다. 파트너스 링크가 연결된 상품은 바로 구매하기로 열립니다."},
   {key:"unverified", label:"🔎 확인 전", note:"커뮤니티 반응은 좋지만 지금도 그 가격인지는 아직 확인하지 않은 딜입니다. 품절이거나 가격이 올랐을 수 있습니다."},
   {key:"fake",       label:"❌ 탈락",     note:"같거나 더 싼 가격이 있어서 '진짜 특가'가 아니라고 판단한 딜입니다."},
   {key:"new",        label:"🆕 새 글",    note:"아직 추천·댓글이 기준에 못 미친 새 글입니다."},
@@ -168,9 +168,8 @@ const REPO  = location.pathname.split("/").filter(Boolean)[0] || "hotdeal";
 let admin = false, token = "";
 try { admin = localStorage.getItem("hd_admin")==="1"; token = localStorage.getItem("hd_token")||""; } catch(e){}
 const localLinks = {};
-let firstVisit = true;
-let state = {tab:"verified", cat:"전체", data:null, tossBest:null, coupangBest:null, onlyUnlinked:false};
-try { const s = JSON.parse(localStorage.getItem("hd_state")||"{}"); if (s.tab){ state.tab=s.tab; firstVisit=false; } if (s.cat) state.cat=s.cat; } catch(e){}
+let state = {tab:"coupang", cat:"전체", data:null, tossBest:null, coupangBest:null, onlyUnlinked:false};
+try { const s = JSON.parse(localStorage.getItem("hd_state")||"{}"); if (s.tab) state.tab=s.tab; if (s.cat) state.cat=s.cat; } catch(e){}
 
 const $ = s => document.querySelector(s);
 const won = n => n==null ? "" : n.toLocaleString("ko-KR") + "원";
@@ -582,8 +581,6 @@ async function load(){
     if (cb && cb.ok) state.coupangBest = await cb.json().catch(()=>null);
     if (!r.ok) throw new Error(r.status);
     state.data = expire(await r.json());
-    // 처음 온 방문자에게 빈 화면을 보여 주지 않는다: 확인된 딜이 없으면 토스 BEST 부터
-    if (firstVisit && state.tab==="verified" && !state.data.deals.some(d => d.verdict==="verified") && state.tossBest) state.tab = "tossbest";
     loadedAt = Date.now(); showUpdated();
     try{ localStorage.setItem("hd_cache", JSON.stringify(state.data)); }catch(_){}
   }catch(e){
