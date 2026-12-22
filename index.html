@@ -54,7 +54,6 @@
   .verdict{margin-top:6px;font-size:12.5px;border-radius:8px;padding:6px 8px;line-height:1.35}
   .v-good{background:var(--good-bg);color:var(--good)}
   .v-bad{background:var(--bad-bg);color:var(--bad)}
-  .v-warn{background:var(--warn-bg);color:var(--warn)}
   .verdict a{color:inherit;text-decoration:underline}
   .stats{font-size:12px;color:var(--sub);margin-top:6px}
   .empty{text-align:center;color:var(--sub);padding:48px 12px}
@@ -146,7 +145,7 @@
 
 <script>
 const TABS = [
-  {key:"coupang",    label:"🟠 쿠팡 핫딜", note:"커뮤니티에서 올라온 쿠팡 핫딜만 따로 모았습니다. 파트너스 링크가 연결된 상품은 바로 구매하기로 열립니다."},
+  {key:"coupang",    label:"🟠 쿠팡 핫딜", note:"커뮤니티에 올라온 쿠팡 핫딜입니다. ✔ 표시는 지금 가격을 확인한 상품이고, 나머지는 가격이 달라졌을 수 있습니다."},
   {key:"verified",   label:"✅ 검증 완료", note:"판매 페이지에서 지금 가격을 확인한 딜만 모았습니다. 확인한 지 6시간이 지나면 자동으로 내려갑니다."},
   {key:"tossbest",   label:"🔥 토스 BEST", note:"토스쇼핑 인기 상품입니다. 과일은 직접 테스트해 보니 가격이 저렴해도 품질이 안 좋아서 싹 뺐습니다. 가격은 앱에서 실시간으로 확인해 주세요."},
   {key:"unverified", label:"🔎 확인 전", note:"커뮤니티 반응은 좋지만 지금도 그 가격인지는 아직 확인하지 않은 딜입니다. 품절이거나 가격이 올랐을 수 있습니다."},
@@ -267,7 +266,6 @@ function card(d, num){
   if (d.price){ const p=el("div","price", won(d.price)); if (d.free_ship) p.append(el("small",null,"무료배송")); b.append(p); }
   const dn = d.danawa;
   if (d.confirmed) b.append(el("div","verdict v-good", `✔ ${ago(d.confirmed.at)} 판매 페이지에서 가격 확인`));
-  if (d.now) b.append(el("div","verdict v-warn", d.now.sold ? "판매 페이지에 품절로 나옵니다" : `판매 페이지 표시 가격은 ${won(d.now.price)}입니다. 쿠폰이나 카드 할인이 필요하거나 특가가 끝났을 수 있습니다`));
   if (d.verdict==="verified" && dn && dn.diff>0 && !d.suspect){
     const pct = Math.round(dn.diff / dn.price * 100);
     const v = el("div","verdict v-good");
@@ -277,8 +275,6 @@ function card(d, num){
     const v = el("div","verdict v-bad");
     v.append(document.createTextNode(dn.diff===0 ? `에누리에도 ${won(dn.price)}로 같은 가격 · ` : `에누리 ${won(dn.price)}가 ${won(-dn.diff)} 더 쌈 · `));
     addDanawaLink(v, dn); b.append(v);
-  } else if (d.verdict==="unverified"){
-    b.append(el("div","verdict v-warn", d.suspect ? `비교 가격(${won(dn && dn.price)})과 차이가 너무 커서 같은 상품인지 확인이 필요합니다` : dn ? `글에 적힌 가격은 에누리 ${won(dn.price)}보다 ${won(dn.diff)} 쌉니다. 지금 가격은 확인 전입니다` : d.price ? "에누리에서 같은 상품을 못 찾아 가격 비교 불가" : "제목에서 가격을 읽지 못해 비교 불가"));
   }
   b.append(el("div","stats", `추천 ${d.votes} · 댓글 ${d.comments}` + (stale(d) ? ` · ${ago(d.seen_at)} 확인한 정보` : "")));
   const acts = el("div","acts");
