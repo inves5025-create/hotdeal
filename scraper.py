@@ -24,6 +24,9 @@ MIN_COMMENTS = 10                                   # 또는 댓글 수
 MAX_AGE_HOURS = 72                                  # 3일 지난 글은 제외
 DANAWA_CACHE_HOURS = 6                              # 같은 상품 다나와 재조회 간격
 
+KEEP_HOURS = 12        # 사이트가 막혔을 때 이전에 모은 딜을 유지하는 시간
+MAX_GAP = 0.6          # 비교 가격보다 60% 넘게 싸면 비교 대상이 잘못됐을 가능성이 커서 '검증 완료'로 보지 않음
+
 FOOD_KW = ("쌀10kg 쌀20kg 햅쌀 백미 현미 교자 고기 한우 한돈 돼지 삼겹 목살 닭 치킨 오리 만두 라면 진라면 열라면 신라면 국수 냉면 짜장 짬뽕 커피 아메리카노 원두 우유 두유 치즈 요거트 "
            "과일 사과 신고배 귤 감귤 한라봉 딸기 포도 키위 바나나 망고 수박 김치 생수 음료 콜라 펩시 사이다 토레타 주스 미에로화이바 제로 "
            "과자 스낵 초콜릿 아이스크림 빵 케이크 떡 즙 홍삼 영양제 비타민 유산균 견과 아몬드 계란 달걀 죠리퐁 "
@@ -34,6 +37,29 @@ LIFE_KW = ("휴지 화장지 물티슈 키친타올 키친타월 세제 섬유�
            "바디워시 바디로션 핸드워시 비누 치약 칫솔 가글 구강 기저귀 생리대 면도기 면도날 수세미 고무장갑 "
            "쓰레기봉투 종량제 지퍼백 위생백 위생장갑 랩 호일 탈취제 방향제 제습제 섬유탈취 클리너 청소포 "
            "물걸레 행주 마스크 건전지 휴지통 수건 타월 생활용품 세정제 락스 캡슐세제 디퓨저 손소독").split()
+
+
+def fetch(url, timeout=20, tries=3):
+    """시간 초과·연결 끊김·429·5xx 는 잠시 쉬었다 다시 시도한다. 403 은 차단이므로 다시 시도하지 않는다."""
+    why = ""
+    for i in range(tries):
+        if i:
+            time.sleep(3 * i)
+        try:
+            r = S.get(url, timeout=(10, timeout))
+        except requests.Timeout:
+            why = "응답 시간 초과"
+            continue
+        except requests.ConnectionError:
+            why = "연결 실패"
+            continue
+        if r.status_code == 429 or r.status_code >= 500:
+            why = f"HTTP {r.status_code}"
+            continue
+        if r.status_code != 200:
+            raise RuntimeError(f"HTTP {r.status_code}")
+        return r
+    raise RuntimeError(f"{why} ({tries}번 시도)")
 
 
 def now_kst():
@@ -76,8 +102,7 @@ def free_ship(title):
 
 
 # ── 뽐뿌 ─────────────────────────────────────────────────
-def scrape_ppomppu():
-    out = []
+def scrape_ppomppu(out):
     urls = [
         "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu&category=6&page=1",
         "https://www.ppomppu.co.kr/zboard/zboard.php?id=ppomppu&category=6&page=2",
@@ -122,18 +147,14 @@ def scrape_ppomppu():
                             votes=votes, comments=comments, ended=ended, hot_badge=hot,
                             posted=posted, img=img))
         time.sleep(1)
-    if not out:
-        raise RuntimeError(f"0건 수집 (차단 {blocked}/{len(urls)})")
-    return out
 
 
 # ── 루리웹 ────────────────────────────────────────────────
-def scrape_ruliweb():
-    out = []
+def scrape_ruliweb(out):
     for cate in (12, 17):  # 12 음식, 17 생활용품
         for page in (1, 2):
             url = f"https://bbs.ruliweb.com/market/board/1020?cate={cate}&page={page}"
-            soup = BeautifulSoup(S.get(url, timeout=20).text, "html.parser")
+            soup = BeautifulSoup(fetch(url).text, "html.parser")
             for tr in soup.select("tr.table_body.blocktarget"):
                 cls = tr.get("class", [])
                 if "notice" in cls or "daewon_ad" in cls or "best" in cls:
@@ -167,17 +188,13 @@ def scrape_ruliweb():
                                 url=a["href"].split("?")[0], votes=votes, comments=comments,
                                 ended=ended, hot_badge=False, posted=posted, img=None))
             time.sleep(1)
-    return out
 
 
 # ── 클리앙 알뜰구매 ───────────────────────────────────────
-def scrape_clien():
-    out = []
+def scrape_clien(out):
     for po in (0, 1, 2):
         url = f"https://www.clien.net/service/board/jirum?category=1000236&po={po}"
-        r = S.get(url, timeout=20)
-        if r.status_code != 200:
-            raise RuntimeError(f"HTTP {r.status_code}")
+        r = fetch(url)
         soup = BeautifulSoup(r.text, "html.parser")
         for row in soup.select("div.list_item.symph_row"):
             subj = row.select_one("span.list_subject")
@@ -215,17 +232,13 @@ def scrape_clien():
                             votes=votes, comments=comments, ended=ended, hot_badge=False,
                             posted=posted, img=img))
         time.sleep(1)
-    return out
 
 
 # ── 아카라이브 핫딜 ───────────────────────────────────────
-def scrape_arca():
-    out = []
+def scrape_arca(out):
     for p in (1, 2):
         url = f"https://arca.live/b/hotdeal?category=food&p={p}"
-        r = S.get(url, timeout=20)
-        if r.status_code != 200:
-            raise RuntimeError(f"HTTP {r.status_code}")
+        r = fetch(url)
         soup = BeautifulSoup(r.text, "html.parser")
         for row in soup.select("div.vrow.hybrid"):
             a = row.select_one("a.title.hybrid-title")
@@ -269,12 +282,9 @@ def scrape_arca():
                             votes=votes, comments=comments, ended=ended, hot_badge=False,
                             posted=posted, img=img, price=price, free_ship=free))
         time.sleep(1)
-    return out
 
 
 # ── 다나와 최저가 비교 ─────────────────────────────────────
-QTY_RE = re.compile(r"\d+(?:\.\d+)?\s*(?:kg|g|ml|l|매|롤|입|개입|팩|병|봉|박스|구|포|정|캡슐|미|장|p)\b"
-                    r"|[x×*]\s*\d+", re.I)
 STOP = set("무료 무배 무료배송 카드 쿠폰 할인 특가 핫딜 역대급 최저가 행사 적용 등 외 및 택1 선택".split())
 
 
@@ -293,8 +303,11 @@ def norm(s):
 def danawa_lookup(query):
     """다나와 통합검색 결과를 읽는다. 403 등 차단 시 에누리 Schema.org JSON-LD로 대체한다."""
     url = "https://search.danawa.com/dsearch.php?query=" + quote(query)
-    r = S.get(url, timeout=25)
-    if r.status_code == 200:
+    try:
+        r = S.get(url, timeout=(10, 25))
+    except requests.RequestException:
+        r = None
+    if r is not None and r.status_code == 200:
         t = r.text
         u = t.replace('\\\\\\"', '"').replace('\\"', '"')
         out = []
@@ -321,9 +334,7 @@ def danawa_lookup(query):
 def enuri_lookup(query):
     """에누리 검색 결과 내 Schema.org JSON-LD에서 최저가 상품 목록을 읽는다."""
     url = "https://www.enuri.com/search.jsp?keyword=" + quote(query)
-    r = S.get(url, timeout=25)
-    if r.status_code != 200:
-        raise RuntimeError(f"다나와/에누리 HTTP {r.status_code}")
+    r = fetch(url, timeout=25, tries=2)
     out = []
     text = r.text.replace('\\"', '"')
     for m in re.finditer(
@@ -364,23 +375,80 @@ def enuri_lookup(query):
     return out
 
 
+MEASURE_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(kg|g|ml|l|매|롤|장|정|캡슐|포|구|미)(?!(?!x\s*\d)[a-z])", re.I)
+COUNT_RE = re.compile(r"(\d+)\s*(개입|개|입|봉지|봉|팩|병|캔|컵|박스|세트)|[x×*]\s*(\d+)(?!\s*(?:개|입|봉|팩|병|캔|컵|박스|세트|\d|\.|kg|g|ml|l))", re.I)
+OPTION_RE = re.compile(r"골라\s*담기|택\s*\d|택일|중\s*선택|옵션\s*선택|\d+개\s*/\s*\d+개")
+
+
+def measures(text):
+    """용량·장수를 같은 단위로 맞춘다. 1kg = 1000g, 1.5L = 1500ml"""
+    out = set()
+    for num, unit in MEASURE_RE.findall(text):
+        v, u = float(num), unit.lower()
+        if u == "kg":
+            v, u = v * 1000, "g"
+        elif u == "l":
+            v, u = v * 1000, "ml"
+        out.add((round(v, 1), u))
+    return out
+
+
+def counts(text):
+    """총 개수 후보. '12입 468g x 2개'는 2개로도 24개로도 볼 수 있어 둘 다 돌려준다."""
+    whole = re.search(r"총\s*(\d+)\s*(?:개입|개|입|봉지|봉|팩|병|캔)", text)
+    if whole:
+        return {int(whole.group(1))}
+    outer = total = 1
+    for num, unit, mult in COUNT_RE.findall(text):
+        n = int(num or mult)
+        total *= n
+        if unit not in ("입", "개입"):
+            outer *= n
+    return {outer, total}
+
+
+def parts(text):
+    """'라면 10개 + 즉석밥 5개'처럼 수량이 붙은 상품이 몇 가지인지 나눈다."""
+    ps = [x for x in text.split("+") if x.strip()]
+    return ps if sum(bool(measures(x) or COUNT_RE.search(x)) for x in ps) > 1 else [text]
+
+
+def same_pack(title, name):
+    """용량과 개수가 같은 상품인가. 다른 상품이 끼워진 묶음, 옵션 선택형은 다른 상품으로 본다."""
+    if OPTION_RE.search(name) and not OPTION_RE.search(title):
+        return False
+    if "+" in title and "+" not in name or " + " in name and "+" not in title:
+        return False
+    tp, np_ = parts(title), parts(name)
+    if len(tp) != len(np_):
+        return False
+    if not measures(title) <= measures(name):
+        return False
+    left = [counts(x) for x in np_]
+    for want in (counts(x) for x in tp):
+        hit = next((c for c in left if c & want), None)
+        if hit is None:
+            return False
+        left.remove(hit)
+    return True
+
+
 def best_match(title, products, free):
-    """같은 상품으로 볼 수 있는 것들 중 가장 싼 다나와 가격을 고른다."""
+    """같은 상품으로 볼 수 있는 것들 중 가장 싼 비교 가격을 고른다."""
     q_tokens = [w for w in clean_for_search(title).split() if len(w) > 1]
     if not q_tokens:
         return None
-    head = title.split("(")[0]
-    qty = [norm(x) for x in QTY_RE.findall(head)]
-    multi_deal = re.search(r"[x×*]\s*\d|\d+\s*(개|팩|박스|세트)", head)
+    head = re.sub(r"^\s*\[[^\]]*\]", " ", title)
+    # 가격이 든 괄호만 지운다. (4캔) 같은 수량 괄호는 남긴다
+    head = re.sub(r"\([^()]*(?:원|무료|무배)[^()]*\)?", " ", head)
+    need = 0.6 if (measures(head) or COUNT_RE.search(head)) else 0.8   # 수량이 없는 제목은 이름이 더 많이 겹쳐야 한다
     best = None
     for p in products:
         pn = norm(p["name"])
-        if qty and not all(x in pn for x in qty):
-            continue  # 용량·수량이 다르면 다른 상품으로 본다
-        if not multi_deal and re.search(r"[x×*]\s*\d|\+", p["name"]):
-            continue  # 단품 딜을 묶음 상품과 비교하지 않는다
+        if not same_pack(head, p["name"]):
+            continue
         score = sum(1 for w in q_tokens if norm(w) in pn) / len(q_tokens)
-        if score < 0.6:
+        if score < need:
             continue
         ref = p["total"] if free else p["min"]
         if best is None or ref < best["price"]:
@@ -470,7 +538,7 @@ def fetch_product_url(d):
                 except ValueError:
                     pass
         return None
-    soup = BeautifulSoup(S.get(d["url"], timeout=20).text, "html.parser")
+    soup = BeautifulSoup(fetch(d["url"], tries=2).text, "html.parser")
     if d["source"] == "루리웹":
         a = soup.select_one(".source_url a[href^=http]")
         return unwrap_ruliweb_url(a["href"]) if a else None
@@ -511,16 +579,49 @@ def toss_taca_id(url):
 
 
 # ── 메인 ─────────────────────────────────────────────────
+def revive(old, raw, failed, now):
+    """이번에 실패한 사이트의 이전 딜을 KEEP_HOURS 동안 유지한다. 이번에 읽힌 글(종료 포함)은 새 정보를 따른다."""
+    fresh = {d["id"] for d in raw}
+    kept = []
+    for o in old.get("deals", []):
+        if o.get("source") not in failed or o["id"] in fresh:
+            continue
+        seen_at = o.get("seen_at") or old.get("updated")
+        if not seen_at or now - datetime.fromisoformat(seen_at) > timedelta(hours=KEEP_HOURS):
+            continue
+        d = {k: o.get(k) for k in ("source", "id", "title", "url", "votes", "comments", "img", "price", "free_ship")}
+        d.update(src_cat=o.get("category") or "", ended=False, hot_badge=bool(o.get("popular")), seen_at=seen_at,
+                 posted=datetime.fromisoformat(o["posted"]) if o.get("posted") else None)
+        kept.append(d)
+    return kept
+
+
 def main():
-    raw, errors = [], []
+    raw, errors, failed = [], [], set()
+    old = load_json("deals.json", {})
     for name, fn in (("뽐뿌", scrape_ppomppu), ("루리웹", scrape_ruliweb), ("클리앙", scrape_clien), ("아카라이브", scrape_arca)):
+        got = []
         try:
-            got = fn()
-            raw += got
-            print(f"{name}: {len(got)}건")
+            fn(got)
+            if not got:                       # 빈 페이지가 온 경우 한 번 더 읽어 본다
+                time.sleep(5)
+                fn(got)
+            if not got:
+                raise RuntimeError("0건 수집")
         except Exception as e:  # 한 사이트가 막혀도 나머지는 계속
-            errors.append(f"{name}: {e}")
+            failed.add(name)
+            errors.append(f"{name}: {e}" + (f" · {len(got)}건만 수집" if got else ""))
             print(f"{name} 실패: {e}")
+        raw += got
+        print(f"{name}: {len(got)}건")
+
+    stamp = now_kst()
+    for d in raw:
+        d["seen_at"] = stamp.isoformat()
+    kept = revive(old, raw, failed, stamp)
+    if kept:
+        print(f"이전 딜 유지: {len(kept)}건")
+    raw += kept
 
     seen, deals = set(), []
     cutoff = now_kst() - timedelta(hours=MAX_AGE_HOURS)
@@ -602,6 +703,9 @@ def main():
             d["verdict"] = "new"          # 아직 반응이 적음
         elif d["danawa"] is None:
             d["verdict"] = "unverified"   # 반응 좋음, 다나와 비교 불가
+        elif d["danawa"]["diff"] > d["danawa"]["price"] * MAX_GAP:
+            d["verdict"] = "unverified"   # 차이가 지나치게 크면 비교 대상을 믿지 않는다
+            d["suspect"] = True
         elif d["danawa"]["diff"] > 0:
             d["verdict"] = "verified"     # 반응 좋음 + 다나와보다 쌈
         else:

@@ -1,18 +1,95 @@
 {
  "updated": "2026-12-22T10:04:08+09:00",
  "source": "sharelink.toss.im/links/best-ranking",
- "note": "과일은 직접 테스트해 보니 가격이 저렴해도 품질이 아쉬워서 일부러 싹 뺐습니다.",
+ "note": "과일은 직접 테스트해 보니 가격이 저렴해도 품질이 안 좋아서 싹 뺐습니다.",
  "items": [
-  {"rank": 1, "name": "원김치 쪽파김치, 가정용, 2kg, 1개", "tacaItemId": 2534121637, "commissionRate": 3, "shortUrl": "https://toss.shopping/_m/FWnlVao1", "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-07-24/e9a8a788-8378-4e14-b831-a8d76451c775.jpeg"},
-  {"rank": 2, "name": "스파클 생수, 무라벨, 1L, 24개", "tacaItemId": 36475475, "commissionRate": 3, "shortUrl": "https://toss.shopping/_m/N2bPSDBm", "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-03-09/ea1e9597-f8e7-4ba2-8811-35b1e338fafa.jpeg"},
-  {"rank": 3, "name": "리버티 딥슬립 입는 오버나이트, 대형, 4매입, 5팩", "tacaItemId": 861976337, "commissionRate": 3, "shortUrl": "https://toss.shopping/_m/7hGa2e6u", "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-02-13/a87f587f-c7cc-47ba-9e61-9895fcf8659f.jpeg"},
-  {"rank": 4, "name": "농심 신라면, 120g, 20개", "tacaItemId": 1408829939, "commissionRate": 5, "shortUrl": "https://toss.shopping/_m/LAPFPSC2", "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-04-06/ba9574b5-efd8-4dc9-82cf-7fa5cd9b5337.jpeg"},
-  {"rank": 5, "name": "바른 돼지국밥, 500g, 5개", "tacaItemId": 2261736857, "commissionRate": 3, "shortUrl": "https://toss.shopping/_m/HGN70rLc", "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-06-15/fc748c01-e1e5-4ced-899e-85bb69ecf463.jpeg"},
-  {"rank": 6, "name": "믈레코비타 아이러브밀크 3.5% 우유, 1L, 12개", "tacaItemId": 166937009, "commissionRate": 5, "shortUrl": "https://toss.shopping/_m/nGdik57k", "thumbnailUrl": "https://shopping.toss.im/live/temp/2025-08-29/dc11c172-4cb2-4934-9e16-cd13ce84054c.jpeg"},
-  {"rank": 7, "name": "대한민국농수산 착한감자탕, 5kg, 1개", "tacaItemId": 2712675827, "commissionRate": 5, "shortUrl": "https://toss.shopping/_m/DTCHgtDr", "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-04-22/5207a1bd-26d6-4fee-80fa-6fc8667f16de.jpeg"},
-  {"rank": 8, "name": "셰프애찬 청양 맵짤이, 225g, 2개", "tacaItemId": 2609356619, "commissionRate": 5, "shortUrl": "https://toss.shopping/_m/nEBQORw1", "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-07-22/329b9ae1-1c3d-4c23-879e-0b20ef9062c4.jpeg"},
-  {"rank": 9, "name": "유별난 이북식 왕만두, 1kg, 2봉", "tacaItemId": 2310519841, "commissionRate": 3, "shortUrl": "https://toss.shopping/_m/5Q0sfAn6", "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-06-22/58ae19b7-3542-4464-9218-1a922979f224.jpeg"},
-  {"rank": 10, "name": "마데퓨어 판테놀 10,000ppm 리페어 아이크림, 40ml, 3개", "tacaItemId": 109827819, "commissionRate": 3, "shortUrl": "https://toss.shopping/_m/V6xrCXga", "thumbnailUrl": "https://shopping.toss.im/live/temp/2025-05-30/8051fbfa-7068-4023-940a-f6937917d578.png"},
-  {"rank": 11, "name": "에브리워터 무라벨, 500ml, 40개", "tacaItemId": 12833301, "commissionRate": 5, "shortUrl": "https://toss.shopping/_m/FWTusa9k", "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-02-17/32d41410-98f1-42d9-a442-9e8820fad904.jpeg"}
+  {
+   "rank": 1,
+   "name": "원김치 쪽파김치, 가정용, 2kg, 1개",
+   "tacaItemId": 2534121637,
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/FWnlVao1",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-07-24/e9a8a788-8378-4e14-b831-a8d76451c775.jpeg"
+  },
+  {
+   "rank": 2,
+   "name": "스파클 생수, 무라벨, 1L, 24개",
+   "tacaItemId": 36475475,
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/N2bPSDBm",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-03-09/ea1e9597-f8e7-4ba2-8811-35b1e338fafa.jpeg"
+  },
+  {
+   "rank": 3,
+   "name": "리버티 딥슬립 입는 오버나이트, 대형, 4매입, 5팩",
+   "tacaItemId": 861976337,
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/7hGa2e6u",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-02-13/a87f587f-c7cc-47ba-9e61-9895fcf8659f.jpeg"
+  },
+  {
+   "rank": 4,
+   "name": "농심 신라면, 120g, 20개",
+   "tacaItemId": 1408829939,
+   "commissionRate": 5,
+   "shortUrl": "https://toss.shopping/_m/LAPFPSC2",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-04-06/ba9574b5-efd8-4dc9-82cf-7fa5cd9b5337.jpeg"
+  },
+  {
+   "rank": 5,
+   "name": "바른 돼지국밥, 500g, 5개",
+   "tacaItemId": 2261736857,
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/HGN70rLc",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-06-15/fc748c01-e1e5-4ced-899e-85bb69ecf463.jpeg"
+  },
+  {
+   "rank": 6,
+   "name": "믈레코비타 아이러브밀크 3.5% 우유, 1L, 12개",
+   "tacaItemId": 166937009,
+   "commissionRate": 5,
+   "shortUrl": "https://toss.shopping/_m/nGdik57k",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2025-08-29/dc11c172-4cb2-4934-9e16-cd13ce84054c.jpeg"
+  },
+  {
+   "rank": 7,
+   "name": "대한민국농수산 착한감자탕, 5kg, 1개",
+   "tacaItemId": 2712675827,
+   "commissionRate": 5,
+   "shortUrl": "https://toss.shopping/_m/DTCHgtDr",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-04-22/5207a1bd-26d6-4fee-80fa-6fc8667f16de.jpeg"
+  },
+  {
+   "rank": 8,
+   "name": "셰프애찬 청양 맵짤이, 225g, 2개",
+   "tacaItemId": 2609356619,
+   "commissionRate": 5,
+   "shortUrl": "https://toss.shopping/_m/nEBQORw1",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-07-22/329b9ae1-1c3d-4c23-879e-0b20ef9062c4.jpeg"
+  },
+  {
+   "rank": 9,
+   "name": "유별난 이북식 왕만두, 1kg, 2봉",
+   "tacaItemId": 2310519841,
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/5Q0sfAn6",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-06-22/58ae19b7-3542-4464-9218-1a922979f224.jpeg"
+  },
+  {
+   "rank": 10,
+   "name": "마데퓨어 판테놀 10,000ppm 리페어 아이크림, 40ml, 3개",
+   "tacaItemId": 109827819,
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/V6xrCXga",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2025-05-30/8051fbfa-7068-4023-940a-f6937917d578.png"
+  },
+  {
+   "rank": 11,
+   "name": "에브리워터 무라벨, 500ml, 40개",
+   "tacaItemId": 12833301,
+   "commissionRate": 5,
+   "shortUrl": "https://toss.shopping/_m/FWTusa9k",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-02-17/32d41410-98f1-42d9-a442-9e8820fad904.jpeg"
+  }
  ]
 }
