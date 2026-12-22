@@ -152,6 +152,7 @@ const TABS = [
   {key:"picks",    label:"🏆 쿠팡 베스트", note:"쿠팡에서 잘 팔리는 인기 식품만 추렸습니다."},
   {key:"tossbest", label:"🔥 토스 베스트", note:"토스쇼핑 인기 식품입니다. 과일은 직접 테스트해 보니 가격이 저렴해도 품질이 안 좋아서 싹 뺐습니다. 가격은 앱에서 바로 확인하실 수 있습니다."},
 ];
+const MY_STORE = "https://influencers.coupang.com/s/matmozip";
 const CAUTION = "✔️ 인기 딜은 빠르게 품절되거나 가격이 올라갈 수 있어요!";
 const ADMIN_TABS = [
   {key:"verified",   label:"✅ 검증 완료", note:"판매 페이지에서 가격을 직접 확인한 특가만 모았습니다."},
@@ -581,8 +582,8 @@ function render(){
   const list = $("#list"); list.replaceChildren();
   renderShared(list);
   if (state.tab==="picks"){
-    const items = ((state.picks||{}).items)||[], store = safeUrl((state.picks||{}).store);
-    if (items.length && store){ const l=el("a","tostore","🛒 스토어에서 한 번에 보기"); l.href=store; l.target="_blank"; l.rel="noopener sponsored"; list.append(l); }
+    const items = ((state.picks||{}).items)||[];
+    if (items.length){ const l=el("a","tostore","🛒 스토어에서 한 번에 보기"); l.href=MY_STORE; l.target="_blank"; l.rel="noopener sponsored"; list.append(l); }
     if (items.length) items.forEach(it => list.append(pickCard(it))); else if (state.loaded) list.append(el("div","empty","쿠팡 베스트 목록을 준비 중입니다."));
     return;
   }
