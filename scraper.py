@@ -300,13 +300,20 @@ def norm(s):
     return re.sub(r"\s+", "", s.lower()).replace("×", "x").replace("*", "x")
 
 
+DANAWA_OK = [True]   # 다나와가 한 번 막히면 이번 실행에서는 더 묻지 않고 바로 에누리로 간다
+
+
 def danawa_lookup(query):
     """다나와 통합검색 결과를 읽는다. 403 등 차단 시 에누리 Schema.org JSON-LD로 대체한다."""
+    if not DANAWA_OK[0]:
+        return enuri_lookup(query)
     url = "https://search.danawa.com/dsearch.php?query=" + quote(query)
     try:
         r = S.get(url, timeout=(10, 25))
     except requests.RequestException:
         r = None
+    if r is None or r.status_code != 200:
+        DANAWA_OK[0] = False
     if r is not None and r.status_code == 200:
         t = r.text
         u = t.replace('\\\\\\"', '"').replace('\\"', '"')
@@ -579,6 +586,29 @@ def toss_taca_id(url):
 
 
 # ── 메인 ─────────────────────────────────────────────────
+def deal_key(d):
+    """같은 상품인지 가리는 열쇠. 쿠팡은 상품 번호, 나머지는 상품 주소, 주소가 없으면 제목과 가격."""
+    u = d.get("product_url") or ""
+    m = re.search(r"coupang\.com/vp/products/(\d+)(?:\?.*?itemId=(\d+))?", u)
+    if m:
+        return f"cp{m.group(1)}-{m.group(2) or ''}"
+    p = urlparse(u)
+    if len(p.path) > 1:
+        return p.netloc + p.path + "?" + p.query
+    return norm(clean_for_search(d["title"])) + f"|{d.get('price')}"
+
+
+def dedupe(deals):
+    """같은 상품이 여러 번 올라오면 하나만 남긴다. 반응 좋은 글, 최근 글, 추천·댓글 순으로 고른다."""
+    best = {}
+    for d in deals:
+        rank = (d["popular"], d["posted"].timestamp() if d["posted"] else 0, d["votes"] * 3 + d["comments"])
+        k = deal_key(d)
+        if k not in best or rank > best[k][0]:
+            best[k] = (rank, d)
+    return [d for _, d in best.values()]
+
+
 def revive(old, raw, failed, now):
     """이번에 실패한 사이트의 이전 딜을 KEEP_HOURS 동안 유지한다. 이번에 읽힌 글(종료 포함)은 새 정보를 따른다."""
     fresh = {d["id"] for d in raw}
@@ -692,6 +722,11 @@ def main():
     posts = {k: v for k, v in posts.items() if now_ts - v["ts"] < 7 * 86400}
     with open("posts_cache.json", "w", encoding="utf-8") as f:
         json.dump(posts, f, ensure_ascii=False)
+
+    n = len(deals)
+    deals = dedupe(deals)
+    if len(deals) < n:
+        print(f"중복 정리: {n - len(deals)}건")
 
     # 내 링크(my_links.json): 글 번호나 상품 주소로 찾는다
     my = load_json("my_links.json", {})

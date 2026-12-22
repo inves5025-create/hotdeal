@@ -6,7 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
-<title>알짜 핫딜</title>
+<title>알짜 핫딜 · 진짜 싼 것만 골라낸 식품·생활용품 특가</title>
+<meta name="description" content="커뮤니티 핫딜 중 에누리 최저가보다 실제로 싼 식품·생활용품만 골라 보여 드립니다.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="알짜 핫딜">
+<meta property="og:description" content="최저가와 비교해 진짜 싼 식품·생활용품만 모았습니다.">
+<meta property="og:url" content="https://inves5025-create.github.io/hotdeal/">
+<meta property="og:image" content="https://inves5025-create.github.io/hotdeal/og.png">
+<link rel="canonical" href="https://inves5025-create.github.io/hotdeal/">
 <style>
   :root{
     --bg:#f6f5f2; --card:#fff; --ink:#1b1b1a; --sub:#6d6b66; --line:#e7e4de;
@@ -71,6 +79,10 @@
   .panel ol{list-style:none;display:grid;gap:6px;font-size:13px}
   .panel li{border-top:1px solid var(--line);padding-top:6px;overflow-wrap:anywhere}
   .num{font-size:12px;font-weight:800;background:var(--accent);color:var(--bg);border-radius:6px;padding:1px 7px}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .share{margin-top:8px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600}
+  .shared{border:2px solid var(--good);border-radius:16px;padding:8px;display:grid;gap:8px}
+  .shared p{font-size:13px;font-weight:700;color:var(--good);padding:2px 6px}
   h2{font-size:16px;margin:10px 4px 0}
   footer{max-width:720px;margin:16px auto 0;padding:0 16px;font-size:12px;color:var(--sub);line-height:1.5}
   footer a{color:var(--sub)}
@@ -192,7 +204,7 @@ function chips(){
         : deals.filter(d=>d.verdict===tb.key && inCat(d)).length;
     b.append(el("span","n", String(cnt)));
     b.setAttribute("aria-pressed", state.tab===tb.key);
-    b.onclick=()=>{state.tab=tb.key; save(); render();};
+    b.onclick=()=>{state.tab=tb.key; sharedId=null; save(); render();};
     t.append(b);
   });
   const c = $("#cats"); c.replaceChildren();
@@ -206,6 +218,27 @@ function chips(){
 }
 function save(){ try{ localStorage.setItem("hd_state", JSON.stringify({tab:state.tab,cat:state.cat})); }catch(e){} }
 
+// 공유: 쇼핑몰 링크가 아니라 이 사이트 주소를 보낸다. 받은 사람은 그 딜을 맨 위에서 본다.
+function shareBtn(d){
+  const b = el("button","share","공유"); b.type = "button";
+  b.onclick = async e => {
+    e.stopPropagation();
+    const url = location.origin + location.pathname + "?d=" + encodeURIComponent(d.id);
+    try{
+      if (navigator.share) await navigator.share({title:"알짜 핫딜", text:d.title, url});
+      else { await navigator.clipboard.writeText(d.title+"\n"+url); b.textContent = "복사됨"; setTimeout(()=>b.textContent="공유",1500); }
+    }catch(err){ if (err.name!=="AbortError") window.prompt("주소를 길게 눌러 복사하세요", url); }
+  };
+  return b;
+}
+let sharedId = new URLSearchParams(location.search).get("d");
+function renderShared(list){
+  if (!sharedId || !state.data) return;
+  const d = state.data.deals.find(x => x.id===sharedId), box = el("div","shared");
+  box.append(el("p",null, d ? "공유받은 딜" : "공유받은 딜은 끝났거나 목록에서 내려갔습니다. 지금 올라온 딜을 보여 드립니다."));
+  if (d) box.append(card(d));
+  list.append(box);
+}
 // 원래 사이트가 막혀 이전 정보를 보여 주는 딜인지
 const stale = d => d.seen_at && state.data && new Date(state.data.updated) - new Date(d.seen_at) > 5*60000;
 
@@ -236,7 +269,9 @@ function card(d, num){
     b.append(el("div","verdict v-warn", d.suspect ? `비교 가격(${won(dn && dn.price)})과 차이가 너무 커서 같은 상품인지 확인이 필요합니다` : d.price ? "에누리에서 같은 상품을 못 찾아 가격 비교 불가" : "제목에서 가격을 읽지 못해 비교 불가"));
   }
   b.append(el("div","stats", `추천 ${d.votes} · 댓글 ${d.comments}` + (stale(d) ? ` · ${ago(d.seen_at)} 확인한 정보` : "")));
-  if (mine){ const l=el("a","buy","바로 구매하기"); l.href=mine; l.target="_blank"; l.rel="noopener sponsored"; l.onclick=e=>e.stopPropagation(); b.append(l); }
+  const acts = el("div","acts");
+  if (mine){ const l=el("a","buy","바로 구매하기"); l.href=mine; l.target="_blank"; l.rel="noopener sponsored"; l.onclick=e=>e.stopPropagation(); acts.append(l); }
+  acts.append(shareBtn(d)); b.append(acts);
   if (admin) b.append(adminBlock(d, mine));
   a.append(b);
   return a;
@@ -463,6 +498,7 @@ function render(){
   renderErrors();
   renderBulk();
   const list = $("#list"); list.replaceChildren();
+  renderShared(list);
   if (state.tab==="tossbest"){
     $("#cats").style.display = "none";
     const items = (state.tossBest && state.tossBest.items) || [];
@@ -485,8 +521,10 @@ function render(){
   items.forEach(d => list.append(card(d)));
 }
 
+const showUpdated = () => { $("#updated").textContent = `${ago(state.data.updated)} 수집 · 자동 갱신`; };
+let loadedAt = 0;
 async function load(){
-  $("#reload").disabled = true; $("#updated").textContent = "불러오는 중…";
+  $("#reload").disabled = true; if (!state.data) $("#updated").textContent = "불러오는 중…";
   try{
     const [r, tb, cb] = await Promise.all([
       fetch("deals.json?t=" + Date.now(), {cache:"no-store"}),
@@ -497,9 +535,11 @@ async function load(){
     if (cb && cb.ok) state.coupangBest = await cb.json().catch(()=>null);
     if (!r.ok) throw new Error(r.status);
     state.data = await r.json();
-    $("#updated").textContent = `${ago(state.data.updated)} 수집 · 자동 갱신`;
+    loadedAt = Date.now(); showUpdated();
+    try{ localStorage.setItem("hd_cache", JSON.stringify(state.data)); }catch(_){}
   }catch(e){
-    $("#updated").textContent = "아직 수집된 데이터가 없습니다. 잠시 후 다시 열어 주세요.";
+    if (state.data) $("#updated").textContent = `연결이 불안정해 ${ago(state.data.updated)} 정보를 보여 드립니다.`;
+    else $("#updated").textContent = "아직 수집된 데이터가 없습니다. 잠시 후 다시 열어 주세요.";
   }
   $("#reload").disabled = false;
   render();
@@ -507,7 +547,11 @@ async function load(){
 $("#reload").onclick = load;
 setupAdmin();
 setupBulk();
+// 지난번 목록을 먼저 보여 주고(하루 이내) 새 목록을 받아 바꾼다
+try{ const c = JSON.parse(localStorage.getItem("hd_cache")||"null"); if (c && Date.now()-new Date(c.updated) < 86400000){ state.data = c; showUpdated(); render(); } }catch(e){}
 load();
+// 다른 앱에 갔다가 5분 넘어 돌아오면 새로 받는다. 관리자가 입력 중이면 건드리지 않는다
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !admin && Date.now()-loadedAt > 300000) load(); });
 </script>
 </body>
 </html>
