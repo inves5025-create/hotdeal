@@ -432,8 +432,14 @@ def load_json(path, default):
 
 
 def unwrap_ruliweb_url(url):
-    """bbs.ruliweb.com/link?ol=... 리다이렉트 주소를 실제 쇼핑몰 URL로 푼다."""
-    if not url or "bbs.ruliweb.com/link" not in url:
+    """bbs.ruliweb.com/link?ol=... 및 unsafelink.com/... 래퍼 주소를 실제 쇼핑몰 URL로 푼다."""
+    if not url:
+        return url
+    if url.startswith("https://unsafelink.com/"):
+        url = url[len("https://unsafelink.com/"):]
+    elif url.startswith("http://unsafelink.com/"):
+        url = url[len("http://unsafelink.com/"):]
+    if "bbs.ruliweb.com/link" not in url:
         return url
     qs = parse_qs(urlparse(url).query)
     ol = qs.get("ol", [""])[0]
