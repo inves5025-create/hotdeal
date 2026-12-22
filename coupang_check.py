@@ -22,6 +22,8 @@ def problems(items, least, now=None, need_at=False):
             bad.append(f"{n}: 쿠팡 사진이 없습니다")
         if type(it.get("price")) is not int or not 100 <= it["price"] <= 1_000_000:
             bad.append(f"{n}: 가격이 이상합니다")
+        if "was" in it and not (type(it["was"]) is int and type(it.get("price")) is int and it["price"] < it["was"] <= it["price"] * 10):
+            bad.append(f"{n}: 할인 전 가격이 이상합니다")
         if is_household(n):
             bad.append(f"{n}: 생활용품으로 보입니다")
         if it.get("url") in seen:

@@ -18,7 +18,8 @@
    "name": "제주삼다수 그린 무라벨, 2L, 12개",
    "url": "https://link.coupang.com/a/jGYQlYmp5w",
    "img": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/b617/eb1ef4cec391d4eb5e62b2b3840d70f924daefebdbaa76fa81463cd6b3c1.png",
-   "price": 12750
+   "price": 12750,
+   "was": 12960
   },
   {
    "name": "짜파게티 140g, 5개",
@@ -30,7 +31,8 @@
    "name": "만전김 두번구운 김밥용김 10p, 25g, 1개",
    "url": "https://link.coupang.com/a/jGYQGlxrIi",
    "img": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/86024123322562-8900aad7-8b77-483a-887f-1e0a0ac76e9f.jpg",
-   "price": 2990
+   "price": 2990,
+   "was": 4000
   },
   {
    "name": "육개장 사발면 86g, 6개",
@@ -42,19 +44,22 @@
    "name": "샘트리 촉촉한 맛병아리콩 오리지널, 20g, 20개",
    "url": "https://link.coupang.com/a/jGYQUAzuzk",
    "img": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/0522/a8e55fbc364484c2dea16c216429a066ef72cae98c379104ee49723f6003.png",
-   "price": 9590
+   "price": 9590,
+   "was": 18000
   },
   {
    "name": "코카콜라 오리지널, 190ml, 30개",
    "url": "https://link.coupang.com/a/jGYQ1c1sEC",
    "img": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/89720961368927-a2bc7a57-cb63-4376-b222-56cce7c5c2fd.jpg",
-   "price": 15740
+   "price": 15740,
+   "was": 21900
   },
   {
    "name": "햇반 백미밥, 210g, 12개",
    "url": "https://link.coupang.com/a/jGYQ73nL64",
    "img": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2ac4/cea9e101a1c68b00c7a685b52802410aedeb0ed80a401cad088bd6e3a765.jpg",
-   "price": 13700
+   "price": 13700,
+   "was": 17980
   },
   {
    "name": "가시제거연구소 고등어밥상 4~5입 (냉동), 550g, 1개",
@@ -66,13 +71,15 @@
    "name": "곰곰 2026년산 햅쌀 소중한 우리쌀 상등급, 10kg, 1개",
    "url": "https://link.coupang.com/a/jGYRmi031U",
    "img": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/104668365196847-23c1fd12-c627-4504-a4a1-15642b9de4bb.jpg",
-   "price": 33990
+   "price": 33990,
+   "was": 42800
   },
   {
    "name": "새미네부엌 잡내없이 부드러운 수육 보쌈 육수, 100g, 2개",
    "url": "https://link.coupang.com/a/jGYRugW89Q",
    "img": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/46536899813591-4657729a-0fb6-4bee-b419-b0302f640eef.png",
-   "price": 4680
+   "price": 4680,
+   "was": 6360
   },
   {
    "name": "펩시 콜라 제로슈가 라임향, 355ml, 24개",
@@ -84,13 +91,16 @@
    "name": "곰곰 광천 도시락김, 5g, 32개",
    "url": "https://link.coupang.com/a/jGYRHRXKFM",
    "img": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2103892798958148-0a1e71dc-9d14-4854-9c03-e7b13c2ab4ed.jpg",
-   "price": 9490
+   "price": 9490,
+   "was": 12900
   },
   {
    "name": "너구리 얼큰한맛 120g, 5개",
    "url": "https://link.coupang.com/a/jGYROK93qS",
    "img": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/823151683228-c86fcdef-e31d-442d-8397-e12a74e28c13.png",
-   "price": 4420
+   "price": 4420,
+   "was": 5000
   }
- ]
+ ],
+ "store": "https://influencers.coupang.com/s/matmozip"
 }
