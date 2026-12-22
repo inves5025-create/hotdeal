@@ -22,7 +22,12 @@ S.headers.update({"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
 MIN_VOTES = {"뽐뿌": 3, "루리웹": 3, "클리앙": 3, "아카라이브": 3}   # 추천 수
 MIN_COMMENTS = 10                                   # 또는 댓글 수
 MAX_AGE_HOURS = 72                                  # 3일 지난 글은 제외
-DANAWA_CACHE_HOURS = 6                              # 같은 상품 다나와 재조회 간격
+# 가격 비교 사이트에 묻는 횟수를 줄여 차단을 막는다
+FRESH_HOURS = 12       # 비교 가격을 찾은 상품을 다시 묻는 간격
+EMPTY_HOURS = 6        # 결과가 없던 상품을 다시 묻는 간격
+FAIL_HOURS = 2         # 막혔거나 실패한 상품을 다시 묻는 간격
+STALE_HOURS = 24       # 다시 묻지 못할 때 이전 비교 가격을 써도 되는 시간
+MAX_LOOKUPS = 12       # 한 번 실행에 묻는 최대 횟수 (나머지는 다음 15분에)
 
 KEEP_HOURS = 12        # 사이트가 막혔을 때 이전에 모은 딜을 유지하는 시간
 MAX_GAP = 0.6          # 비교 가격보다 60% 넘게 싸면 비교 대상이 잘못됐을 가능성이 커서 '검증 완료'로 보지 않음
@@ -291,6 +296,7 @@ STOP = set("무료 무배 무료배송 카드 쿠폰 할인 특가 핫딜 역대
 def clean_for_search(title):
     t = re.sub(r"\[[^\]]*\]", " ", title)
     t = re.sub(r"\([^)]*\)", " ", t)
+    t = re.sub(r"\([^)]*$", " ", t)          # 제목이 잘려 괄호가 안 닫힌 가격도 검색어에서 뺀다
     t = re.sub(r"[^\w\s.x×*]", " ", t)
     words = [w for w in t.split() if w not in STOP]
     return " ".join(words[:8])
@@ -586,6 +592,39 @@ def toss_taca_id(url):
 
 
 # ── 메인 ─────────────────────────────────────────────────
+def refresh_prices(queries, cache, now_ts, errors):
+    """비교 가격이 필요한 상품만 골라 묻는다. 한 번도 못 찾은 상품이 먼저, 그다음 오래된 순서."""
+    # 다나와가 막혀 있으면 6시간 동안은 묻지 않고 에누리로 간다
+    block = cache.get("_danawa_block")
+    DANAWA_OK[0] = not block or now_ts - block["ts"] > 6 * 3600
+    due = []
+    for q in dict.fromkeys(queries):
+        c = cache.get(q)
+        if c and now_ts - c.get("fail", 0) < FAIL_HOURS * 3600:
+            continue
+        if c and now_ts - c["ts"] < (FRESH_HOURS if c.get("products") else EMPTY_HOURS) * 3600:
+            continue
+        due.append((bool(c), c["ts"] if c else 0, q))
+    due.sort()
+    asked = blocked = 0
+    for _, _, q in due[:MAX_LOOKUPS]:
+        asked += 1
+        try:
+            cache[q] = {"ts": now_ts, "products": danawa_lookup(q)}
+            blocked = 0
+        except Exception as e:
+            errors.append(f"가격 비교({q}): {e}")
+            old = cache.get(q) or {"ts": now_ts, "products": []}
+            cache[q] = {**old, "fail": now_ts}       # 이전에 찾은 가격은 지우지 않는다
+            blocked += 1
+            if blocked >= 2:                         # 연달아 막히면 이번 실행에서는 그만 묻는다
+                break
+        time.sleep(1.5)
+    if not DANAWA_OK[0] and not (block and now_ts - block["ts"] <= 6 * 3600):
+        cache["_danawa_block"] = {"ts": now_ts, "products": []}
+    print(f"가격 비교: 필요 {len(due)}건 중 {asked}건 조회, 저장된 값 사용 {len(set(queries)) - len(due)}건")
+
+
 def deal_key(d):
     """같은 상품인지 가리는 열쇠. 쿠팡은 상품 번호, 나머지는 상품 주소, 주소가 없으면 제목과 가격."""
     u = d.get("product_url") or ""
@@ -682,20 +721,14 @@ def main():
 
     cache = load_cache()
     now_ts = time.time()
+    want = [d for d in deals if d["popular"] and d["price"]]
+    refresh_prices([clean_for_search(d["title"]) for d in want], cache, now_ts, errors)
     for d in deals:
         d["danawa"] = None
-        if not (d["popular"] and d["price"]):
+    for d in want:
+        hit = cache.get(clean_for_search(d["title"])) or {}
+        if not hit.get("products") or now_ts - hit["ts"] > STALE_HOURS * 3600:
             continue
-        q = clean_for_search(d["title"])
-        hit = cache.get(q)
-        if not hit or not hit.get("products") or now_ts - hit["ts"] > DANAWA_CACHE_HOURS * 3600:
-            try:
-                hit = {"ts": now_ts, "products": danawa_lookup(q)}
-                cache[q] = hit
-                time.sleep(1.5)
-            except Exception as e:
-                errors.append(f"다나와({q}): {e}")
-                continue
         m = best_match(d["title"], hit["products"], d["free_ship"])
         if m:
             m["diff"] = m["price"] - d["price"]
