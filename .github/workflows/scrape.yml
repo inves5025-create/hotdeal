@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - name: 저장소 받기
         uses: actions/checkout@v4
@@ -102,4 +102,15 @@ jobs:
 
       - name: GitHub Pages 배포
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      # GitHub 가 방금 올린 사이트 파일을 바로 찾지 못하는 일이 있어 잠시 뒤 한 번 더 배포한다
+      - name: 배포 재시도 대기
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: GitHub Pages 배포 재시도
+        id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
