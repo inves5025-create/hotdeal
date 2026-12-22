@@ -8,6 +8,7 @@ import re
 import time
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote, urljoin
+from urllib.robotparser import RobotFileParser
 
 import requests
 from bs4 import BeautifulSoup
@@ -625,6 +626,125 @@ def refresh_prices(queries, cache, now_ts, errors):
     print(f"가격 비교: 필요 {len(due)}건 중 {asked}건 조회, 저장된 값 사용 {len(set(queries)) - len(due)}건")
 
 
+CONFIRM_HOURS = 6      # 지금 가격을 확인한 뒤 '검증 완료'로 보여 주는 시간
+LIVE_HOURS = 3         # 판매 페이지를 다시 읽는 간격
+MAX_LIVE = 8           # 한 번 실행에 읽는 판매 페이지 수
+# 자동으로 읽어 볼 쇼핑몰. 쿠팡·네이버·토스는 자동으로 읽지 않는다 (관리자가 직접 확인)
+LIVE_HOSTS = ("www.lotteon.com", "item.gmarket.co.kr", "m.gmarket.co.kr", "store.kakao.com")
+
+
+def read_live(html):
+    """판매 페이지가 공개한 상품 정보(JSON-LD, 메타 태그)에서 현재 가격과 품절 여부를 읽는다. 못 읽으면 None."""
+    soup = BeautifulSoup(html, "html.parser")
+    found = []
+
+    def walk(x):
+        if isinstance(x, list):
+            for y in x:
+                walk(y)
+        elif isinstance(x, dict):
+            kind = x.get("@type")
+            if kind == "Product" or (isinstance(kind, list) and "Product" in kind):
+                offers = x.get("offers") or []
+                for o in offers if isinstance(offers, list) else [offers]:
+                    if isinstance(o, dict):
+                        found.append((o.get("lowPrice") or o.get("price"), str(o.get("availability") or "")))
+            walk(x.get("@graph") or [])
+
+    for s in soup.select('script[type="application/ld+json"]'):
+        try:
+            walk(json.loads(s.string or ""))
+        except ValueError:
+            continue
+    if not found:
+        m = soup.select_one('meta[property="product:price:amount"], meta[property="og:price:amount"]')
+        a = soup.select_one('meta[property="product:availability"], meta[property="og:availability"]')
+        if m:
+            found.append((m.get("content"), (a.get("content") or "") if a else ""))
+    prices, sold = [], []
+    for price, avail in found:
+        try:
+            v = int(float(str(price).replace(",", "")))
+        except ValueError:
+            continue
+        if v > 0:
+            prices.append(v)
+            sold.append(bool(re.search(r"out\s*of\s*stock|sold\s*out|discontinued", avail, re.I)))
+    if len(set(prices)) != 1:      # 옵션마다 가격이 다르면 어느 것인지 알 수 없으므로 판단하지 않는다
+        return None
+    return {"price": prices[0], "sold": all(sold)}
+
+
+def robots_ok(host, url, seen={}):
+    """쇼핑몰이 robots.txt 로 막아 둔 주소는 읽지 않는다. robots.txt 를 못 읽어도 읽지 않는다."""
+    if host not in seen:
+        rp = RobotFileParser()
+        try:
+            r = S.get(f"https://{host}/robots.txt", timeout=(10, 15))
+            rp.parse(r.text.splitlines() if r.status_code == 200 else [] if r.status_code == 404 else ["User-agent: *", "Disallow: /"])
+        except requests.RequestException:
+            rp.parse(["User-agent: *", "Disallow: /"])
+        seen[host] = rp
+    return seen[host].can_fetch("*", url)
+
+
+def check_live(deals, cache, now_ts, errors):
+    """판매 페이지의 현재 가격을 확인해 d['live'] 에 넣는다."""
+    asked, bad = 0, set()
+    for d in deals:
+        url = d.get("product_url") or ""
+        host = urlparse(url).netloc
+        if host not in LIVE_HOSTS or not (d["popular"] and d["price"]):
+            continue
+        key = "_live|" + url
+        c = cache.get(key)
+        if (not c or now_ts - c["ts"] > LIVE_HOURS * 3600) and host not in bad and asked < MAX_LIVE:
+            asked += 1
+            try:
+                got = read_live(fetch(url, tries=1).text) if robots_ok(host, url) else None
+                c = {"ts": now_ts, "products": [], "live": got}
+                print(f"현재 가격 확인({host}): {got or '읽을 수 없음'}")
+            except Exception as e:
+                bad.add(host)                      # 막히면 이번 실행에서는 그 쇼핑몰을 더 열지 않는다
+                errors.append(f"현재 가격({host}): {e}")
+                c = {"ts": now_ts, "products": [], "live": None}
+            cache[key] = c
+            time.sleep(1.5)
+        if c and c.get("live") and now_ts - c["ts"] < CONFIRM_HOURS * 3600:
+            d["live"] = {**c["live"], "at": datetime.fromtimestamp(c["ts"], KST).isoformat()}
+
+
+def judge(d, confirmed, now):
+    """'검증 완료'는 지금 가격을 확인한 딜에만 붙인다."""
+    ok = confirmed.get(d["id"]) or {}
+    try:
+        at = datetime.fromisoformat(ok["at"].replace("Z", "+00:00"))
+        manual = timedelta(0) <= now - at + timedelta(minutes=10) and now - at < timedelta(hours=CONFIRM_HOURS)
+    except (KeyError, ValueError, AttributeError, TypeError):
+        manual = False
+    live = d.pop("live", None)
+    if manual:                                      # 관리자가 직접 본 가격이 가장 확실하다
+        d["price"] = ok.get("price") or d["price"]
+        d["confirmed"] = {"at": ok["at"], "by": "사람"}
+    elif live and not live["sold"] and live["price"] <= d["price"]:
+        d["price"] = live["price"]
+        d["confirmed"] = {"at": live["at"], "by": "자동"}
+    elif live:
+        d["now"] = live                             # 품절이거나 표시 가격이 글보다 비쌈 (쿠폰 때문일 수도 있음)
+    dn = d["danawa"]
+    if dn:
+        dn["diff"] = dn["price"] - d["price"]
+        if dn["diff"] > dn["price"] * MAX_GAP:
+            d["suspect"] = True
+    if not d["popular"] and not manual:
+        return "new"
+    if dn and dn["diff"] <= 0:
+        return "fake"
+    if manual or (d.get("confirmed") and dn and not d.get("suspect")):
+        return "verified"
+    return "unverified"
+
+
 def deal_key(d):
     """같은 상품인지 가리는 열쇠. 쿠팡은 상품 번호, 나머지는 상품 주소, 주소가 없으면 제목과 가격."""
     u = d.get("product_url") or ""
@@ -773,18 +893,16 @@ def main():
     for d in deals:
         d["my_link"] = my.get(d["id"]) or (my.get(d["product_url"]) if d.get("product_url") else None)
 
+    # 관리자가 끝났다고 표시한 딜과 판매 페이지에서 품절로 나온 딜은 내린다
+    check_live(deals, cache, now_ts, errors)
+    ended = my.get("_ended") or {}
+    n = len(deals)
+    deals = [d for d in deals if d["id"] not in ended and not (d.get("live") or {}).get("sold")]
+    if len(deals) < n:
+        print(f"품절·종료로 내림: {n - len(deals)}건")
+
     for d in deals:
-        if not d["popular"]:
-            d["verdict"] = "new"          # 아직 반응이 적음
-        elif d["danawa"] is None:
-            d["verdict"] = "unverified"   # 반응 좋음, 다나와 비교 불가
-        elif d["danawa"]["diff"] > d["danawa"]["price"] * MAX_GAP:
-            d["verdict"] = "unverified"   # 차이가 지나치게 크면 비교 대상을 믿지 않는다
-            d["suspect"] = True
-        elif d["danawa"]["diff"] > 0:
-            d["verdict"] = "verified"     # 반응 좋음 + 다나와보다 쌈
-        else:
-            d["verdict"] = "fake"         # 다나와가 같거나 더 쌈
+        d["verdict"] = judge(d, my.get("_confirmed") or {}, stamp)
         d["posted"] = d["posted"].isoformat() if d["posted"] else None
         for k in ("ended", "hot_badge", "src_cat"):
             d.pop(k, None)
