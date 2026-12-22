@@ -5,6 +5,7 @@ deals.json 에서 토스 딜을 찾아 내 쉐어링크를 발급하고 my_links
 import json
 import os
 import time
+from datetime import datetime
 
 import requests
 
@@ -42,6 +43,27 @@ def issue(token, taca_id):
     return None, f"HTTP {r.status_code} {json.dumps(j, ensure_ascii=False)[:200]}"
 
 
+def wake_scraper():
+    """GitHub 예약 실행이 자주 빠지므로, 15분마다 도는 이 서버가 수집을 직접 시작시킨다.
+    토큰에 이 저장소의 Actions 쓰기 권한이 있어야 한다. 토큰 값은 출력하지 않는다."""
+    try:
+        age = time.time() - datetime.fromisoformat(load("deals.json", {})["updated"]).timestamp()
+        if age < 10 * 60:
+            print("수집 시작 요청: 방금 수집됨, 건너뜀")
+            return
+        token = os.environ.get("GITHUB_TOKEN")
+        if not token:
+            print("수집 시작 요청: GITHUB_TOKEN 없음")
+            return
+        r = requests.post(
+            "https://api.github.com/repos/inves5025-create/hotdeal/actions/workflows/scrape.yml/dispatches",
+            timeout=20, json={"ref": "main"},
+            headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
+        print(f"수집 시작 요청: HTTP {r.status_code}")
+    except Exception as e:  # 여기서 실패해도 토스 링크 발급에는 영향이 없게 한다
+        print(f"수집 시작 요청 실패: {type(e).__name__}")
+
+
 def main():
     deals = load("deals.json", {}).get("deals", [])
     links = load("my_links.json", {})
@@ -76,4 +98,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        wake_scraper()
