@@ -1,4 +1,4 @@
-"""토스 BEST 목록 정리기: 과일 자동 제외 + 가격 정보 제거
+"""토스 BEST 목록 정리기: 과일·생활용품 자동 제외 + 가격 정보 제거
   python toss_best.py            지금 toss_best.json 을 점검해 과일·가격이 있으면 뺀다 (자동 수집 때마다 실행)
   python toss_best.py 새목록.json   새로 뽑은 목록으로 바꾸면서 같은 규칙을 적용한다
 """
@@ -20,6 +20,16 @@ PROCESSED = re.compile(
     r"|세제|유연제|샴푸|린스|바디|로션|크림|비누|치약|향|티슈|방향제|디퓨저|비타민|영양제|프로틴|단백질|식초")
 
 
+HOUSEHOLD = re.compile(
+    r"생리대|오버나이트|라이너|아이크림|크림,|로션|샴푸|린스|바디|비누|치약|칫솔|미스트|헤어|향수|디퓨저|방향제|탈취|세제|유연제"
+    r"|키친타[월올]|화장지|휴지|물티슈|마스크|면도|양말|담요|베개|토퍼|매트|비타민|영양제|수건|행주|수세미")
+
+
+def is_household(name):
+    """생활용품은 지금 사이트에 보여 주지 않는다."""
+    return bool(HOUSEHOLD.search(name or ""))
+
+
 def is_fruit(name):
     # '한라봉향', '사과향' 의 '향'은 가공품이지만 천혜향·레드향 같은 품종 이름은 과일이다
     t = re.sub(r"(천혜|레드|황금|카라)향", "감귤", name or "")
@@ -32,7 +42,7 @@ def clean(data):
     for it in items:
         if not it.get("name") or not str(it.get("shortUrl", "")).startswith("https://"):
             dropped.append(it.get("name") or "(이름 없음)")
-        elif is_fruit(it["name"]):
+        elif is_fruit(it["name"]) or is_household(it["name"]):
             dropped.append(it["name"])
         else:
             kept.append({k: it[k] for k in KEEP if it.get(k) is not None})

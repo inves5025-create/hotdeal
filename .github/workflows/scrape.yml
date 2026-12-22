@@ -14,6 +14,7 @@ on:
       - 'coupang_links.py'
       - 'toss_best.py'
       - 'toss_best.json'
+      - 'coupang_picks.json'
       - '.github/workflows/scrape.yml'
 
 permissions:
@@ -89,7 +90,7 @@ jobs:
       - name: 사이트 파일만 모으기
         run: |
           mkdir _site
-          cp index.html og.png deals.json toss_best.json _site/
+          cp index.html og.png deals.json toss_best.json coupang_picks.json _site/
           if [ -f coupang_best.json ]; then cp coupang_best.json _site/; fi
 
       - name: GitHub Pages 설정

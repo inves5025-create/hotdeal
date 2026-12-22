@@ -726,6 +726,8 @@ def judge(d, confirmed, now):
     if manual:                                      # 관리자가 직접 본 가격이 가장 확실하다
         d["price"] = ok.get("price") or d["price"]
         d["confirmed"] = {"at": ok["at"], "by": "사람"}
+        if str(ok.get("img", "")).startswith("https://"):
+            d["img"] = ok["img"]                    # 커뮤니티 캡처 대신 쇼핑몰 상품 사진
     elif live and not live["sold"] and live["price"] <= d["price"]:
         d["price"] = live["price"]
         d["confirmed"] = {"at": live["at"], "by": "자동"}
