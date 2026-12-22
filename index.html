@@ -92,6 +92,7 @@
 const TABS = [
   {key:"verified",   label:"✅ 검증 완료", note:"추천·댓글 기준을 넘고, 에누리에서 같은 상품의 가장 싼 가격보다 실제로 싼 딜만 모았습니다."},
   {key:"tossbest",   label:"🔥 토스 BEST", note:"토스쇼핑 인기 상품입니다. 과일은 직접 테스트해 보니 가격이 저렴해도 품질이 안 좋아서 싹 뺐습니다. 가격은 앱에서 실시간으로 확인해 주세요."},
+  {key:"coupang",    label:"🟠 쿠팡 핫딜", note:"커뮤니티에서 올라온 쿠팡 핫딜만 따로 모았습니다. 파트너스 링크가 연결된 상품은 바로 구매하기로 열립니다."},
   {key:"unverified", label:"🔎 반응 좋음", note:"커뮤니티 반응은 좋지만 최저가 비교는 못 한 딜입니다. 직접 확인해 주세요."},
   {key:"fake",       label:"❌ 탈락",     note:"같거나 더 싼 가격이 있어서 '진짜 특가'가 아니라고 판단한 딜입니다."},
   {key:"new",        label:"🆕 새 글",    note:"아직 추천·댓글이 기준에 못 미친 새 글입니다."},
@@ -136,7 +137,9 @@ function chips(){
     const b = el("button","chip",tb.label); b.type="button";
     const cnt = tb.key==="tossbest"
       ? ((state.tossBest && state.tossBest.items) ? state.tossBest.items.length : 0)
-      : deals.filter(d=>d.verdict===tb.key && inCat(d)).length;
+      : tb.key==="coupang"
+        ? deals.filter(d=>d.store==="coupang" && d.verdict!=="fake" && inCat(d)).length
+        : deals.filter(d=>d.verdict===tb.key && inCat(d)).length;
     b.append(el("span","n", String(cnt)));
     b.setAttribute("aria-pressed", state.tab===tb.key);
     b.onclick=()=>{state.tab=tb.key; save(); render();};
@@ -169,14 +172,14 @@ function card(d){
   if (d.verdict==="verified" && dn){
     const pct = Math.round(dn.diff / dn.price * 100);
     const v = el("div","verdict v-good");
-    v.append(document.createTextNode(`다나와 최저 ${won(dn.price)}보다 ${won(dn.diff)} (${pct}%) 쌈 · `));
+    v.append(document.createTextNode(`에누리 최저 ${won(dn.price)}보다 ${won(dn.diff)} (${pct}%) 쌈 · `));
     addDanawaLink(v, dn); b.append(v);
   } else if (d.verdict==="fake" && dn){
     const v = el("div","verdict v-bad");
-    v.append(document.createTextNode(dn.diff===0 ? `다나와에도 ${won(dn.price)}로 같은 가격 · ` : `다나와 ${won(dn.price)}가 ${won(-dn.diff)} 더 쌈 · `));
+    v.append(document.createTextNode(dn.diff===0 ? `에누리에도 ${won(dn.price)}로 같은 가격 · ` : `에누리 ${won(dn.price)}가 ${won(-dn.diff)} 더 쌈 · `));
     addDanawaLink(v, dn); b.append(v);
   } else if (d.verdict==="unverified"){
-    b.append(el("div","verdict v-warn", d.price ? "다나와에서 같은 상품을 못 찾아 가격 비교 불가" : "제목에서 가격을 읽지 못해 비교 불가"));
+    b.append(el("div","verdict v-warn", d.price ? "에누리에서 같은 상품을 못 찾아 가격 비교 불가" : "제목에서 가격을 읽지 못해 비교 불가"));
   }
   b.append(el("div","stats", `추천 ${d.votes} · 댓글 ${d.comments}`));
   if (mine){ const l=el("a","buy","바로 구매하기"); l.href=mine; l.target="_blank"; l.rel="noopener sponsored"; l.onclick=e=>e.stopPropagation(); b.append(l); }
@@ -241,7 +244,7 @@ function setupAdmin(){
 }
 function addDanawaLink(v, dn){
   const u = safeUrl(dn.url); if (!u) return;
-  const l = el("a",null,"다나와 보기"); l.href=u; l.target="_blank"; l.rel="noopener";
+  const l = el("a",null,"에누리 보기"); l.href=u; l.target="_blank"; l.rel="noopener";
   l.title = dn.name; l.onclick = e => e.stopPropagation();
   v.append(l);
 }
@@ -267,8 +270,15 @@ function tossBestCard(it){
   return a;
 }
 
+function renderErrors(){
+  const errs = $("#errs"); errs.replaceChildren();
+  if (!admin || !state.data) return;
+  (state.data.errors||[]).filter(e=>!e.startsWith("다나와(")).forEach(e => errs.append(el("div","err","[관리자] 수집 실패: "+e)));
+}
+
 function render(){
   chips();
+  renderErrors();
   const list = $("#list"); list.replaceChildren();
   if (state.tab==="tossbest"){
     $("#cats").style.display = "none";
@@ -279,7 +289,12 @@ function render(){
   }
   $("#cats").style.display = "flex";
   if (!state.data) return;
-  const items = state.data.deals.filter(d => d.verdict===state.tab && (state.cat==="전체" || d.category===state.cat));
+  const ORDER = {verified:0, unverified:1, new:2, fake:3};
+  const items = state.tab==="coupang"
+    ? state.data.deals
+        .filter(d => d.store==="coupang" && d.verdict!=="fake" && (state.cat==="전체" || d.category===state.cat))
+        .sort((a,b) => (ORDER[a.verdict]??9) - (ORDER[b.verdict]??9))
+    : state.data.deals.filter(d => d.verdict===state.tab && (state.cat==="전체" || d.category===state.cat));
   if (!items.length){ list.append(el("div","empty","지금은 이 조건에 맞는 딜이 없습니다.")); return; }
   items.forEach(d => list.append(card(d)));
 }
@@ -295,8 +310,6 @@ async function load(){
     if (!r.ok) throw new Error(r.status);
     state.data = await r.json();
     $("#updated").textContent = `${ago(state.data.updated)} 수집 · 15분마다 자동 갱신`;
-    const errs = $("#errs"); errs.replaceChildren();
-    (state.data.errors||[]).filter(e=>!e.startsWith("다나와(")).forEach(e => errs.append(el("div","err","수집 실패: "+e)));
   }catch(e){
     $("#updated").textContent = "아직 수집된 데이터가 없습니다. 잠시 후 다시 열어 주세요.";
   }
