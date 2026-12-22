@@ -240,7 +240,7 @@ function renderShared(list){
   list.append(box);
 }
 // 원래 사이트가 막혀 이전 정보를 보여 주는 딜인지
-const stale = d => d.seen_at && state.data && new Date(state.data.updated) - new Date(d.seen_at) > 5*60000;
+const stale = d => d.kept && d.seen_at;
 
 function card(d, num){
   const a = el("div","card"); const u = safeUrl(d.url);

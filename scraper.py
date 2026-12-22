@@ -620,8 +620,10 @@ def revive(old, raw, failed, now):
         if not seen_at or now - datetime.fromisoformat(seen_at) > timedelta(hours=KEEP_HOURS):
             continue
         d = {k: o.get(k) for k in ("source", "id", "title", "url", "votes", "comments", "img", "price", "free_ship")}
-        d.update(src_cat=o.get("category") or "", ended=False, hot_badge=bool(o.get("popular")), seen_at=seen_at,
+        d.update(src_cat=o.get("category") or "", ended=False, hot_badge=bool(o.get("popular")), seen_at=seen_at, kept=True,
                  posted=datetime.fromisoformat(o["posted"]) if o.get("posted") else None)
+        if o.get("product_url"):
+            d["known_url"] = o["product_url"]       # 이미 알아낸 상품 주소는 다시 읽지 않는다
         kept.append(d)
     return kept
 
@@ -702,13 +704,18 @@ def main():
     # 반응 좋은 딜은 게시글에서 실제 쇼핑몰 주소를 가져온다 (한 번 읽은 글은 기억)
     posts = load_json("posts_cache.json", {})
     for d in deals:
-        if d["id"] not in posts and d["popular"]:
+        known = d.pop("known_url", None)
+        if known and d["id"] not in posts:
+            posts[d["id"]] = {"ts": now_ts, "product_url": known}
+        # 이번에 막힌 사이트는 본문도 열리지 않으므로 묻지 않는다 (한 건마다 시간 초과를 기다리는 것을 막음)
+        if d["id"] not in posts and d["popular"] and d["source"] not in failed:
             try:
                 posts[d["id"]] = {"ts": now_ts, "product_url": fetch_product_url(d)}
                 time.sleep(1)
             except Exception as e:
                 errors.append(f"본문({d['id']}): {e}")
-                continue
+                if not re.search(r"HTTP (404|410)", str(e)):   # 삭제된 글이 아니라 막힌 것이면
+                    failed.add(d["source"])                    # 이번 실행에서는 그 사이트 본문을 더 열지 않는다
         pu = unwrap_ruliweb_url((posts.get(d["id"]) or {}).get("product_url"))
         if d["id"] in posts and pu:
             posts[d["id"]]["product_url"] = pu
