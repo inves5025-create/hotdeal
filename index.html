@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
 <title>알짜 핫딜 · 진짜 싼 것만 골라낸 식품·생활용품 특가</title>
-<meta name="description" content="커뮤니티 핫딜 중 에누리 최저가보다 실제로 싼 식품·생활용품만 골라 보여 드립니다.">
+<meta name="description" content="지금 살 만한 식품·생활용품 특가만 골라 모았습니다.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="알짜 핫딜">
@@ -139,18 +139,18 @@
   이 페이지의 일부 구매 링크는 쿠팡 파트너스·토스쇼핑 쉐어링크·네이버 쇼핑커넥트·G마켓 큐레이터 등 제휴 링크이며, 이를 통해 구매하시면 운영자가 일정액의 수수료를 받을 수 있습니다.
   이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
   이 포스팅은 쿠팡 인플루언서 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
-  가격·재고는 수집 시점 기준이라 실제와 다를 수 있습니다.
+  가격과 재고는 바뀔 수 있으니 구매 전에 판매 페이지에서 확인해 주세요.
   · <a href="#" id="adminLink">관리자</a>
 </footer>
 
 <script>
 const TABS = [
-  {key:"coupang",    label:"🟠 쿠팡 핫딜", note:"커뮤니티에 올라온 쿠팡 핫딜입니다. ✔ 표시는 지금 가격을 확인한 상품이고, 나머지는 가격이 달라졌을 수 있습니다."},
-  {key:"verified",   label:"✅ 검증 완료", note:"판매 페이지에서 지금 가격을 확인한 딜만 모았습니다. 확인한 지 6시간이 지나면 자동으로 내려갑니다."},
+  {key:"coupang",    label:"🟠 쿠팡 핫딜", note:"✔ 표시는 가격을 직접 확인한 특가입니다. 나머지는 가격이 달라졌을 수 있습니다."},
   {key:"tossbest",   label:"🔥 토스 BEST", note:"토스쇼핑 인기 상품입니다. 과일은 직접 테스트해 보니 가격이 저렴해도 품질이 안 좋아서 싹 뺐습니다. 가격은 앱에서 실시간으로 확인해 주세요."},
-  {key:"unverified", label:"🔎 확인 전", note:"커뮤니티 반응은 좋지만 지금도 그 가격인지는 아직 확인하지 않은 딜입니다. 품절이거나 가격이 올랐을 수 있습니다."},
+  {key:"verified",   label:"✅ 검증 완료", note:"판매 페이지에서 가격을 직접 확인한 특가만 모았습니다."},
+  {key:"unverified", label:"🔎 확인 전", note:"아직 가격을 확인하지 않은 상품입니다. 품절이거나 가격이 올랐을 수 있습니다."},
   {key:"fake",       label:"❌ 탈락",     note:"같거나 더 싼 가격이 있어서 '진짜 특가'가 아니라고 판단한 딜입니다."},
-  {key:"new",        label:"🆕 새 글",    note:"아직 추천·댓글이 기준에 못 미친 새 글입니다."},
+  {key:"new",        label:"🆕 새 글",    note:"새로 들어온 상품입니다. 아직 가격을 확인하지 않았습니다."},
 ];
 const CATS = ["전체","식품","생활용품"];
 // 쇼핑몰별 '내 링크 만들기' 화면 (주소를 모르는 곳은 null: 상품 주소 복사만 제공)
@@ -191,6 +191,11 @@ function expire(data){
   data.deals.forEach(d => { if (d.verdict==="verified" && !(d.confirmed && Date.now()-new Date(d.confirmed.at) < CONFIRM_MS)){ d.verdict = "unverified"; delete d.confirmed; } });
   return data;
 }
+// 제목에서 쇼핑몰 표시와 괄호 속 옛 가격을 뺀다 (쇼핑몰은 배지로, 가격은 아래에 따로 보인다)
+const cleanTitle = d => { let t = d.title; if (d.store) t = t.replace(/^\s*\[[^\]]*\]\s*/, ""); if (d.price) t = t.replace(/\s*\([^()]*\d[\d,]*\s*원[^()]*\)?\s*$/, ""); return t.trim() || d.title; };
+// 살 수 있는 상품 주소가 없는 딜은 방문자에게 보이지 않는다
+const buyable = d => admin || !!mineOf(d) || !!shopUrl(d);
+const allDeals = () => state.data ? state.data.deals.filter(buyable) : [];
 const mineOf = d => safeUrl(localLinks[d.id] !== undefined ? localLinks[d.id] : d.my_link);
 // 카드 전체를 눌러도, 키보드 Enter 로도 열리게 한다
 function openable(a, url){
@@ -201,7 +206,7 @@ function openable(a, url){
 const safeUrl = u => (typeof u==="string" && u.startsWith("https://")) ? u : null;
 
 function chips(){
-  const deals = state.data ? state.data.deals : [];
+  const deals = allDeals();
   const inCat = d => state.cat==="전체" || d.category===state.cat;
   const t = $("#tabs"); t.replaceChildren();
   TABS.forEach(tb=>{
@@ -234,8 +239,8 @@ function shareBtn(d){
     e.stopPropagation();
     const url = location.origin + location.pathname + "?d=" + encodeURIComponent(d.id);
     try{
-      if (navigator.share) await navigator.share({title:"알짜 핫딜", text:d.title, url});
-      else { await navigator.clipboard.writeText(d.title+"\n"+url); b.textContent = "복사됨"; setTimeout(()=>b.textContent="공유",1500); }
+      if (navigator.share) await navigator.share({title:"알짜 핫딜", text:cleanTitle(d), url});
+      else { await navigator.clipboard.writeText(cleanTitle(d)+"\n"+url); b.textContent = "복사됨"; setTimeout(()=>b.textContent="공유",1500); }
     }catch(err){ if (err.name!=="AbortError") window.prompt("주소를 길게 눌러 복사하세요", url); }
   };
   return b;
@@ -243,7 +248,7 @@ function shareBtn(d){
 let sharedId = new URLSearchParams(location.search).get("d");
 function renderShared(list){
   if (!sharedId || !state.data) return;
-  const d = state.data.deals.find(x => x.id===sharedId), box = el("div","shared");
+  const d = allDeals().find(x => x.id===sharedId), box = el("div","shared");
   box.append(el("p",null, d ? "공유받은 딜" : "공유받은 딜은 끝났거나 목록에서 내려갔습니다. 지금 올라온 딜을 보여 드립니다."));
   if (d) box.append(card(d));
   list.append(box);
@@ -252,20 +257,22 @@ function renderShared(list){
 const stale = d => d.kept && d.seen_at;
 
 function card(d, num){
-  const a = el("div","card"); const shop = shopUrl(d), u = shop || safeUrl(d.url);
+  const a = el("div","card"); const shop = shopUrl(d), u = shop;
   if (u) openable(a, u);
   const img = safeUrl(d.img);
   if (img){ const i=el("img","thumb"); i.src=img; i.loading="lazy"; i.alt=""; i.referrerPolicy="no-referrer"; i.onerror=()=>i.remove(); a.append(i); }
   const b = el("div","body");
-  const meta = el("div","meta"); meta.append(el("span","src",d.source), el("span",null,"· "+d.category), el("span",null,"· "+ago(d.posted)));
+  const meta = el("div","meta"); 
+  if (admin) meta.append(el("span","src",d.source), el("span",null,"· "+ago(d.posted)));
+  meta.append(el("span",null,d.category));
   if (d.store && LINK_TOOLS[d.store]) meta.append(el("span","store", LINK_TOOLS[d.store].name));
   const mine = mineOf(d);
   if (mine) openable(a, mine);
   if (num) meta.prepend(el("span","num",String(num)));
-  b.append(meta, el("div","title", d.title));
+  b.append(meta, el("div","title", cleanTitle(d)));
   if (d.price){ const p=el("div","price", won(d.price)); if (d.free_ship) p.append(el("small",null,"무료배송")); b.append(p); }
   const dn = d.danawa;
-  if (d.confirmed) b.append(el("div","verdict v-good", `✔ ${ago(d.confirmed.at)} 판매 페이지에서 가격 확인`));
+  if (d.confirmed) b.append(el("div","verdict v-good", "✔ 가격 확인 완료" + (admin ? ` · ${ago(d.confirmed.at)}` : "")));
   if (d.verdict==="verified" && dn && dn.diff>0 && !d.suspect){
     const pct = Math.round(dn.diff / dn.price * 100);
     const v = el("div","verdict v-good");
@@ -276,12 +283,12 @@ function card(d, num){
     v.append(document.createTextNode(dn.diff===0 ? `에누리에도 ${won(dn.price)}로 같은 가격 · ` : `에누리 ${won(dn.price)}가 ${won(-dn.diff)} 더 쌈 · `));
     addDanawaLink(v, dn); b.append(v);
   }
-  b.append(el("div","stats", `추천 ${d.votes} · 댓글 ${d.comments}` + (stale(d) ? ` · ${ago(d.seen_at)} 확인한 정보` : "")));
+  if (admin) b.append(el("div","stats", `추천 ${d.votes} · 댓글 ${d.comments}` + (stale(d) ? ` · ${ago(d.seen_at)} 확인한 정보` : "")));
   const acts = el("div","acts");
   if (mine){ const l=el("a","buy","바로 구매하기"); l.href=mine; l.target="_blank"; l.rel="noopener sponsored"; l.onclick=e=>e.stopPropagation(); acts.append(l); }
   else if (shop){ const l=el("a","share","상품 보기"); l.href=shop; l.target="_blank"; l.rel="noopener"; l.style.cssText="display:inline-flex;align-items:center;text-decoration:none"; l.onclick=e=>e.stopPropagation(); acts.append(l); }
   acts.append(shareBtn(d));
-  if (safeUrl(d.url) && (mine || shop)){ const o=el("a",null,"원문 글"); o.href=safeUrl(d.url); o.target="_blank"; o.rel="noopener"; o.style.cssText="color:var(--sub);font-size:13px;margin-top:8px;padding:12px 4px"; o.onclick=e=>e.stopPropagation(); acts.append(o); }
+  if (admin && safeUrl(d.url)){ const o=el("a",null,"원문 글"); o.href=safeUrl(d.url); o.target="_blank"; o.rel="noopener"; o.style.cssText="color:var(--sub);font-size:13px;margin-top:8px;padding:12px 4px"; o.onclick=e=>e.stopPropagation(); acts.append(o); }
   b.append(acts);
   if (admin) b.append(adminBlock(d, mine));
   a.append(b);
@@ -377,7 +384,7 @@ async function saveLink(d, link, btn){
 // ── 쿠팡 링크 일괄 입력 ──
 const coupangDeals = () => {
   const ORDER = {verified:0, unverified:1, new:2, fake:3};
-  return state.data ? state.data.deals
+  return state.data ? allDeals()
     .filter(d => d.store==="coupang" && d.verdict!=="fake" && (state.cat==="전체" || d.category===state.cat))
     .sort((a,b) => (ORDER[a.verdict]??9) - (ORDER[b.verdict]??9)) : [];
 };
@@ -460,8 +467,8 @@ function setupAdmin(note, bad){
   const m = $("#adminMsg"); m.className = bad ? "no" : token ? "ok" : "";
   m.textContent = "· " + (note || (token ? "토큰 저장됨" : "토큰 없음"));
   const store = (k,v) => { try{ v ? localStorage.setItem(k,v) : localStorage.removeItem(k); }catch(_){} };
-  $("#adminLink").onclick = e => { e.preventDefault(); admin = true; store("hd_admin","1"); setupAdmin(); render(); window.scrollTo(0,0); };
-  $("#adminOff").onclick = () => { admin = false; state.onlyUnlinked = false; store("hd_admin","0"); setupAdmin(); render(); };
+  $("#adminLink").onclick = e => { e.preventDefault(); admin = true; store("hd_admin","1"); setupAdmin(); if (state.data) showUpdated(); render(); window.scrollTo(0,0); };
+  $("#adminOff").onclick = () => { admin = false; state.onlyUnlinked = false; store("hd_admin","0"); setupAdmin(); if (state.data) showUpdated(); render(); };
   $("#tokenShow").onclick = () => { const i=$("#tokenInput"), s=i.type==="password"; i.type = s ? "text" : "password"; $("#tokenShow").textContent = s ? "가리기" : "보기"; };
   $("#tokenEdit").onclick = () => { editToken = true; setupAdmin(); $("#tokenInput").focus(); };
   $("#tokenCancel").onclick = () => { editToken = false; $("#tokenInput").value = ""; setupAdmin(); };
@@ -526,7 +533,7 @@ function renderCoupangBest(list){
   const groups = []; if (state.cat==="전체") groups.push(["골드박스 오늘의 특가", c.goldbox]);
   Object.entries(c.best||{}).forEach(([k,v]) => { if (state.cat==="전체" || state.cat===k) groups.push([`쿠팡 ${k} 베스트`, v]); });
   let n = 0;
-  groups.forEach(([name,items]) => { if (!items || !items.length) return; list.append(el("h2",null,name+" · "+ago(c.updated)+" 가격")); items.forEach(it => { list.append(coupangBestCard(it)); n++; }); });
+  groups.forEach(([name,items]) => { if (!items || !items.length) return; list.append(el("h2",null,name)); items.forEach(it => { list.append(coupangBestCard(it)); n++; }); });
   return n;
 }
 
@@ -559,12 +566,12 @@ function render(){
     if (!items.length) list.append(el("div","empty", admin && state.onlyUnlinked ? "미연결 상품이 없습니다. 모두 연결됐습니다." : "지금은 이 조건에 맞는 딜이 없습니다."));
     return;
   }
-  const items = state.data.deals.filter(d => d.verdict===state.tab && (state.cat==="전체" || d.category===state.cat));
+  const items = allDeals().filter(d => d.verdict===state.tab && (state.cat==="전체" || d.category===state.cat));
   if (!items.length){ list.append(el("div","empty","지금은 이 조건에 맞는 딜이 없습니다.")); return; }
   items.forEach(d => list.append(card(d)));
 }
 
-const showUpdated = () => { $("#updated").textContent = `${ago(state.data.updated)} 수집 · 자동 갱신`; };
+const showUpdated = () => { $("#updated").textContent = admin ? `${ago(state.data.updated)} 수집 · 자동 갱신` : "식품·생활용품 특가 모음"; };
 let loadedAt = 0;
 async function load(){
   $("#reload").disabled = true; if (!state.data) $("#updated").textContent = "불러오는 중…";
@@ -581,8 +588,8 @@ async function load(){
     loadedAt = Date.now(); showUpdated();
     try{ localStorage.setItem("hd_cache", JSON.stringify(state.data)); }catch(_){}
   }catch(e){
-    if (state.data) $("#updated").textContent = `연결이 불안정해 ${ago(state.data.updated)} 정보를 보여 드립니다.`;
-    else $("#updated").textContent = "아직 수집된 데이터가 없습니다. 잠시 후 다시 열어 주세요.";
+    if (state.data) $("#updated").textContent = "연결이 불안정해 지난 목록을 보여 드립니다.";
+    else $("#updated").textContent = "목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.";
   }
   $("#reload").disabled = false;
   render();
