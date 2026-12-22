@@ -19,16 +19,16 @@ S = requests.Session()
 S.headers.update({"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
 
 # ── 기준값 (여기 숫자만 바꾸면 기준이 바뀝니다) ─────────────────
-MIN_VOTES = {"뽐뿌": 3, "루리웹": 3, "클리앙": 3}   # 추천 수
+MIN_VOTES = {"뽐뿌": 3, "루리웹": 3, "클리앙": 3, "아카라이브": 3}   # 추천 수
 MIN_COMMENTS = 10                                   # 또는 댓글 수
 MAX_AGE_HOURS = 72                                  # 3일 지난 글은 제외
 DANAWA_CACHE_HOURS = 6                              # 같은 상품 다나와 재조회 간격
 
-FOOD_KW = ("쌀10kg 쌀20kg 햅쌀 백미 현미 교자 고기 한우 한돈 돼지 삼겹 목살 닭 치킨 오리 만두 라면 국수 냉면 짜장 짬뽕 커피 원두 우유 두유 치즈 요거트 "
-           "과일 사과 신고배 귤 감귤 한라봉 딸기 포도 키위 바나나 망고 수박 김치 생수 음료 콜라 사이다 주스 "
-           "과자 스낵 초콜릿 아이스크림 빵 케이크 떡 즙 홍삼 영양제 비타민 유산균 견과 아몬드 계란 달걀 "
+FOOD_KW = ("쌀10kg 쌀20kg 햅쌀 백미 현미 교자 고기 한우 한돈 돼지 삼겹 목살 닭 치킨 오리 만두 라면 진라면 열라면 신라면 국수 냉면 짜장 짬뽕 커피 아메리카노 원두 우유 두유 치즈 요거트 "
+           "과일 사과 신고배 귤 감귤 한라봉 딸기 포도 키위 바나나 망고 수박 김치 생수 음료 콜라 펩시 사이다 토레타 주스 미에로화이바 제로 "
+           "과자 스낵 초콜릿 아이스크림 빵 케이크 떡 즙 홍삼 영양제 비타민 유산균 견과 아몬드 계란 달걀 죠리퐁 "
            "연어 새우 오징어 고등어 갈치 굴 전복 조미김 김밥 미역 참치 햄 스팸 소시지 어묵 카레 소스 간장 고추장 "
-           "된장 참기름 식용유 설탕 소금 밀키트 도시락 시리얼 꿀 녹차 보리차 국밥 곰탕 설렁탕 찌개 볶음밥 피자 햇반 "
+           "된장 참기름 식용유 설탕 소금 밀키트 도시락 시리얼 씨리얼 꿀 녹차 보리차 국밥 곰탕 설렁탕 찌개 볶음밥 피자 햇반 "
            "말랭이 고구마 감자 양파 마늘 채소 샐러드 단백질 프로틴 식품").split()
 LIFE_KW = ("휴지 화장지 물티슈 키친타올 키친타월 세제 섬유유연제 유연제 표백제 샴푸 린스 컨디셔너 트리트먼트 "
            "바디워시 바디로션 핸드워시 비누 치약 칫솔 가글 구강 기저귀 생리대 면도기 면도날 수세미 고무장갑 "
@@ -199,7 +199,8 @@ def scrape_clien():
             votes = to_int(votes_el.get_text()) if votes_el else 0
             c_el = row.select_one(".rSymph05, .reply_symph")
             comments = to_int(row.get("data-comment-count") or (c_el.get_text() if c_el else "0"))
-            ended = "sold_out" in row.get("class", []) or bool(row.select_one(".icon_info"))
+            ended = ("sold_out" in row.get("class", [])
+                     or bool(re.search(r"종료|품절|마감", title)))
             ts = row.select_one(".timestamp")
             posted = None
             if ts:
@@ -213,6 +214,60 @@ def scrape_clien():
                             url=f"https://www.clien.net/service/board/jirum/{sn}",
                             votes=votes, comments=comments, ended=ended, hot_badge=False,
                             posted=posted, img=img))
+        time.sleep(1)
+    return out
+
+
+# ── 아카라이브 핫딜 ───────────────────────────────────────
+def scrape_arca():
+    out = []
+    for p in (1, 2):
+        url = f"https://arca.live/b/hotdeal?category=food&p={p}"
+        r = S.get(url, timeout=20)
+        if r.status_code != 200:
+            raise RuntimeError(f"HTTP {r.status_code}")
+        soup = BeautifulSoup(r.text, "html.parser")
+        for row in soup.select("div.vrow.hybrid"):
+            a = row.select_one("a.title.hybrid-title")
+            if not a:
+                continue
+            href = a.get("href", "")
+            m_id = re.search(r"/b/hotdeal/(\d+)", href)
+            if not m_id:
+                continue
+            sn = m_id.group(1)
+            c_el = row.select_one(".comment-count")
+            comments = to_int(c_el.get_text()) if c_el else 0
+            if c_el:
+                c_el.decompose()
+            title = a.get_text(" ", strip=True)
+            if not title:
+                continue
+            store_el = row.select_one(".deal-store")
+            store_txt = store_el.get_text(strip=True) if store_el else ""
+            price_el = row.select_one(".deal-price")
+            price = to_int(price_el.get_text()) if price_el else None
+            ship_txt = row.get_text(" ", strip=True)
+            free = ("무료" in ship_txt) or ("무배" in ship_txt)
+            v_el = row.select_one(".col-rate")
+            votes = to_int(v_el.get_text()) if v_el else 0
+            t_el = row.select_one("time[datetime]")
+            posted = None
+            if t_el:
+                try:
+                    posted = datetime.fromisoformat(t_el["datetime"].replace("Z", "+00:00")).astimezone(KST)
+                except ValueError:
+                    pass
+            ended = bool(row.select_one(".deal-close, .close-deal")) or bool(re.search(r"종료|품절|마감", title))
+            img_el = row.select_one(".vrow-preview img")
+            img = img_el.get("src") if img_el and img_el.get("src", "").startswith(("http://", "https://", "//")) else None
+            if img and img.startswith("//"):
+                img = "https:" + img
+            full_title = f"[{store_txt}] {title}" if store_txt and f"[{store_txt}]" not in title else title
+            out.append(dict(source="아카라이브", id=f"ac{sn}", title=full_title, src_cat="식품",
+                            url=f"https://arca.live/b/hotdeal/{sn}",
+                            votes=votes, comments=comments, ended=ended, hot_badge=False,
+                            posted=posted, img=img, price=price, free_ship=free))
         time.sleep(1)
     return out
 
@@ -417,6 +472,17 @@ def fetch_product_url(d):
         for a in soup.select(".post_article a[href^=http]"):
             if "clien.net" not in a["href"]:
                 return a["href"]
+    if d["source"] == "아카라이브":
+        for tr in soup.select("table tr"):
+            th = tr.select_one("th, td")
+            if th and "링크" in th.get_text(strip=True):
+                a = tr.select_one('a[href^="http"]')
+                if a:
+                    return a["href"]
+        for a in soup.select('.article-content a[href^="http"]'):
+            href = a.get("href", "")
+            if any(k in href for k in ("toss.shopping", "coupang", "naver.com", "11st", "gmarket", "auction", "ohou.se", "ssg.com", "lotteon")):
+                return href
     return None
 
 
@@ -441,7 +507,7 @@ def toss_taca_id(url):
 # ── 메인 ─────────────────────────────────────────────────
 def main():
     raw, errors = [], []
-    for name, fn in (("뽐뿌", scrape_ppomppu), ("루리웹", scrape_ruliweb), ("클리앙", scrape_clien)):
+    for name, fn in (("뽐뿌", scrape_ppomppu), ("루리웹", scrape_ruliweb), ("클리앙", scrape_clien), ("아카라이브", scrape_arca)):
         try:
             got = fn()
             raw += got
@@ -452,20 +518,28 @@ def main():
 
     seen, deals = set(), []
     cutoff = now_kst() - timedelta(hours=MAX_AGE_HOURS)
+    drop_stats = {}
     for d in raw:
         if d["id"] in seen:
             continue
         seen.add(d["id"])
         d["category"] = classify(d["title"], d["src_cat"])
-        if not d["category"] or d["ended"]:
+        if not d["category"]:
+            drop_stats[f"{d['source']}:키워드탈락"] = drop_stats.get(f"{d['source']}:키워드탈락", 0) + 1
+            continue
+        if d["ended"]:
+            drop_stats[f"{d['source']}:종료"] = drop_stats.get(f"{d['source']}:종료", 0) + 1
             continue
         if d["posted"] and d["posted"] < cutoff:
+            drop_stats[f"{d['source']}:오래됨"] = drop_stats.get(f"{d['source']}:오래됨", 0) + 1
             continue
-        d["price"] = parse_price(d["title"])
-        d["free_ship"] = free_ship(d["title"])
+        d["price"] = d.get("price") or parse_price(d["title"])
+        d["free_ship"] = bool(d.get("free_ship") or free_ship(d["title"]))
         d["popular"] = (d["hot_badge"] or d["votes"] >= MIN_VOTES[d["source"]]
-                        or d["comments"] >= MIN_COMMENTS)
+                        or d["comments"] >= MIN_COMMENTS
+                        or (d["source"] == "아카라이브" and bool(d["price"]) and ("토스" in d["title"] or "쿠팡" in d["title"] or d["comments"] >= 2)))
         deals.append(d)
+    print("필터 제외:", drop_stats)
 
     cache = load_cache()
     now_ts = time.time()
