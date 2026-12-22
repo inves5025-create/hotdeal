@@ -90,9 +90,10 @@
 
 <script>
 const TABS = [
-  {key:"verified",   label:"✅ 검증 완료", note:"추천·댓글 기준을 넘고, 다나와에서 같은 상품의 가장 싼 가격보다 실제로 싼 딜만 모았습니다."},
-  {key:"unverified", label:"🔎 반응 좋음", note:"커뮤니티 반응은 좋지만 다나와에서 같은 상품을 찾지 못해 가격 비교는 못 한 딜입니다. 직접 확인해 주세요."},
-  {key:"fake",       label:"❌ 탈락",     note:"다나와에 같거나 더 싼 가격이 있어서 '진짜 특가'가 아니라고 판단한 딜입니다."},
+  {key:"verified",   label:"✅ 검증 완료", note:"추천·댓글 기준을 넘고, 에누리에서 같은 상품의 가장 싼 가격보다 실제로 싼 딜만 모았습니다."},
+  {key:"tossbest",   label:"🔥 토스 BEST", note:"토스쇼핑 '지금 많이 팔리는 BEST' 인기 상품입니다. 가격은 앱에서 실시간으로 확인해 주세요."},
+  {key:"unverified", label:"🔎 반응 좋음", note:"커뮤니티 반응은 좋지만 최저가 비교는 못 한 딜입니다. 직접 확인해 주세요."},
+  {key:"fake",       label:"❌ 탈락",     note:"같거나 더 싼 가격이 있어서 '진짜 특가'가 아니라고 판단한 딜입니다."},
   {key:"new",        label:"🆕 새 글",    note:"아직 추천·댓글이 기준에 못 미친 새 글입니다."},
 ];
 const CATS = ["전체","식품","생활용품"];
@@ -111,7 +112,7 @@ const REPO  = location.pathname.split("/").filter(Boolean)[0] || "hotdeal";
 let admin = false, token = "";
 try { admin = localStorage.getItem("hd_admin")==="1"; token = localStorage.getItem("hd_token")||""; } catch(e){}
 const localLinks = {};
-let state = {tab:"verified", cat:"전체", data:null};
+let state = {tab:"verified", cat:"전체", data:null, tossBest:null};
 try { const s = JSON.parse(localStorage.getItem("hd_state")||"{}"); if (s.tab) state.tab=s.tab; if (s.cat) state.cat=s.cat; } catch(e){}
 
 const $ = s => document.querySelector(s);
@@ -133,7 +134,10 @@ function chips(){
   const t = $("#tabs"); t.replaceChildren();
   TABS.forEach(tb=>{
     const b = el("button","chip",tb.label); b.type="button";
-    b.append(el("span","n", String(deals.filter(d=>d.verdict===tb.key && inCat(d)).length)));
+    const cnt = tb.key==="tossbest"
+      ? ((state.tossBest && state.tossBest.items) ? state.tossBest.items.length : 0)
+      : deals.filter(d=>d.verdict===tb.key && inCat(d)).length;
+    b.append(el("span","n", String(cnt)));
     b.setAttribute("aria-pressed", state.tab===tb.key);
     b.onclick=()=>{state.tab=tb.key; save(); render();};
     t.append(b);
@@ -242,9 +246,38 @@ function addDanawaLink(v, dn){
   v.append(l);
 }
 
+function tossBestCard(it){
+  const a = el("div","card");
+  const u = safeUrl(it.shortUrl);
+  if (u){ a.tabIndex=0; a.style.cursor="pointer"; a.onclick=()=>window.open(u,"_blank","noopener sponsored"); }
+  const img = safeUrl(it.thumbnailUrl);
+  if (img){ const i=el("img","thumb"); i.src=img; i.loading="lazy"; i.alt=""; i.referrerPolicy="no-referrer"; i.onerror=()=>i.remove(); a.append(i); }
+  const b = el("div","body");
+  const meta = el("div","meta");
+  meta.append(el("span","src","#"+it.rank), el("span","store","토스쇼핑"));
+  if (admin && it.commissionRate) meta.append(el("span",null,"수수료 "+it.commissionRate+"%"));
+  b.append(meta, el("div","title", it.name));
+  if (u){
+    const l = el("a","buy","앱에서 가격 보기");
+    l.href=u; l.target="_blank"; l.rel="noopener sponsored";
+    l.onclick=e=>e.stopPropagation();
+    b.append(l);
+  }
+  a.append(b);
+  return a;
+}
+
 function render(){
   chips();
   const list = $("#list"); list.replaceChildren();
+  if (state.tab==="tossbest"){
+    $("#cats").style.display = "none";
+    const items = (state.tossBest && state.tossBest.items) || [];
+    if (!items.length){ list.append(el("div","empty","토스 BEST 목록을 준비 중입니다.")); return; }
+    items.forEach(it => list.append(tossBestCard(it)));
+    return;
+  }
+  $("#cats").style.display = "flex";
   if (!state.data) return;
   const items = state.data.deals.filter(d => d.verdict===state.tab && (state.cat==="전체" || d.category===state.cat));
   if (!items.length){ list.append(el("div","empty","지금은 이 조건에 맞는 딜이 없습니다.")); return; }
@@ -254,7 +287,11 @@ function render(){
 async function load(){
   $("#reload").disabled = true; $("#updated").textContent = "불러오는 중…";
   try{
-    const r = await fetch("deals.json?t=" + Date.now(), {cache:"no-store"});
+    const [r, tb] = await Promise.all([
+      fetch("deals.json?t=" + Date.now(), {cache:"no-store"}),
+      fetch("toss_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null)
+    ]);
+    if (tb && tb.ok) state.tossBest = await tb.json();
     if (!r.ok) throw new Error(r.status);
     state.data = await r.json();
     $("#updated").textContent = `${ago(state.data.updated)} 수집 · 15분마다 자동 갱신`;
