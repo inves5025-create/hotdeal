@@ -1,11 +1,13 @@
 """쿠팡 가격 기록장: 확인한 가격을 하루 한 칸씩 price_log.json 에 쌓는다
   python3 price_log.py              지금 목록(coupang_hot·picks·seen)의 가격을 기록한다
+  python3 price_log.py drops        오늘 확인한 상품 중 최근 7일 최고가보다 많이 내린 순서로 적는다 (기록은 바꾸지 않는다)
   - h: 상품 페이지에서 본 가격, p: 인플루언서 목록에서 본 가격. 쿠폰 차이로 값이 달라 섞어 비교하지 않는다
   - 하루에 여러 번 보면 가장 싼 값을 남기고, 90일이 지난 기록은 지운다
 """
 import json
 import os
 import re
+import sys
 from datetime import datetime, timedelta, timezone
 
 KST, KEEP_DAYS, LOG = timezone(timedelta(hours=9)), 90, "price_log.json"
@@ -50,10 +52,24 @@ def prune(log, today):
 
 
 def record(log, hot=None, picks=None, seen=None):
-    n = sum(add(log, it, "h", it.get("at")) for it in (hot or {}).get("items", []))
+    n = sum(add(log, it, "p" if it.get("list") else "h", it.get("at")) for it in (hot or {}).get("items", []))
     for d in (picks, seen):
         n += sum(add(log, it, "p", (d or {}).get("updated")) for it in (d or {}).get("items", []))
     return n
+
+
+def drops(log, today, days=7, least=3, percent=5):
+    """[내린 비율, 이름, 7일 최고가, 오늘 가격, 확인한 날 수] 를 많이 내린 순서로"""
+    start, out = (datetime.fromisoformat(today) - timedelta(days=days)).date().isoformat(), []
+    for row in log.values():
+        for src in ("h", "p"):
+            rec = [r for r in row.get(src, []) if r[0] >= start]
+            if len(rec) < least or rec[-1][0] != today:
+                continue
+            top, now = max(p for _, p in rec), rec[-1][1]
+            if (top - now) * 100 >= top * percent:
+                out.append([round((top - now) / top * 100), row["name"], top, now, len(rec)])
+    return sorted(out, key=lambda x: -x[0])
 
 
 def load(path):
@@ -70,6 +86,10 @@ def save(log):
 
 if __name__ == "__main__":
     log = load(LOG)
+    if sys.argv[1:] == ["drops"]:
+        rows = drops(log, datetime.now(KST).date().isoformat())
+        print("\n".join(f"-{p}% {n}: {a:,}원 → {b:,}원 (7일 중 {d}일 확인)" for p, n, a, b, d in rows) or "아직 7일 비교를 할 만큼 기록이 쌓이지 않았거나 내린 상품이 없습니다.")
+        sys.exit()
     n = record(log, load("coupang_hot.json"), load("coupang_picks.json"), load("coupang_seen.json"))
     prune(log, datetime.now(KST).date().isoformat())
     save(log)

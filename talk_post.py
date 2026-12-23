@@ -22,12 +22,12 @@ def best_note(it, log):
 
 def post(hot, picks, log, now):
     today = now.astimezone(KST).date().isoformat()
-    items = [dict(i, src="h") for i in hot.get("items", []) if day_of(i["at"]) == today]
+    items = [dict(i, src="p" if i.get("list") else "h", hot=True) for i in hot.get("items", []) if day_of(i["at"]) == today]
     if picks.get("updated") and day_of(picks["updated"]) == today:
         items += [dict(i, src="p") for i in picks["items"]]
     chosen, seen = [], set()
     # 실시간 핫딜을 먼저, 모자라면 쿠팡 베스트에서 채운다. 할인율이 적힌 상품만 쓴다
-    for it in sorted(items, key=lambda i: (i["src"] != "h", -pct(i))):
+    for it in sorted(items, key=lambda i: (not i.get("hot"), -pct(i))):
         if pct(it) >= 10 and key(it["name"]) not in seen and len(chosen) < 3:
             seen.add(key(it["name"]))
             chosen.append(it)

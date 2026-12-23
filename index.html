@@ -623,7 +623,7 @@ function newCount(){
 const logKey = n => String(n).replace(/[\s,()\[\]]+/g,"").toLowerCase();
 function trackBox(it, price){
   const row = (state.log||{})[logKey(it.name)], from = Date.now() - 90*86400000;
-  const rec = ((row||{})[it.id ? "h" : "p"]||[]).filter(r => new Date(r[0]) > from); if (rec.length < 2) return null;
+  const rec = ((row||{})[it.id && !it.list ? "h" : "p"]||[]).filter(r => new Date(r[0]) > from); if (rec.length < 2) return null;
   const pts = rec.slice(0,-1).concat([[rec[rec.length-1][0], price]]), all = rec.map(r => r[1]).concat(price);
   const lo = Math.min(...all), hi = Math.max(...all), n = rec.length, box = el("div","track"), diff = price - rec[n-2][1];
   const day = d => d.slice(5).replace("-","/").replace(/^0/,""), prev = new Date(pts[n-1][0]) - new Date(pts[n-2][0]) === 86400000 ? "어제" : "지난번";
