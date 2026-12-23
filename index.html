@@ -767,7 +767,7 @@ function render(){
     if (!items.length){ if (state.loaded) list.append(el("div","empty","쿠팡 베스트 목록을 준비 중입니다.")); return; }
     const rows = withWhy(items), fresh = Date.now()-new Date(state.picks.updated) < HOT_KEEP_MS;
     const top = fresh ? rows.slice().sort((a,b) => pctOf(b.it)-pctOf(a.it))[0] : null, hero = top && pctOf(top.it)>=20 ? top : null;
-    if (hero) list.append(heroCard(hero.it, "BEST PRICE", "베스트 중 할인율 1등", hero.why));
+    if (hero) list.append(heroCard(hero.it, "BEST PICK", "잘 팔리는데 할인까지", hero.why));
     renderScenes(list, rows.filter(r => r!==hero), r => pickCard(r.it, false, r.why));
     const l=el("a","tostore","🛒 스토어에서 한 번에 보기"); l.href=MY_STORE; l.target="_blank"; l.rel="noopener sponsored"; list.append(l);
     return;
