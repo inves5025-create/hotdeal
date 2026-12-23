@@ -1,12 +1,13 @@
 {
- "updated": "2026-12-22T23:33:00+09:00",
+ "updated": "2026-12-23T09:52:00+09:00",
  "source": "쿠팡 인플루언서 판매율 상위 상품",
  "items": [
   {
-   "name": "신라면 120g, 10개",
-   "url": "https://link.coupang.com/a/jGYQsEvaRE",
-   "img": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/177412650233572-6eba4622-842c-4b46-b62e-b2be05ee648f.png",
-   "price": 8300
+   "name": "탐사 샘물, 2L, 12개",
+   "url": "https://link.coupang.com/a/jHIfl4fXqK",
+   "img": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/98283262330418-a963e31f-3198-4813-a0a2-f45b6bed09e7.jpg",
+   "price": 5600,
+   "was": 9980
   },
   {
    "name": "서울우유 더 진한 순수 플레인 요거트, 1.8L, 1개",
@@ -15,11 +16,10 @@
    "price": 7180
   },
   {
-   "name": "제주삼다수 그린 무라벨, 2L, 12개",
-   "url": "https://link.coupang.com/a/jGYQlYmp5w",
-   "img": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/b617/eb1ef4cec391d4eb5e62b2b3840d70f924daefebdbaa76fa81463cd6b3c1.png",
-   "price": 12750,
-   "was": 12960
+   "name": "신라면 120g, 5개",
+   "url": "https://link.coupang.com/a/jHIgd8uP6r",
+   "img": "https://thumbnail4.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/149204461106639-a3213849-725f-414d-ac77-c07255d08ed9.jpg",
+   "price": 4150
   },
   {
    "name": "짜파게티 140g, 5개",
@@ -55,17 +55,17 @@
    "was": 21900
   },
   {
-   "name": "햇반 백미밥, 210g, 12개",
-   "url": "https://link.coupang.com/a/jGYQ73nL64",
-   "img": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2ac4/cea9e101a1c68b00c7a685b52802410aedeb0ed80a401cad088bd6e3a765.jpg",
-   "price": 13700,
-   "was": 17980
-  },
-  {
    "name": "가시제거연구소 고등어밥상 4~5입 (냉동), 550g, 1개",
    "url": "https://link.coupang.com/a/jGYReZA376",
    "img": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/rs_quotation_api/0xis45od/db3c6d2fe5a449d4ab2185a49a1fc41b.jpg",
    "price": 18900
+  },
+  {
+   "name": "햇반 백미밥, 210g, 12개",
+   "url": "https://link.coupang.com/a/jGYQ73nL64",
+   "img": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/2ac4/cea9e101a1c68b00c7a685b52802410aedeb0ed80a401cad088bd6e3a765.jpg",
+   "price": 13500,
+   "was": 17980
   },
   {
    "name": "곰곰 2026년산 햅쌀 소중한 우리쌀 상등급, 10kg, 1개",
@@ -75,11 +75,10 @@
    "was": 42800
   },
   {
-   "name": "새미네부엌 잡내없이 부드러운 수육 보쌈 육수, 100g, 2개",
-   "url": "https://link.coupang.com/a/jGYRugW89Q",
-   "img": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/46536899813591-4657729a-0fb6-4bee-b419-b0302f640eef.png",
-   "price": 4680,
-   "was": 6360
+   "name": "조인 무항생제 백색대란, 30구, 1개",
+   "url": "https://link.coupang.com/a/jHIgpIdJ48",
+   "img": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/1025_amir_coupang_oct_80k/3899/10447e1b7627b524f0b1b2b4b48dd5e50fdab58c65a952be45bf27cbc6e5.jpg",
+   "price": 8690
   },
   {
    "name": "펩시 콜라 제로슈가 라임향, 355ml, 24개",
@@ -88,18 +87,16 @@
    "price": 16900
   },
   {
-   "name": "곰곰 광천 도시락김, 5g, 32개",
-   "url": "https://link.coupang.com/a/jGYRHRXKFM",
-   "img": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2103892798958148-0a1e71dc-9d14-4854-9c03-e7b13c2ab4ed.jpg",
-   "price": 9490,
-   "was": 12900
+   "name": "안성탕면 125g, 5개",
+   "url": "https://link.coupang.com/a/jHIheqWuuy",
+   "img": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/66263343501995-05c20a04-6773-4225-b5a3-9871bbeaeec1.jpg",
+   "price": 3750
   },
   {
-   "name": "너구리 얼큰한맛 120g, 5개",
-   "url": "https://link.coupang.com/a/jGYROK93qS",
-   "img": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/823151683228-c86fcdef-e31d-442d-8397-e12a74e28c13.png",
-   "price": 4420,
-   "was": 5000
+   "name": "삼립 미니 꿀호떡, 400g, 1개",
+   "url": "https://link.coupang.com/a/jHIhpS8RVY",
+   "img": "https://t1a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/60785227795172-ab866f82-4c48-43e5-9389-0e73d78b6d36.jpg",
+   "price": 4030
   }
  ]
 }
