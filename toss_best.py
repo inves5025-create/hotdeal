@@ -8,7 +8,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 NOTE = "과일은 직접 테스트해 보니 가격이 저렴해도 품질이 안 좋아서 싹 뺐습니다."
-KEEP = ("rank", "name", "tacaItemId", "commissionRate", "shortUrl", "thumbnailUrl")   # 이 외의 값(가격 등)은 저장하지 않는다
+KEEP = ("rank", "name", "tacaItemId", "commissionRate", "shortUrl", "thumbnailUrl", "low30", "arrive", "rating", "reviews")   # 이 외의 값(가격 등)은 저장하지 않는다
 FRUIT = re.compile(
     r"과일|감귤|귤|한라봉|천혜향|레드향|황금향|카라향|오렌지|자몽|레몬|라임|사과|신고배|나주배|꿀배|햇배|원황배"
     r"|(?<![가-힣0-9A-Za-z])배(?![가-힣])|토마토|딸기|포도|샤인\s*머스[캣켓]|거봉|바나나|망고|복숭아|천도|자두|살구|수박|참외|멜론"
@@ -36,6 +36,14 @@ def is_fruit(name):
     return bool(FRUIT.search(t)) and not PROCESSED.search(t)
 
 
+INFO = {   # 토스 화면에 적힌 그대로일 때만 남긴다 (low30: "지금 30일 내 최저가예요" 표시)
+    "low30": lambda v: v is True,
+    "arrive": lambda v: v in ("오늘도착", "내일도착", "오늘출발", "내일출발"),
+    "rating": lambda v: type(v) in (int, float) and 1 <= v <= 5,
+    "reviews": lambda v: type(v) is int and v > 0,
+}
+
+
 def clean(data):
     items = data if isinstance(data, list) else data.get("items", [])
     kept, dropped = [], []
@@ -45,7 +53,7 @@ def clean(data):
         elif is_fruit(it["name"]) or is_household(it["name"]):
             dropped.append(it["name"])
         else:
-            kept.append({k: it[k] for k in KEEP if it.get(k) is not None})
+            kept.append({k: it[k] for k in KEEP if it.get(k) is not None and INFO.get(k, lambda v: True)(it[k])})
     for i, it in enumerate(kept, 1):
         it["rank"] = i
     return kept, dropped
@@ -61,8 +69,11 @@ def main():
     if src == "toss_best.json" and items == raw.get("items") and raw.get("note") == NOTE:
         print(f"토스 BEST {len(items)}건: 고칠 것 없음")
         return
-    updated = raw.get("updated") if src == "toss_best.json" else datetime.now(timezone(timedelta(hours=9))).isoformat(timespec="seconds")
+    now = datetime.now(timezone(timedelta(hours=9))).isoformat(timespec="seconds")
+    updated = raw.get("updated") if src == "toss_best.json" else now
     out = {"updated": updated, "source": "sharelink.toss.im/links/best-ranking", "note": NOTE, "items": items}
+    if any(k in it for it in items for k in INFO):
+        out["infoAt"] = raw.get("infoAt") or now   # 최저가·도착·평점을 본 시각 (화면에는 하루 동안만 보인다)
     with open("toss_best.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print(f"토스 BEST {len(items)}건 저장, 제외 {len(dropped)}건: {dropped}")
