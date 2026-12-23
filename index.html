@@ -502,7 +502,12 @@ const COUNTER = "aljjahotdeal";
 if (COUNTER){
   const c = document.createElement("script"); c.async = true; c.src = "https://gc.zgo.at/count.js";
   c.dataset.goatcounter = `https://${COUNTER}.goatcounter.com/count`; document.head.append(c);
-  if (FROM) c.onload = () => window.goatcounter.count({path:"유입: " + FROM, title:FROM + "에서 들어옴", event:true});
+  // 브라우저가 뒤에서 미리 열어 본 것은 빼고, 화면이 실제로 보일 때 한 번만 센다
+  if (FROM) c.onload = () => {
+    const count = () => { if (document.hidden) return; document.removeEventListener("visibilitychange", count);
+      window.goatcounter.count({path:"유입: " + FROM, title:FROM + "에서 들어옴", event:true}); };
+    document.addEventListener("visibilitychange", count); count();
+  };
 }
 const SHOP_OF = {"link.coupang.com":"쿠팡", "influencers.coupang.com":"쿠팡 스토어", "toss.shopping":"토스", "singrun.kr":"싱그런", "open.kakao.com":"톡방"};
 document.addEventListener("click", e => {
