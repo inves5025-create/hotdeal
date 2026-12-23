@@ -30,6 +30,8 @@ def problems(items, least, now=None, need_at=False, need_stars=False, need_deal=
         note = re.fullmatch(r"1개씩 살 때보다 1개당 (\d+)% 저렴", str(it.get("note", "")))
         if "note" in it and not (note and 30 <= int(note[1]) <= 90):
             bad.append(f"{n}: note 는 \"1개씩 살 때보다 1개당 41% 저렴\" 형식이고 30% 이상이어야 합니다")
+        if need_deal and not re.fullmatch(r"\d+/\d+", str(it.get("page"))):
+            bad.append(f"{n}: page 가 없습니다. 상품 페이지의 \"상품번호/itemId\"를 적어 주세요 (예 \"9545303197/28478844315\")")
         if need_deal and not note and not (type(it.get("was")) is int and type(it.get("price")) is int and it["price"] <= it["was"] * 0.7):
             bad.append(f"{n}: 할인이 30%보다 작습니다")
         if is_household(n):
