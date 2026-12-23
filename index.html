@@ -56,6 +56,9 @@
   .card.best1{border:2px solid #f59e0b}
   .newline{display:block;margin-top:4px;color:#d92d20;font-weight:700}
   @media (prefers-color-scheme:dark){.newline{color:#ff8a80}}
+  .more{font-size:13px;font-weight:700;color:var(--good);margin-top:2px}
+  .talk{display:inline-flex;align-items:center;min-height:44px;background:#fee500;color:#191600;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+  @media (max-width:480px){#tabs:not(.adm){gap:5px} #tabs:not(.adm) .ico{display:none} #tabs:not(.adm) .chip{flex:1 1 auto;justify-content:center;text-align:center;padding:8px 6px;font-size:13px;letter-spacing:-.03em}}
   .unit{font-size:13px;color:var(--sub);margin-top:2px}
   .price s{font-size:13px;font-weight:500;color:var(--sub);margin-right:6px}
   .price b{color:#d92d20;margin-right:6px}
@@ -105,6 +108,7 @@
       <h1>알짜 핫딜</h1>
       <div id="updated">불러오는 중…</div>
     </div>
+    <a class="talk" href="https://open.kakao.com/o/g2jSRIef" target="_blank" rel="noopener">💬 매일 특가 톡으로 받기</a>
   </div>
   <div class="row" id="tabs"></div>
   <div class="row" id="cats" hidden></div>
@@ -146,7 +150,7 @@
 </div>
 <main id="list"></main>
 <footer>
-  이 페이지의 구매 링크는 쿠팡 파트너스·쿠팡 인플루언서·토스쇼핑 쉐어링크 제휴 링크이며, 이를 통해 구매하시면 운영자가 일정액의 수수료를 받을 수 있습니다.
+  이 페이지의 쿠팡·토스쇼핑 구매 링크는 쿠팡 파트너스·쿠팡 인플루언서·토스쇼핑 쉐어링크 제휴 링크이며, 이를 통해 구매하시면 운영자가 일정액의 수수료를 받을 수 있습니다. 싱그런 베스트는 운영자가 직접 판매하는 상품입니다.
   이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
   이 포스팅은 쿠팡 인플루언서 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
   가격과 재고는 바뀔 수 있으니 구매 전에 판매 페이지에서 확인해 주세요.
@@ -158,6 +162,7 @@ const TABS = [
   {key:"coupang",  label:"⚡ 실시간 핫딜", note:"지금 살 만한 특가만 골랐습니다."},
   {key:"picks",    label:"🏆 쿠팡 베스트", note:"쿠팡에서 잘 팔리는 인기 식품만 추렸습니다."},
   {key:"tossbest", label:"🔥 토스 베스트", note:"토스쇼핑 인기 식품입니다. 과일은 직접 테스트해 보니 가격이 저렴해도 품질이 안 좋아서 싹 뺐습니다. 가격은 앱에서 바로 확인하실 수 있습니다."},
+  {key:"singrun",  label:"🌿 싱그런 베스트", note:"이 사이트 운영자가 직접 운영하는 쇼핑몰 싱그런의 즙입니다. 전 상품 무료배송(제주·도서산간은 추가 배송비)."},
 ];
 const MY_STORE = "https://influencers.coupang.com/s/matmozip";
 const CAUTION = "✔️ 인기 딜은 빠르게 품절되거나 가격이 올라갈 수 있어요!";
@@ -183,7 +188,7 @@ const REPO  = location.pathname.split("/").filter(Boolean)[0] || "hotdeal";
 let admin = location.hash==="#admin", token = "";
 try { localStorage.removeItem("hd_admin"); token = localStorage.getItem("hd_token")||""; } catch(e){}
 const localLinks = {};
-let state = {tab:"coupang", cat:"전체", data:null, tossBest:null, picks:null, hot:null, coupangBest:null, onlyUnlinked:false};
+let state = {tab:"coupang", cat:"전체", data:null, tossBest:null, picks:null, hot:null, singrun:null, coupangBest:null, onlyUnlinked:false};
 try { const s = JSON.parse(localStorage.getItem("hd_state")||"{}"); if (s.tab) state.tab=s.tab; } catch(e){}
 
 const $ = s => document.querySelector(s);
@@ -212,7 +217,7 @@ const cleanTitle = d => { let t = d.title; if (d.store) t = t.replace(/^\s*\[[^\
 const buyable = d => admin || isHot(d);
 // 쿠팡 핫딜: 가격 확인, 내 링크, 사진이 모두 있는 상품만 방문자에게 보인다
 const isHot = d => d.store==="coupang" && d.verdict==="verified" && !!mineOf(d) && !!safeUrl(d.img) && d.category!=="생활용품";
-const tabCount = k => k==="tossbest" ? ((state.tossBest||{}).items||[]).length : k==="picks" ? ((state.picks||{}).items||[]).length
+const tabCount = k => k==="singrun" ? ((state.singrun||{}).items||[]).length : k==="tossbest" ? ((state.tossBest||{}).items||[]).length : k==="picks" ? ((state.picks||{}).items||[]).length
   : k==="coupang" ? (admin ? coupangDeals() : hotItems()).length : allDeals().filter(d => d.verdict===k).length;
 // 실시간 핫딜: 확인한 지 6시간이 안 된 상품은 모두, 모자라면 30시간 안에 확인한 상품으로 최소 5개를 채운다
 const HOT_MIN = 5, HOT_KEEP_MS = 30*3600000;
@@ -237,18 +242,19 @@ const safeUrl = u => (typeof u==="string" && u.startsWith("https://")) ? u : nul
 
 function chips(){
   const t = $("#tabs"); t.replaceChildren();
-  const shown = tabs();
+  const shown = tabs(); t.classList.toggle("adm", admin);
   // 보고 있던 탭이 비면(예: 쿠팡 핫딜이 없는 시간) 첫 번째 탭을 연다
   if (state.loaded && shown.length && !shown.some(x => x.key===state.tab)) state.tab = shown[0].key;
   shown.forEach(tb=>{
-    const b = el("button","chip",tb.label); b.type="button";
+    const b = el("button","chip"); b.type="button";
+    const [ico, ...name] = tb.label.split(" "); b.append(el("span","ico",ico+" "), document.createTextNode(name.join(" ")));
     if (admin) b.append(el("span","n", String(tabCount(tb.key))));
     b.setAttribute("aria-pressed", state.tab===tb.key);
     b.onclick=()=>{state.tab=tb.key; sharedId=null; save(); render();};
     t.append(b);
   });
   $("#note").textContent = (shown.find(x=>x.key===state.tab)||{}).note || "";
-  if (shown.some(x => TABS.includes(x) && x.key===state.tab)) { $("#note").append(el("strong",null,CAUTION)); const c = newCount(); if (c) $("#note").append(el("span","newline",`🆕 지난번 오신 뒤로 새 상품 ${c}개가 들어왔어요`)); }
+  if (shown.some(x => TABS.includes(x) && x.key===state.tab)) { if (state.tab!=="singrun") $("#note").append(el("strong",null,CAUTION)); const c = newCount(); if (c) $("#note").append(el("span","newline",`🆕 지난번 오신 뒤로 새 상품 ${c}개가 들어왔어요`)); }
 }
 function save(){ try{ localStorage.setItem("hd_state", JSON.stringify({tab:state.tab,cat:state.cat})); }catch(e){} }
 
@@ -521,7 +527,7 @@ function priceBox(price, was){
 }
 // 상품명 끝의 개수로 한 개당 가격을, 낱개면 100g(ml)당 가격을 계산한다. 확실하지 않으면 보이지 않는다
 function unitPrice(name, price){
-  const n = String(name).match(/(\d+)\s*(개|캔|병|봉|팩|입)\s*$/), w = [...String(name).matchAll(/(\d+(?:\.\d+)?)\s*(kg|g|ml|l)(?![a-z])/gi)];
+  const n = String(name).match(/(\d+)\s*(개|캔|병|봉|포|팩|입)\s*$/), w = [...String(name).matchAll(/(\d+(?:\.\d+)?)\s*(kg|g|ml|l)(?![a-z])/gi)];
   if (n && +n[1] > 1) return `1${n[2]==="입" ? "개" : n[2]}당 ${won(Math.round(price/+n[1]))}`;
   if (n && w.length===1){
     const u = w[0][2].toLowerCase(), size = +w[0][1] * (u==="kg" || u==="l" ? 1000 : 1);
@@ -563,6 +569,17 @@ function pickCard(it, top){
   if (u){ const l=el("a","buy", price ? "바로 구매하기" : "쿠팡에서 가격 보기"); l.href=u; l.target="_blank"; l.rel="noopener sponsored"; l.onclick=e=>e.stopPropagation(); acts.append(l); }
   if (it.id) acts.append(shareBtn(it));
   b.append(acts);
+  a.append(b); return a;
+}
+// 싱그런(직접 운영하는 쇼핑몰) 상품: 큰 묶음이 있으면 한 포 가격과 함께 알려 준다
+function singrunCard(it){
+  const a = el("div","card"), u = safeUrl(it.url), img = safeUrl(it.img);
+  if (u) openable(a, u);
+  if (img){ const i=el("img","thumb"); i.src=img; i.loading="lazy"; i.alt=""; i.referrerPolicy="no-referrer"; i.onerror=()=>i.remove(); a.append(i); }
+  const b = el("div","body"), meta = el("div","meta"); meta.append(el("span","store","싱그런"), el("span",null,"무료배송"));
+  b.append(meta, el("div","title", it.name), priceBox(it.price, it.was), el("div","unit", unitPrice(it.name, it.price)));
+  if (it.more) b.append(el("div","more", `${it.more.count}포는 ${won(it.more.price)} · 1포당 ${won(Math.round(it.more.price/it.more.count))}`));
+  if (u){ const l=el("a","buy","싱그런에서 구매하기"); l.href=u; l.target="_blank"; l.rel="noopener"; l.onclick=e=>e.stopPropagation(); b.append(l); }
   a.append(b); return a;
 }
 function tossBestCard(it){
@@ -626,6 +643,7 @@ function render(){
     if (items.length) items.forEach(it => list.append(pickCard(it))); else if (state.loaded) list.append(el("div","empty","쿠팡 베스트 목록을 준비 중입니다."));
     return;
   }
+  if (state.tab==="singrun"){ ((state.singrun||{}).items||[]).forEach(it => list.append(singrunCard(it))); return; }
   if (state.tab==="tossbest"){
     const items = (state.tossBest && state.tossBest.items) || [];
     if (!items.length){ list.append(el("div","empty","토스 BEST 목록을 준비 중입니다.")); return; }
@@ -657,16 +675,18 @@ let loadedAt = 0;
 async function load(){
   if (!state.data) $("#updated").textContent = "불러오는 중…";
   try{
-    const [r, tb, pk, cb, ht] = await Promise.all([
+    const [r, tb, pk, cb, ht, sg] = await Promise.all([
       fetch("deals.json?t=" + Date.now(), {cache:"no-store"}),
       fetch("toss_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
       fetch("coupang_picks.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
       fetch("coupang_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
-      fetch("coupang_hot.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null)
+      fetch("coupang_hot.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
+      fetch("singrun_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null)
     ]);
     if (tb && tb.ok) state.tossBest = await tb.json();
     if (pk && pk.ok) state.picks = await pk.json().catch(()=>null);
     if (cb && cb.ok) state.coupangBest = await cb.json().catch(()=>null);
+    if (sg && sg.ok) state.singrun = await sg.json().catch(()=>null);
     if (ht && ht.ok) state.hot = await ht.json().catch(()=>null);
     if (!r.ok) throw new Error(r.status);
     state.data = expire(await r.json());

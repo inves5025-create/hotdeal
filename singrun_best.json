@@ -1,0 +1,73 @@
+{
+ "items": [
+  {
+   "name": "ABC 사과비트당근즙, 30포",
+   "price": 28900,
+   "was": 35000,
+   "url": "https://singrun.kr/product/detail.html?product_no=1278",
+   "img": "https://ecimg.cafe24img.com/pg1198b39262526098/inves502550/web/product/big/20261216/907911c2f94704dd66b7ac6cd68a37db.png",
+   "more": {
+    "count": 120,
+    "price": 79800
+   }
+  },
+  {
+   "name": "무안 자색양파즙 26년 햇양파, 100포",
+   "price": 50000,
+   "was": 65000,
+   "url": "https://singrun.kr/product/detail.html?product_no=1312",
+   "img": "https://ecimg.cafe24img.com/pg1198b39262526098/inves502550/web/product/big/20260929/75e2a238847e94071bb59bef381ec03e.png",
+   "more": {
+    "count": 200,
+    "price": 98000
+   }
+  },
+  {
+   "name": "보은 대추즙 110ml, 30포",
+   "price": 32800,
+   "was": 40000,
+   "url": "https://singrun.kr/product/detail.html?product_no=1352",
+   "img": "https://ecimg.cafe24img.com/pg1198b39262526098/inves502550/web/product/big/20261211/8934ba8d31b729cf347762885c15fc95.png",
+   "more": {
+    "count": 90,
+    "price": 79800
+   }
+  },
+  {
+   "name": "칡즙 120ml, 30포",
+   "price": 35000,
+   "was": 40000,
+   "url": "https://singrun.kr/product/detail.html?product_no=1409",
+   "img": "https://ecimg.cafe24img.com/pg1198b39262526098/inves502550/web/product/big/20261216/ef3834d1a03db12d4b6c8ae638f7a4f7.png",
+   "more": {
+    "count": 90,
+    "price": 79800
+   }
+  },
+  {
+   "name": "무안 양배추즙, 100포",
+   "price": 45000,
+   "was": 50000,
+   "url": "https://singrun.kr/product/detail.html?product_no=1313",
+   "img": "https://ecimg.cafe24img.com/pg1198b39262526098/inves502550/web/product/big/20261216/40a6e7dd2a94fb8f88f79827591b2a6c.png",
+   "more": {
+    "count": 200,
+    "price": 88000
+   }
+  },
+  {
+   "name": "국내산 착즙 포도즙, 60포",
+   "price": 40000,
+   "was": 69000,
+   "url": "https://singrun.kr/product/detail.html?product_no=384",
+   "img": "https://ecimg.cafe24img.com/pg1198b39262526098/inves502550/web/product/big/20250122/cd20d0ca22a10a485dc67edb788222dc.jpg"
+  },
+  {
+   "name": "통으로 갈아만든 사과즙, 100포",
+   "price": 45000,
+   "was": 106000,
+   "url": "https://singrun.kr/product/detail.html?product_no=1304",
+   "img": "https://ecimg.cafe24img.com/pg1198b39262526098/inves502550/web/product/big/20261008/0970e2e8e4aad45dd29441b0f838056c.jpg"
+  }
+ ]
+}
