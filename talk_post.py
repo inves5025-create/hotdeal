@@ -7,7 +7,7 @@ from datetime import datetime
 
 from price_log import KST, day_of, key, load
 
-SITE = "https://inves5025-create.github.io/hotdeal/"
+SITE = "https://inves5025-create.github.io/hotdeal/talk/"
 
 
 def pct(it):

@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500&display=swap">
-<title>알짜 핫딜 · 쿠팡·토스 식품 특가와 인기 상품</title>
-<meta name="description" content="쿠팡·토스 식품 특가와 인기 상품을 골라 모았습니다.">
+<title>알짜 핫딜 · 오늘의 쿠팡·토스 식품 특가 모음</title>
+<meta name="description" content="가격을 직접 확인한 쿠팡 식품 특가와 쿠팡·토스 인기 식품을 매일 골라 모읍니다. 라면, 즉석밥, 생수, 간식, 정육까지 한 번에 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="알짜 핫딜">
@@ -131,6 +131,7 @@
   footer{max-width:none;margin:12px 0 0;padding:26px 20px 30px;background:var(--green);color:#cfdad1;font-size:12px;line-height:1.65}
   footer p{max-width:1000px;margin:0 auto} footer .logo{font:500 17px/1.4 var(--serif);color:#fff;margin-bottom:8px}
   @media (max-width:350px){.talk{font-size:12px;padding:8px 10px 8px 7px;gap:5px;letter-spacing:-.03em} .en{letter-spacing:.16em} header{padding-left:12px;padding-right:12px} #tabs .chip{font-size:12px;padding:8px 4px}}
+  footer details{max-width:1000px;margin:14px auto 0} footer summary{cursor:pointer;min-height:32px} footer h2{font-size:12.5px;color:#fff;margin:10px 0 2px}
   body{padding-bottom:0}
 </style>
 </head>
@@ -155,9 +156,13 @@
   이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
   이 포스팅은 쿠팡 인플루언서 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
   가격과 재고는 바뀔 수 있으니 구매 전에 판매 페이지에서 확인해 주세요.</p>
+  <!--상품이름-->
 </footer>
 
 <script>
+// 어디에 올린 주소로 들어왔는지. 채널별 주소(talk/, sns/)는 배포할 때 site_files.py 가 이 줄만 바꿔 만든다
+const FROM = "";
+const ROOT = new URL(FROM ? "../" : "./", location.href.split(/[?#]/)[0]).pathname;
 const TABS = [
   {key:"coupang",  en:"REAL-TIME DEAL", label:"⚡ 실시간 핫딜", note:"지금 살 만한 특가만 골랐습니다."},
   {key:"picks",    en:"COUPANG BEST", label:"🏆 쿠팡 베스트", note:"쿠팡에서 잘 팔리는 식품 중 별점 4.5 이상만 골라 언제 먹을지에 맞춰 나눴습니다."},
@@ -231,7 +236,7 @@ function shareBtn(d){
   const b = el("button","share","공유"); b.type = "button";
   b.onclick = async e => {
     e.stopPropagation();
-    const url = location.origin + location.pathname + "?d=" + encodeURIComponent(d.id);
+    const url = location.origin + ROOT + "?d=" + encodeURIComponent(d.id);
     try{
       if (navigator.share) await navigator.share({title:"알짜 핫딜", text:d.name || cleanTitle(d), url});
       else { await navigator.clipboard.writeText((d.name || cleanTitle(d))+"\n"+url); b.textContent = "복사됨"; setTimeout(()=>b.textContent="공유",1500); }
@@ -470,12 +475,12 @@ async function load(){
   if (!state.loaded) $("#updated").textContent = "불러오는 중…";
   try{
     const [r, tb, pk, cb, ht, sg] = await Promise.all([
-      fetch("deals.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
-      fetch("toss_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
-      fetch("coupang_picks.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
-      fetch("coupang_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
-      fetch("coupang_hot.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
-      fetch("singrun_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null)
+      fetch(ROOT + "deals.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
+      fetch(ROOT + "toss_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
+      fetch(ROOT + "coupang_picks.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
+      fetch(ROOT + "coupang_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
+      fetch(ROOT + "coupang_hot.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
+      fetch(ROOT + "singrun_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null)
     ]);
     if (tb && tb.ok) state.tossBest = await tb.json().catch(()=>null);
     if (pk && pk.ok) state.picks = await pk.json().catch(()=>null);
@@ -497,6 +502,7 @@ const COUNTER = "aljjahotdeal";
 if (COUNTER){
   const c = document.createElement("script"); c.async = true; c.src = "https://gc.zgo.at/count.js";
   c.dataset.goatcounter = `https://${COUNTER}.goatcounter.com/count`; document.head.append(c);
+  if (FROM) c.onload = () => window.goatcounter.count({path:"유입: " + FROM, title:FROM + "에서 들어옴", event:true});
 }
 const SHOP_OF = {"link.coupang.com":"쿠팡", "influencers.coupang.com":"쿠팡 스토어", "toss.shopping":"토스", "singrun.kr":"싱그런", "open.kakao.com":"톡방"};
 document.addEventListener("click", e => {
@@ -506,6 +512,7 @@ document.addEventListener("click", e => {
   const shop = SHOP_OF[new URL(link.href).hostname.replace(/^www\./,"")]; if (!shop) return;
   const t = card && card.querySelector(".title,.name"), name = t ? t.textContent.trim() : "";
   window.goatcounter.count({path:"클릭: " + shop + (name ? " · " + name : ""), title:name || shop, event:true});
+  if (FROM) window.goatcounter.count({path:"유입 클릭: " + FROM, title:FROM + "에서 온 손님이 누름", event:true});
 }, true);
 // 지난번 목록을 먼저 보여 주고(하루 이내) 새 목록을 받아 바꾼다
 try{ const c = JSON.parse(localStorage.getItem("hd_cache")||"null"); if (c && Date.now()-new Date(c.updated) < 86400000){ state.data = expire(c); render(); } }catch(e){}
