@@ -16,6 +16,7 @@ on:
       - 'toss_best.json'
       - 'coupang_picks.json'
       - 'coupang_hot.json'
+      - 'coupang_seen.json'
       - 'singrun_best.json'
       - '.github/workflows/scrape.yml'
 
@@ -72,11 +73,15 @@ jobs:
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
 
+      - name: 쿠팡 가격 기록
+        run: python price_log.py
+        continue-on-error: true
+
       - name: 변경 사항 커밋 및 푸시
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add deals.json toss_best.json my_links.json
+          git add deals.json toss_best.json my_links.json price_log.json
           for f in coupang_best.json coupang_state.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           if ! git diff --cached --quiet; then
             git commit -m "핫딜 데이터 자동 갱신"
@@ -92,7 +97,7 @@ jobs:
       - name: 사이트 파일만 모으기
         run: |
           mkdir _site
-          cp index.html og.png deals.json toss_best.json coupang_picks.json coupang_hot.json singrun_best.json _site/
+          cp index.html og.png deals.json toss_best.json coupang_picks.json coupang_hot.json singrun_best.json price_log.json _site/
           if [ -f coupang_best.json ]; then cp coupang_best.json _site/; fi
 
       - name: GitHub Pages 설정
