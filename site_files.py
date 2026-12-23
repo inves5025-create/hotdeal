@@ -1,4 +1,5 @@
 """방문자에게 보낼 파일만 _site 폴더에 모은다. 수집 원본, 가격 기록, 프로그램은 사이트에 올리지 않는다"""
+import glob
 import html
 import json
 import os
@@ -64,6 +65,9 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     os.mkdir(OUT)
     shutil.copy("og.png", OUT)
+    # 구글·네이버 소유 확인 파일. 지우면 검색 등록이 풀린다
+    for name in glob.glob("google*.html") + glob.glob("naver*.html"):
+        shutil.copy(name, OUT)
     files = {"deals.json": public_deals(load("deals.json", {})), "coupang_best.json": load("coupang_best.json", {})}
     for name in ("toss_best.json", "coupang_picks.json", "coupang_hot.json", "singrun_best.json"):
         files[name] = load(name, {"items": []})
