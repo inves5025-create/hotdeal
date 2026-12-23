@@ -379,7 +379,7 @@ function pickCard(it, top, why){
   if (top===true){ a.classList.add("best1"); meta.prepend(el("span","topb","👑 오늘 할인율 1등")); }
   // 하루 넘게 갱신되지 않은 가격은 보이지 않는다
   const at = it.at || (state.picks||{}).updated, price = it.price && Date.now()-new Date(at) < HOT_KEEP_MS ? it.price : null;
-  b.append(meta, el("div","title", it.name)); if (why) b.append(el("div","why",why)); if (price){ b.append(priceBox(price, it.was)); const up = unitPrice(it.name, price); if (up) b.append(el("div","unit",up)); b.append(...starLine(it)); }
+  b.append(meta, el("div","title", it.name)); if (why || (price && it.note)) b.append(el("div","why",why || it.note)); if (price){ b.append(priceBox(price, it.was)); const up = unitPrice(it.name, price); if (up) b.append(el("div","unit",up)); b.append(...starLine(it)); }
   const acts = el("div","acts");
   if (u){ const l=el("a","buy", price ? "바로 구매하기" : "쿠팡에서 가격 보기"); l.href=u; l.target="_blank"; l.rel="noopener sponsored"; l.onclick=e=>e.stopPropagation(); acts.append(l); }
   if (it.id) acts.append(shareBtn(it));

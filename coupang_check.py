@@ -10,7 +10,7 @@ from urllib.parse import urlparse
 from toss_best import is_household
 
 
-def problems(items, least, now=None, need_at=False, need_stars=False):
+def problems(items, least, now=None, need_at=False, need_stars=False, need_deal=False):
     now, bad, seen = now or datetime.now(timezone.utc), [], set()
     if len(items) < least:
         bad.append(f"{len(items)}개뿐입니다 (최소 {least}개)")
@@ -26,6 +26,12 @@ def problems(items, least, now=None, need_at=False, need_stars=False):
             bad.append(f"{n}: 할인 전 가격이 이상합니다")
         if need_stars and not (type(it.get("stars")) in (int, float) and 4.5 <= it["stars"] <= 5 and re.fullmatch(r"[\d,]+\+?", str(it.get("reviews")))):
             bad.append(f"{n}: 별점이 4.5보다 낮거나 별점·후기 수가 없습니다")
+        # 실시간 핫딜은 확실히 싼 것만: 30% 이상 할인이거나, 따로 살 때보다 30% 이상 싼 묶음(note)
+        note = re.fullmatch(r"1개씩 살 때보다 1개당 (\d+)% 저렴", str(it.get("note", "")))
+        if "note" in it and not (note and 30 <= int(note[1]) <= 90):
+            bad.append(f"{n}: note 는 \"1개씩 살 때보다 1개당 41% 저렴\" 형식이고 30% 이상이어야 합니다")
+        if need_deal and not note and not (type(it.get("was")) is int and type(it.get("price")) is int and it["price"] <= it["was"] * 0.7):
+            bad.append(f"{n}: 할인이 30%보다 작습니다")
         if is_household(n):
             bad.append(f"{n}: 생활용품으로 보입니다")
         if it.get("url") in seen:
@@ -45,6 +51,6 @@ def problems(items, least, now=None, need_at=False, need_stars=False):
 if __name__ == "__main__":
     hot = json.load(open("coupang_hot.json", encoding="utf-8"))["items"]
     picks = json.load(open("coupang_picks.json", encoding="utf-8"))["items"]
-    bad = ["실시간 핫딜 · " + b for b in problems(hot, 5, need_at=True)] + ["쿠팡 베스트 · " + b for b in problems(picks, 10, need_stars=True)]
+    bad = ["실시간 핫딜 · " + b for b in problems(hot, 5, need_at=True, need_deal=True)] + ["쿠팡 베스트 · " + b for b in problems(picks, 10, need_stars=True)]
     print("\n".join(bad) or f"문제 없음: 실시간 핫딜 {len(hot)}개, 쿠팡 베스트 {len(picks)}개")
     sys.exit(bool(bad))
