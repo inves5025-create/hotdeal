@@ -9,7 +9,6 @@ on:
     branches: [main]
     paths:
       - 'index.html'
-      - 'new.html'
       - 'my_links.json'
       - 'scraper.py'
       - 'coupang_links.py'
@@ -93,7 +92,6 @@ jobs:
       - name: 사이트 파일만 모으기
         run: |
           mkdir _site
-          if [ -f new.html ]; then cp new.html _site/; fi
           cp index.html og.png deals.json toss_best.json coupang_picks.json coupang_hot.json singrun_best.json _site/
           if [ -f coupang_best.json ]; then cp coupang_best.json _site/; fi
 
