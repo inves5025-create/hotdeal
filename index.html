@@ -646,7 +646,7 @@ function render(){
   if (state.tab==="singrun"){ ((state.singrun||{}).items||[]).forEach(it => list.append(singrunCard(it))); return; }
   if (state.tab==="tossbest"){
     const items = (state.tossBest && state.tossBest.items) || [];
-    if (!items.length){ list.append(el("div","empty","토스 BEST 목록을 준비 중입니다.")); return; }
+    if (!items.length){ if (state.loaded) list.append(el("div","empty","토스 BEST 목록을 준비 중입니다.")); return; }
     items.forEach(it => list.append(tossBestCard(it)));
     return;
   }
@@ -654,7 +654,7 @@ function render(){
   if (state.tab==="coupang" && !admin){
     const hot = hotItems().sort((a,b) => pctOf(b)-pctOf(a));
     hot.forEach((it,i) => list.append(pickCard(it, i===0 && pctOf(it)>=20)));
-    if (!renderCoupangBest(list) && !hotItems().length) list.append(el("div","empty","지금은 이 조건에 맞는 딜이 없습니다."));
+    if (!renderCoupangBest(list) && !hotItems().length && state.loaded) list.append(el("div","empty","지금은 이 조건에 맞는 딜이 없습니다."));
     return;
   }
   if (state.tab==="coupang"){
