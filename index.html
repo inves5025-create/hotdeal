@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://aljjahotdeal.goatcounter.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1c3327">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +41,6 @@
   .row::-webkit-scrollbar{display:none}
   .chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;min-height:40px;font-size:14px;font-weight:600;cursor:pointer}
   .chip[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-  .chip .n{opacity:.75;font-weight:500;margin-left:3px}
   #note strong{display:block;margin-top:4px;color:var(--ink)}
   #note{font-size:13px;color:var(--sub);padding:10px 16px 0;max-width:720px;margin:0 auto}
   main{padding:10px 12px;display:grid;gap:10px;max-width:720px;margin:0 auto}
@@ -56,39 +57,15 @@
   .newline{display:block;margin-top:4px;color:var(--pct);font-weight:700}
   .more{font-size:13px;font-weight:700;color:var(--good);margin-top:2px}
   .talk{display:inline-flex;align-items:center;min-height:44px;background:#fee500;color:#191600;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
-  @media (max-width:560px){#tabs:not(.adm){gap:5px} #tabs:not(.adm) .ico{display:none} #tabs:not(.adm) .chip{flex:1 1 auto;justify-content:center;text-align:center;padding:8px 6px;font-size:13px;letter-spacing:-.03em}}
+  @media (max-width:560px){#tabs{gap:5px} #tabs .ico{display:none} #tabs .chip{flex:1 1 auto;justify-content:center;text-align:center;padding:8px 6px;font-size:13px;letter-spacing:-.03em}}
   .unit{font-size:13px;color:var(--sub);margin-top:2px}
   .price s{font-size:13px;font-weight:500;color:var(--sub);margin-right:6px}
   .price b{color:var(--pct);margin-right:6px}
   .tostore{display:flex;align-items:center;justify-content:center;min-height:48px;background:var(--accent);color:var(--bg);border-radius:12px;padding:10px 16px;font-size:15px;font-weight:700;text-decoration:none}
   .price small{font-size:12px;font-weight:600;color:var(--sub);margin-left:4px}
-  .verdict{margin-top:6px;font-size:12.5px;border-radius:8px;padding:6px 8px;line-height:1.35}
-  .v-good{background:var(--good-bg);color:var(--good)}
-  .v-bad{background:var(--bad-bg);color:var(--bad)}
-  .verdict a{color:inherit;text-decoration:underline}
-  .stats{font-size:12px;color:var(--sub);margin-top:6px}
   .empty{text-align:center;color:var(--sub);padding:48px 12px}
-  .err{font-size:12px;color:var(--bad);padding:6px 16px 0}
   .buy{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;background:var(--accent);color:var(--bg);border-radius:10px;padding:8px 16px;font-size:14px;font-weight:700;text-decoration:none}
   .store{font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
-  .admin{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;display:grid;gap:6px}
-  .admin .btns{display:flex;gap:6px;flex-wrap:wrap}
-  .admin button,.admin a.tool{font-size:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
-  .admin input{width:100%;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-  .admin .mine{font-size:12px;color:var(--good);word-break:break-all}
-  .panel{max-width:696px;margin:10px auto 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:14px;display:grid;gap:10px}
-  .wrap{padding:0 12px}
-  .panel p{color:var(--sub);font-size:13px}
-  .panel input,.panel textarea{width:100%;font:16px/1.5 inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-  .panel textarea{min-height:132px;resize:vertical;overflow-wrap:anywhere}
-  .panel button{font-size:14px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
-  .panel button.main{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-  .panel button:disabled{opacity:.45}
-  .panel .btns{display:flex;gap:8px;flex-wrap:wrap}
-  .panel .ok{color:var(--good)} .panel .no{color:var(--bad)}
-  .panel ol{list-style:none;display:grid;gap:6px;font-size:13px}
-  .panel li{border-top:1px solid var(--line);padding-top:6px;overflow-wrap:anywhere}
-  .num{font-size:12px;font-weight:800;background:var(--accent);color:var(--bg);border-radius:6px;padding:1px 7px}
   .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .share{margin-top:8px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600}
   .shared{border:2px solid var(--good);border-radius:16px;padding:8px;display:grid;gap:8px}
@@ -153,6 +130,7 @@
   .shared{border:0;padding:0}
   footer{max-width:none;margin:12px 0 0;padding:26px 20px 30px;background:var(--green);color:#cfdad1;font-size:12px;line-height:1.65}
   footer p{max-width:1000px;margin:0 auto} footer .logo{font:500 17px/1.4 var(--serif);color:#fff;margin-bottom:8px}
+  @media (max-width:350px){.talk{font-size:12px;padding:8px 10px 8px 7px;gap:5px;letter-spacing:-.03em} .en{letter-spacing:.16em} header{padding-left:12px;padding-right:12px} #tabs .chip{font-size:12px;padding:8px 4px}}
   body{padding-bottom:0}
 </style>
 </head>
@@ -170,41 +148,7 @@
 </header>
 <nav aria-label="상품 목록"><div class="row" id="tabs"></div><div class="row" id="cats" hidden></div></nav>
 <div id="note"></div>
-<div id="errs"></div>
-<div class="wrap" id="adminBar" hidden>
-  <div class="panel">
-    <div><b>관리자 모드</b> <span id="adminMsg" role="status"></span></div>
-    <div id="tokenForm" style="display:grid;gap:8px">
-      <p>내 링크를 저장하려면 GitHub 토큰이 필요합니다. 토큰은 이 기기의 브라우저에만 저장되고 사이트나 저장소에는 올라가지 않습니다.</p>
-      <input id="tokenInput" type="password" placeholder="github_pat_로 시작하는 토큰" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="GitHub 토큰">
-      <div class="btns">
-        <button type="button" id="tokenSave" class="main">확인하고 저장</button>
-        <button type="button" id="tokenShow">보기</button>
-        <button type="button" id="tokenCancel">취소</button>
-      </div>
-    </div>
-    <div class="btns">
-      <button type="button" id="tokenEdit">토큰 바꾸기</button>
-      <button type="button" id="tokenDel">토큰 지우기</button>
-      <button type="button" id="adminOff">관리자 모드 끄기</button>
-    </div>
-  </div>
-</div>
-<div class="wrap" id="bulk" hidden>
-  <div class="panel">
-    <div><b>쿠팡 링크 한 번에 넣기</b> · <span id="bulkCount"></span></div>
-    <p>① <a href="https://influencers.coupang.com/products" target="_blank" rel="noopener">쿠팡 인플루언서</a>에서 상품을 검색해 링크를 복사하고, 쿠팡 상품 페이지에서 지금 가격을 봅니다. (인플루언서 사이트 가격에는 쿠폰 할인이 빠져 있을 수 있습니다.) ② 번호 순서대로 한 줄에 하나씩 붙여 넣습니다. 가격이 글과 다르면 링크 뒤에 지금 가격을 적습니다. 품절이거나 비싸졌으면 그 줄에 - 만 적거나, "3 링크"처럼 번호를 앞에 적어 건너뜁니다. 저장한 상품은 6시간 동안 "검증 완료"에 올라갑니다.</p>
-    <div class="btns">
-      <button type="button" id="bulkCopy">미연결 주소 모두 복사</button>
-      <button type="button" id="bulkFilter" aria-pressed="false">미연결만 보기</button>
-    </div>
-    <textarea id="bulkText" placeholder="https://link.coupang.com/a/...&#10;https://link.coupang.com/a/..." autocapitalize="off" spellcheck="false" aria-label="쿠팡 파트너스 링크 여러 줄"></textarea>
-    <ol id="bulkPreview"></ol>
-    <div class="btns"><button type="button" id="bulkSave" class="main" disabled>저장할 링크 없음</button></div>
-    <div id="bulkMsg" role="status"></div>
-  </div>
-</div>
-<main id="list"></main>
+<main id="list" class="grid"></main>
 <footer>
   <p class="logo">알짜 핫딜</p>
   <p>  이 페이지의 쿠팡·토스쇼핑 구매 링크는 쿠팡 파트너스·쿠팡 인플루언서·토스쇼핑 쉐어링크 제휴 링크이며, 이를 통해 구매하시면 운영자가 일정액의 수수료를 받을 수 있습니다. 싱그런 베스트는 운영자가 직접 판매하는 상품입니다.
@@ -214,7 +158,6 @@
 </footer>
 
 <script>
-// 방문자에게는 앞의 세 탭만, 관리자 화면에는 확인용 탭도 보인다
 const TABS = [
   {key:"coupang",  en:"REAL-TIME DEAL", label:"⚡ 실시간 핫딜", note:"지금 살 만한 특가만 골랐습니다."},
   {key:"picks",    en:"COUPANG BEST", label:"🏆 쿠팡 베스트", note:"쿠팡에서 잘 팔리는 식품 중 별점 4.5 이상만 골라 언제 먹을지에 맞춰 나눴습니다."},
@@ -223,46 +166,15 @@ const TABS = [
 ];
 const MY_STORE = "https://influencers.coupang.com/s/matmozip";
 const CAUTION = "✔️ 인기 딜은 빠르게 품절되거나 가격이 올라갈 수 있어요!";
-const ADMIN_TABS = [
-  {key:"verified",   label:"✅ 검증 완료", note:"판매 페이지에서 가격을 직접 확인한 특가만 모았습니다."},
-  {key:"unverified", label:"🔎 확인 전", note:"아직 가격을 확인하지 않은 상품입니다. 품절이거나 가격이 올랐을 수 있습니다."},
-  {key:"fake",       label:"❌ 탈락",     note:"같거나 더 싼 가격이 있어서 '진짜 특가'가 아니라고 판단한 딜입니다."},
-  {key:"new",        label:"🆕 새 글",    note:"새로 들어온 상품입니다. 아직 가격을 확인하지 않았습니다."},
-];
-// 쇼핑몰별 '내 링크 만들기' 화면 (주소를 모르는 곳은 null: 상품 주소 복사만 제공)
-const LINK_TOOLS = {
-  coupang: {name:"쿠팡",   url:"https://partners.coupang.com/"},
-  toss:    {name:"토스",   url:"https://sharelink.toss.im/"},
-  naver:   {name:"네이버", url:"https://brandconnect.naver.com/"},
-  gmarket: {name:"G마켓",  url:null},
-  auction: {name:"옥션",   url:null},
-  "11st":  {name:"11번가", url:null},
-};
-// GitHub Pages 주소(아이디.github.io/저장소)에서 저장소를 알아낸다
-const OWNER = location.hostname.split(".")[0];
-const REPO  = location.pathname.split("/").filter(Boolean)[0] || "hotdeal";
-// 관리자 화면은 주소 끝에 #admin 을 붙였을 때만 열린다
-let admin = location.hash==="#admin", token = "";
-try { localStorage.removeItem("hd_admin"); token = localStorage.getItem("hd_token")||""; } catch(e){}
-const localLinks = {};
-let state = {tab:"coupang", cat:"전체", data:null, tossBest:null, picks:null, hot:null, singrun:null, coupangBest:null, onlyUnlinked:false};
+let state = {tab:"coupang", cat:"전체", data:null, tossBest:null, picks:null, hot:null, singrun:null, coupangBest:null};
+// 예전 관리자 화면이 이 브라우저에 남긴 값을 지운다 (사이트에는 고치거나 저장하는 기능이 없다)
+try { ["hd_token","hd_admin"].forEach(k => localStorage.removeItem(k)); } catch(e){}
 try { const s = JSON.parse(localStorage.getItem("hd_state")||"{}"); if (s.tab) state.tab=s.tab; } catch(e){}
 
 const $ = s => document.querySelector(s);
 const won = n => n==null ? "" : n.toLocaleString("ko-KR") + "원";
-function ago(iso){
-  if(!iso) return "";
-  const m = Math.round((Date.now() - new Date(iso).getTime())/60000);
-  if (m < 1) return "방금";
-  if (m < 60) return m + "분 전";
-  if (m < 1440) return Math.floor(m/60) + "시간 전";
-  return Math.floor(m/1440) + "일 전";
-}
 function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
 const CONFIRM_MS = 6*3600000;
-// 글쓴이의 제휴 링크일 수 있는 짧은 주소는 쓰지 않고, 진짜 상품 주소일 때만 바로 연결한다
-const shopUrl = d => { const u = safeUrl(d.product_url); if (!u) return null; const h = new URL(u).hostname;
-  return ["link.coupang.com","coupa.ng","naver.me","toss.im","toss.shopping","gmkt.kr"].includes(h) || h.endsWith("ruliweb.com") ? null : u; };
 // 6시간이 지난 확인은 수집을 기다리지 않고 화면에서도 바로 내린다
 function expire(data){
   data.deals.forEach(d => { if (d.verdict==="verified" && !(d.confirmed && Date.now()-new Date(d.confirmed.at) < CONFIRM_MS)){ d.verdict = "unverified"; delete d.confirmed; } });
@@ -270,12 +182,10 @@ function expire(data){
 }
 // 제목에서 쇼핑몰 표시와 괄호 속 옛 가격을 뺀다 (쇼핑몰은 배지로, 가격은 아래에 따로 보인다)
 const cleanTitle = d => { let t = d.title; if (d.store) t = t.replace(/^\s*\[[^\]]*\]\s*/, ""); if (d.price) t = t.replace(/\s*\([^()]*\d[\d,]*\s*원[^()]*\)?\s*$/, ""); return t.trim() || d.title; };
-// 살 수 있는 상품 주소가 없는 딜은 방문자에게 보이지 않는다
-const buyable = d => admin || isHot(d);
 // 쿠팡 핫딜: 가격 확인, 내 링크, 사진이 모두 있는 상품만 방문자에게 보인다
 const isHot = d => d.store==="coupang" && d.verdict==="verified" && !!mineOf(d) && !!safeUrl(d.img) && d.category!=="생활용품";
 const tabCount = k => k==="singrun" ? ((state.singrun||{}).items||[]).length : k==="tossbest" ? ((state.tossBest||{}).items||[]).length : k==="picks" ? ((state.picks||{}).items||[]).length
-  : k==="coupang" ? (admin ? coupangDeals() : hotItems()).length : allDeals().filter(d => d.verdict===k).length;
+  : hotItems().length;
 // 실시간 핫딜: 확인한 지 6시간이 안 된 상품은 모두, 모자라면 30시간 안에 확인한 상품으로 최소 5개를 채운다
 const HOT_MIN = 5, HOT_KEEP_MS = 30*3600000;
 function hotItems(){
@@ -286,9 +196,9 @@ function hotItems(){
   const all = mine.concat(found).filter(it => age(it) < HOT_KEEP_MS).sort((a,b) => new Date(b.at) - new Date(a.at));
   return all.filter((it,i) => age(it) < CONFIRM_MS || i < HOT_MIN);
 }
-const tabs = () => admin ? TABS.concat(ADMIN_TABS) : TABS.filter(t => tabCount(t.key));
-const allDeals = () => state.data ? state.data.deals.filter(buyable) : [];
-const mineOf = d => safeUrl(localLinks[d.id] !== undefined ? localLinks[d.id] : d.my_link);
+const tabs = () => TABS.filter(t => tabCount(t.key));
+const allDeals = () => state.data ? state.data.deals.filter(isHot) : [];
+const mineOf = d => safeUrl(d.my_link);
 // 카드 전체를 눌러도, 키보드 Enter 로도 열리게 한다
 function openable(a, url){
   a.tabIndex = 0; a.setAttribute("role","link"); a.style.cursor = "pointer";
@@ -299,13 +209,12 @@ const safeUrl = u => (typeof u==="string" && u.startsWith("https://")) ? u : nul
 
 function chips(){
   const t = $("#tabs"); t.replaceChildren();
-  const shown = tabs(); t.classList.toggle("adm", admin);
+  const shown = tabs();
   // 보고 있던 탭이 비면(예: 쿠팡 핫딜이 없는 시간) 첫 번째 탭을 연다
   if (state.loaded && shown.length && !shown.some(x => x.key===state.tab)) state.tab = shown[0].key;
   shown.forEach(tb=>{
     const b = el("button","chip"); b.type="button";
     const [ico, ...name] = tb.label.split(" "); b.append(el("span","ico",ico+" "), document.createTextNode(name.join(" ")));
-    if (admin) b.append(el("span","n", String(tabCount(tb.key))));
     b.setAttribute("aria-pressed", state.tab===tb.key);
     b.onclick=()=>{state.tab=tb.key; sharedId=null; save(); render();};
     t.append(b);
@@ -332,253 +241,12 @@ function shareBtn(d){
 }
 let sharedId = new URLSearchParams(location.search).get("d");
 function renderShared(list){
-  if (!sharedId || !state.data) return;
-  const d = (admin ? allDeals() : hotItems()).find(x => x.id===sharedId), box = el("div","shared");
-  box.append(el("p",null, d ? "공유받은 딜" : "공유받은 특가는 끝났습니다. 지금 살 만한 상품을 보여 드립니다."));
-  if (d && !admin){ list.append(heroCard(d, "SHARED DEAL", "공유받은 특가")); return; }
-  if (d) box.append(card(d));
+  if (!sharedId || !state.loaded) return;
+  const d = hotItems().find(x => x.id===sharedId), box = el("div","shared");
+  box.append(el("p",null, "공유받은 특가는 끝났습니다. 지금 살 만한 상품을 보여 드립니다."));
+  if (d){ list.append(heroCard(d, "SHARED DEAL", "공유받은 특가")); return; }
   list.append(box);
 }
-// 원래 사이트가 막혀 이전 정보를 보여 주는 딜인지
-const stale = d => d.kept && d.seen_at;
-
-function card(d, num){
-  const a = el("div","card"); const shop = shopUrl(d), u = shop;
-  if (u) openable(a, u);
-  const img = safeUrl(d.img);
-  if (img){ const i=el("img","thumb"); i.src=img; i.loading="lazy"; i.alt=""; i.referrerPolicy="no-referrer"; i.onerror=()=>i.remove(); a.append(i); }
-  const b = el("div","body");
-  const meta = el("div","meta"); 
-  if (admin) meta.append(el("span","src",d.source), el("span",null,"· "+ago(d.posted)));
-  if (admin) meta.append(el("span",null,d.category));
-  if (d.store && LINK_TOOLS[d.store]) meta.append(el("span","store", LINK_TOOLS[d.store].name));
-  const mine = mineOf(d);
-  if (mine) openable(a, mine);
-  if (num) meta.prepend(el("span","num",String(num)));
-  b.append(meta, el("div","title", cleanTitle(d)));
-  if (d.price){ const p=el("div","price", won(d.price)); if (d.free_ship) p.append(el("small",null,"무료배송")); b.append(p); }
-  const dn = d.danawa;
-  if (admin && d.confirmed) b.append(el("div","verdict v-good", "✔ 가격 확인 완료" + (admin ? ` · ${ago(d.confirmed.at)}` : "")));
-  if (!admin){} else if (d.verdict==="verified" && dn && dn.diff>0 && !d.suspect){
-    const pct = Math.round(dn.diff / dn.price * 100);
-    const v = el("div","verdict v-good");
-    v.append(document.createTextNode(`에누리 최저 ${won(dn.price)}보다 ${won(dn.diff)} (${pct}%) 쌈 · `));
-    addDanawaLink(v, dn); b.append(v);
-  } else if (d.verdict==="fake" && dn){
-    const v = el("div","verdict v-bad");
-    v.append(document.createTextNode(dn.diff===0 ? `에누리에도 ${won(dn.price)}로 같은 가격 · ` : `에누리 ${won(dn.price)}가 ${won(-dn.diff)} 더 쌈 · `));
-    addDanawaLink(v, dn); b.append(v);
-  }
-  if (admin) b.append(el("div","stats", `추천 ${d.votes} · 댓글 ${d.comments}` + (stale(d) ? ` · ${ago(d.seen_at)} 확인한 정보` : "")));
-  const acts = el("div","acts");
-  if (mine){ const l=el("a","buy","바로 구매하기"); l.href=mine; l.target="_blank"; l.rel="noopener sponsored"; l.onclick=e=>e.stopPropagation(); acts.append(l); }
-  else if (shop){ const l=el("a","share","상품 보기"); l.href=shop; l.target="_blank"; l.rel="noopener"; l.style.cssText="display:inline-flex;align-items:center;text-decoration:none"; l.onclick=e=>e.stopPropagation(); acts.append(l); }
-  acts.append(shareBtn(d));
-  if (admin && safeUrl(d.url)){ const o=el("a",null,"원문 글"); o.href=safeUrl(d.url); o.target="_blank"; o.rel="noopener"; o.style.cssText="color:var(--sub);font-size:13px;margin-top:8px;padding:12px 4px"; o.onclick=e=>e.stopPropagation(); acts.append(o); }
-  b.append(acts);
-  if (admin) b.append(adminBlock(d, mine));
-  a.append(b);
-  return a;
-}
-function adminBlock(d, mine){
-  const box = el("div","admin"); box.onclick = e => e.stopPropagation();
-  const target = d.product_url || d.url;
-  const btns = el("div","btns");
-  const cp = el("button",null,"상품 주소 복사"); cp.type="button";
-  cp.onclick = async()=>{ try{ await navigator.clipboard.writeText(target); cp.textContent="복사됨"; }catch(e){ window.prompt("주소를 길게 눌러 복사하세요", target); } };
-  btns.append(cp);
-  const tool = d.store && LINK_TOOLS[d.store];
-  if (tool && tool.url){ const t=el("a","tool",tool.name+" 링크 만들기 ↗"); t.href=tool.url; t.target="_blank"; t.rel="noopener"; btns.append(t); }
-  if (d.store==="toss" && !mine) btns.append(el("span","mine", d.taca_id ? "토스 서버가 곧 자동 발급" : ""));
-  box.append(btns);
-  if (mine) box.append(el("div","mine","내 링크: "+mine));
-  const pr = el("input"); pr.inputMode="numeric"; pr.placeholder="지금 판매 가격"; pr.value = d.price || ""; pr.setAttribute("aria-label","지금 판매 가격");
-  const chk = el("div","btns"), yes = el("button",null,"지금 이 가격 맞음"), end = el("button",null,"품절·종료로 내리기");
-  yes.type = end.type = "button";
-  yes.onclick = () => { const p = +pr.value.replace(/[^\d]/g,""); if (!(p>=100)){ alert("지금 가격을 숫자로 넣어 주세요."); return; } saveMark(d, {price:p}, yes); };
-  end.onclick = () => saveMark(d, {ended:true}, end);
-  chk.append(yes, end); box.append(pr, chk);
-  const inp = el("input"); inp.type="url"; inp.placeholder = mine ? "새 링크로 바꾸기" : "만든 내 링크를 붙여 넣기";
-  const row = el("div","btns");
-  const save = el("button",null,"저장"); save.type="button";
-  save.onclick = ()=> saveLink(d, inp.value.trim(), save);
-  row.append(save);
-  if (mine){ const del=el("button",null,"내 링크 지우기"); del.type="button"; del.onclick=()=>saveLink(d,"",del); row.append(del); }
-  box.append(inp, row);
-  return box;
-}
-function b64utf8(str){ return btoa(String.fromCharCode(...new TextEncoder().encode(str))); }
-function utf8b64(b64){ return new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g,"")), c=>c.charCodeAt(0))); }
-const ghHeaders = t => ({"Authorization":"Bearer "+t, "Accept":"application/vnd.github+json"});
-const LINKS_API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/my_links.json`;
-const ghError = code => new Error(({401:"토큰이 잘못됐거나 만료됐습니다", 403:"토큰에 Contents 쓰기 권한이 없습니다", 404:"저장소를 찾지 못했습니다. 토큰이 이 저장소를 허용하는지 확인해 주세요", 409:"다른 저장과 겹쳤습니다. 다시 눌러 주세요"})[code] || "GitHub 응답 "+code);
-// pairs: [{d, link}] 를 커밋 한 번으로 저장한다. 동시에 바뀌었으면 새로 읽어 다시 시도한다.
-async function commitLinks(pairs, message){
-  const headers = ghHeaders(token);
-  for (let i=0; ; i++){
-    const r = await fetch(LINKS_API, {headers, cache:"no-store"});
-    let sha, data = {};
-    if (r.ok){ const j = await r.json(); sha = j.sha; data = JSON.parse(utf8b64(j.content) || "{}"); }
-    else if (r.status !== 404) throw ghError(r.status);
-    const old = Date.now() - 4*86400000;
-    ["_confirmed","_ended"].forEach(k => { const m = data[k] || {}; Object.keys(m).forEach(i => { if (new Date(typeof m[i]==="string" ? m[i] : m[i].at) < old) delete m[i]; }); data[k] = m; });
-    const at = new Date().toISOString();
-    pairs.forEach(({d,link,price,ended}) => {
-      if (price){ data._confirmed[d.id] = {at, price}; delete data._ended[d.id]; }
-      if (ended){ data._ended[d.id] = at; delete data._confirmed[d.id]; }
-      if (link === undefined) return;
-      const keys = [d.id]; if (d.product_url) keys.push(d.product_url);
-      keys.forEach(k => { if (link) data[k] = link; else delete data[k]; });
-    });
-    const w = await fetch(LINKS_API, {method:"PUT", headers, body: JSON.stringify({message, content: b64utf8(JSON.stringify(data,null,1)), sha})});
-    if (w.ok) break;
-    if (w.status !== 409 || i >= 2) throw ghError(w.status);
-  }
-  pairs.forEach(({d,link,price,ended}) => {
-    if (link !== undefined) localLinks[d.id] = link || null;
-    if (price) markLocal(d, price);
-    if (ended) state.data.deals = state.data.deals.filter(x => x.id !== d.id);
-  });
-}
-// 저장 직후 이 화면에도 바로 반영한다 (모든 방문자에게는 다음 수집 뒤 반영)
-function markLocal(d, price){
-  d.price = price; d.confirmed = {at:new Date().toISOString(), by:"사람"}; delete d.now;
-  if (d.danawa) d.danawa.diff = d.danawa.price - price;
-  d.verdict = d.danawa && d.danawa.diff <= 0 ? "fake" : "verified";
-}
-async function saveMark(d, mark, btn){
-  if (!token){ alert("위 관리자 칸에 GitHub 토큰을 먼저 저장해 주세요."); return; }
-  btn.disabled = true; const old = btn.textContent; btn.textContent = "저장 중…";
-  try{ await commitLinks([{d, ...mark}], (mark.ended ? "종료 처리 " : "가격 확인 ")+d.id); btn.textContent = "저장됨"; setTimeout(render, 800); }
-  catch(e){ btn.textContent = old; btn.disabled = false; alert("저장하지 못했습니다: "+e.message); }
-}
-async function saveLink(d, link, btn){
-  if (link && !link.startsWith("https://")) { alert("https:// 로 시작하는 링크를 넣어 주세요."); return; }
-  if (link && link === d.product_url){ alert("글에 있던 다른 사람의 링크입니다. 내 계정에서 만든 링크를 넣어 주세요."); return; }
-  if (!token){ alert("위 관리자 칸에 GitHub 토큰을 먼저 저장해 주세요."); return; }
-  btn.disabled = true; const old = btn.textContent; btn.textContent = "저장 중…";
-  try{
-    await commitLinks([{d,link}], (link?"내 링크 저장 ":"내 링크 삭제 ")+d.id);
-    btn.textContent = "저장됨 · 몇 분 뒤 모두에게 반영";
-    setTimeout(render, 1200);
-  }catch(e){
-    btn.textContent = old; btn.disabled = false;
-    alert("저장하지 못했습니다: "+e.message);
-  }
-}
-
-// ── 쿠팡 링크 일괄 입력 ──
-const coupangDeals = () => {
-  const ORDER = {verified:0, unverified:1, new:2, fake:3};
-  return state.data ? allDeals()
-    .filter(d => d.store==="coupang" && d.verdict!=="fake" && (state.cat==="전체" || d.category===state.cat))
-    .sort((a,b) => (ORDER[a.verdict]??9) - (ORDER[b.verdict]??9)) : [];
-};
-// 글쓴이의 파트너스 링크만 있는 상품은 그 주소를 쓰면 안 되므로 상품명으로 찾게 한다
-const realCoupangUrl = d => /^https:\/\/(www|m)\.coupang\.com\//.test(d.product_url||"") ? d.product_url : null;
-const unlinked = () => coupangDeals().filter(d => !mineOf(d));
-function parseBulk(text, deals){
-  const rows = [], usedNum = new Set(), usedUrl = new Set(); let next = 1;
-  text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).forEach(line => {
-    if (/^[-–—]$/.test(line)){ next++; return; }
-    const m = line.match(/https?:\/\/[^\s<>"']+/);
-    const lead = line.match(/^(\d{1,3})(?:[.):]\s*|\s+)/);
-    if (!m && !lead) return;                       // 상품명 같은 설명 줄은 무시
-    const num = lead ? +lead[1] : next; next = num + 1;
-    const row = {num, d: deals[num-1], link: m ? m[0] : ""};
-    // 링크 뒤에 적은 숫자는 지금 판매 가격. 안 적으면 글의 가격과 같다고 본다
-    const pm = m && line.slice(m.index + m[0].length).match(/([\d,]{3,})\s*원?\s*$/);
-    row.price = pm ? +pm[1].replace(/,/g,"") : row.d && row.d.price;
-    let host = ""; try { host = new URL(row.link).hostname; } catch(e){}
-    if (!row.d) row.err = "이 번호의 상품이 없습니다";
-    else if (!m) row.err = "링크가 없습니다";
-    else if (/(^|\.)coupang\.com$/.test(host) && host !== "link.coupang.com") row.err = "일반 상품 주소라 수수료가 잡히지 않습니다. 파트너스에서 만든 링크를 넣어 주세요";
-    else if (!row.link.startsWith("https://") || !["link.coupang.com","coupa.ng"].includes(host)) row.err = "쿠팡 파트너스 링크가 아닙니다";
-    else if (row.link === row.d.product_url) row.err = "글쓴이의 링크입니다. 내 파트너스에서 새로 만들어 주세요";
-    else if (!(row.price >= 100)) row.err = "링크 뒤에 지금 가격을 적어 주세요";
-    else if (usedNum.has(num)) row.err = "같은 번호가 두 번 나왔습니다";
-    else if (usedUrl.has(row.link)) row.err = "같은 링크가 두 번 나왔습니다";
-    if (!row.err){ usedNum.add(num); usedUrl.add(row.link); }
-    rows.push(row);
-  });
-  return rows;
-}
-let bulkDeals = [];
-function renderBulk(){
-  const show = admin && state.tab==="coupang" && !!state.data;
-  $("#bulk").hidden = !show; if (!show) return;
-  bulkDeals = unlinked();
-  $("#bulkCount").textContent = `미연결 ${bulkDeals.length}건 / 전체 ${coupangDeals().length}건`;
-  $("#bulkCopy").disabled = !bulkDeals.length;
-  $("#bulkFilter").setAttribute("aria-pressed", state.onlyUnlinked);
-  $("#bulkFilter").textContent = state.onlyUnlinked ? "전체 보기" : "미연결만 보기";
-  previewBulk();
-}
-function previewBulk(){
-  const rows = parseBulk($("#bulkText").value, bulkDeals), ok = rows.filter(r=>!r.err);
-  const box = $("#bulkPreview"); box.replaceChildren();
-  rows.forEach(r => {
-    const li = el("li"); li.append(el("span","num",String(r.num)), document.createTextNode(" "+(r.d ? r.d.title : "")));
-    li.append(el("div", r.err ? "no" : "ok", r.err ? "✕ "+r.err : "✓ "+r.link+" · 지금 "+won(r.price))); box.append(li);
-  });
-  const b = $("#bulkSave"); b.disabled = !ok.length;
-  b.textContent = ok.length ? `${ok.length}건 저장` + (rows.length>ok.length ? ` (문제 있는 ${rows.length-ok.length}건 제외)` : "") : "저장할 링크 없음";
-  return ok;
-}
-function setupBulk(){
-  $("#bulkText").oninput = () => { $("#bulkMsg").textContent = ""; previewBulk(); };
-  $("#bulkFilter").onclick = () => { state.onlyUnlinked = !state.onlyUnlinked; render(); };
-  $("#bulkCopy").onclick = async () => {
-    const text = bulkDeals.map((d,i) => `${i+1}. ` + (realCoupangUrl(d) || "[상품명으로 검색] " + d.title)).join("\n");
-    try { await navigator.clipboard.writeText(text); $("#bulkMsg").textContent = `${bulkDeals.length}건을 번호 순서대로 복사했습니다.` + (bulkDeals.some(d=>!realCoupangUrl(d)) ? " 원래 상품 주소를 모르는 것은 상품명으로 적었습니다." : ""); }
-    catch(e){ window.prompt("주소를 길게 눌러 복사하세요", text); }
-  };
-  $("#bulkSave").onclick = async () => {
-    const msg = $("#bulkMsg"), b = $("#bulkSave"), ok = previewBulk();
-    if (!token){ msg.className = "no"; msg.textContent = "위 관리자 칸에 GitHub 토큰을 먼저 저장해 주세요."; return; }
-    b.disabled = true; b.textContent = "저장 중…";
-    try{
-      await commitLinks(ok, `쿠팡 링크 ${ok.length}건 저장`);
-      $("#bulkText").value = ""; render();
-      msg.className = "ok"; msg.textContent = `${ok.length}건 저장했습니다. 몇 분 뒤 모든 방문자에게 반영됩니다.`;
-    }catch(e){ previewBulk(); msg.className = "no"; msg.textContent = "저장하지 못했습니다: "+e.message; }
-  };
-}
-let editToken = false;
-function setupAdmin(note, bad){
-  $("#adminBar").hidden = !admin;
-  const form = !token || editToken;
-  $("#tokenForm").hidden = !form; $("#tokenCancel").hidden = !token;
-  $("#tokenEdit").hidden = $("#tokenDel").hidden = form;
-  const m = $("#adminMsg"); m.className = bad ? "no" : token ? "ok" : "";
-  m.textContent = "· " + (note || (token ? "토큰 저장됨" : "토큰 없음"));
-  const store = (k,v) => { try{ v ? localStorage.setItem(k,v) : localStorage.removeItem(k); }catch(_){} };
-  $("#adminOff").onclick = () => { admin = false; state.onlyUnlinked = false; history.replaceState(null,"",location.pathname); setupAdmin(); if (state.data) showUpdated(); render(); };
-  $("#tokenShow").onclick = () => { const i=$("#tokenInput"), s=i.type==="password"; i.type = s ? "text" : "password"; $("#tokenShow").textContent = s ? "가리기" : "보기"; };
-  $("#tokenEdit").onclick = () => { editToken = true; setupAdmin(); $("#tokenInput").focus(); };
-  $("#tokenCancel").onclick = () => { editToken = false; $("#tokenInput").value = ""; setupAdmin(); };
-  $("#tokenDel").onclick = () => { token = ""; store("hd_token",""); setupAdmin("이 기기에서 토큰을 지웠습니다"); };
-  $("#tokenSave").onclick = async () => {
-    const t = $("#tokenInput").value.trim(), b = $("#tokenSave");
-    if (!/^(github_pat_|ghp_)\w+$/.test(t)){ setupAdmin("토큰 모양이 아닙니다. github_pat_ 로 시작하는 값을 넣어 주세요", true); return; }
-    b.disabled = true; b.textContent = "확인 중…";
-    try{
-      const r = await fetch(LINKS_API, {headers: ghHeaders(t), cache:"no-store"});
-      if (!r.ok) throw ghError(r.status);
-      token = t; store("hd_token",t); editToken = false;
-      const i = $("#tokenInput"); i.value = ""; i.type = "password"; $("#tokenShow").textContent = "보기";
-      setupAdmin("토큰 확인됨 (쓰기 권한은 첫 저장 때 확인됩니다)");
-    }catch(e){ setupAdmin(e.message, true); }
-    b.disabled = false; b.textContent = "확인하고 저장";
-  };
-}
-function addDanawaLink(v, dn){
-  const u = safeUrl(dn.url); if (!u) return;
-  const l = el("a",null,"에누리 보기"); l.href=u; l.target="_blank"; l.rel="noopener";
-  l.title = dn.name; l.onclick = e => e.stopPropagation();
-  v.append(l);
-}
-
 // 할인 전 가격과 할인율. 5% 미만은 할인으로 내세우지 않는다
 function priceBox(price, was){
   const p = el("div","price"), pct = was > price ? Math.floor((was-price)/was*100) : 0;
@@ -734,7 +402,6 @@ function tossBestCard(it, why, size){
   const meta = el("div","meta");
   if (it.rank) meta.append(el("span","rank",it.rank+"위"));
   meta.append(el("span","store","토스쇼핑"), ...newBadge(it.shortUrl));
-  if (admin && it.commissionRate) meta.append(el("span",null,"수수료 "+it.commissionRate+"%"));
   b.append(meta, el("div","title", it.name));
   if (why) b.append(el("div","why",why));
   const all = size ? totalSize(it.name) : ""; if (all) b.append(el("div","unit",all)); b.append(...tossInfo(it));
@@ -770,18 +437,9 @@ function renderCoupangBest(list){
   return n;
 }
 
-function renderErrors(){
-  const errs = $("#errs"); errs.replaceChildren();
-  if (!admin || !state.data) return;
-  (state.data.errors||[]).filter(e=>!e.startsWith("다나와(")).forEach(e => errs.append(el("div","err","[관리자] 수집 문제: "+e)));
-}
-
 function render(){
   chips();
-  renderErrors();
-  renderBulk();
   const list = $("#list"); list.replaceChildren();
-  list.classList.toggle("grid", !admin || ["picks","tossbest","singrun"].includes(state.tab));
   renderShared(list);
   if (state.tab==="picks"){
     const items = ((state.picks||{}).items)||[];
@@ -802,76 +460,58 @@ function render(){
     rows.filter(r => r!==hero).forEach(r => list.append(tossBestCard(r.it, r.why, r.scene!=="quick")));
     return;
   }
-  if (!state.data) return;
-  if (state.tab==="coupang" && !admin){
-    const hot = hotItems().sort((a,b) => pctOf(b)-pctOf(a));
-    hot.forEach((it,i) => list.append(i===0 && pctOf(it)>=20 && !sharedId ? heroCard(it, "TODAY'S BEST", "오늘 할인율 1등") : pickCard(it)));
-    if (!renderCoupangBest(list) && !hotItems().length && state.loaded) list.append(el("div","empty","지금은 이 조건에 맞는 딜이 없습니다."));
-    return;
-  }
-  if (state.tab==="coupang"){
-    const todo = admin ? bulkDeals : [];
-    const items = admin && state.onlyUnlinked ? todo : coupangDeals();
-    items.forEach(d => list.append(card(d, todo.indexOf(d)+1)));
-    if (!(admin && state.onlyUnlinked) && renderCoupangBest(list)) return;
-    if (!items.length) list.append(el("div","empty", admin && state.onlyUnlinked ? "미연결 상품이 없습니다. 모두 연결됐습니다." : "지금은 이 조건에 맞는 딜이 없습니다."));
-    return;
-  }
-  const items = allDeals().filter(d => d.verdict===state.tab && (state.cat==="전체" || d.category===state.cat));
-  if (!items.length){ list.append(el("div","empty","지금은 이 조건에 맞는 딜이 없습니다.")); return; }
-  items.forEach(d => list.append(card(d)));
+  const hot = hotItems().sort((a,b) => pctOf(b)-pctOf(a));
+  hot.forEach((it,i) => list.append(i===0 && pctOf(it)>=20 && !sharedId ? heroCard(it, "TODAY'S BEST", "오늘 할인율 1등") : pickCard(it)));
+  if (!renderCoupangBest(list) && !hot.length && state.loaded) list.append(el("div","empty","지금은 특가를 확인하고 있습니다. 잠시 뒤 다시 들러 주세요."));
 }
 
-const showUpdated = () => { $("#updated").textContent = admin ? `${ago(state.data.updated)} 수집 · 자동 갱신` : ""; };
 let loadedAt = 0;
 async function load(){
-  if (!state.data) $("#updated").textContent = "불러오는 중…";
+  if (!state.loaded) $("#updated").textContent = "불러오는 중…";
   try{
     const [r, tb, pk, cb, ht, sg] = await Promise.all([
-      fetch("deals.json?t=" + Date.now(), {cache:"no-store"}),
+      fetch("deals.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
       fetch("toss_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
       fetch("coupang_picks.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
       fetch("coupang_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
       fetch("coupang_hot.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
       fetch("singrun_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null)
     ]);
-    if (tb && tb.ok) state.tossBest = await tb.json();
+    if (tb && tb.ok) state.tossBest = await tb.json().catch(()=>null);
     if (pk && pk.ok) state.picks = await pk.json().catch(()=>null);
     if (cb && cb.ok) state.coupangBest = await cb.json().catch(()=>null);
     if (sg && sg.ok) state.singrun = await sg.json().catch(()=>null);
     if (ht && ht.ok) state.hot = await ht.json().catch(()=>null);
-    if (!r.ok) throw new Error(r.status);
-    state.data = expire(await r.json());
-    state.loaded = true; markSeen(); loadedAt = Date.now(); showUpdated();
-    try{ localStorage.setItem("hd_cache", JSON.stringify(state.data)); }catch(_){}
+    if (r && r.ok) state.data = expire(await r.json());
+    else if (!state.hot && !state.picks) throw new Error("목록 없음");   // 하나가 실패해도 나머지는 보여 준다
+    state.loaded = true; markSeen(); loadedAt = Date.now(); $("#updated").textContent = "";
+    if (state.data) try{ localStorage.setItem("hd_cache", JSON.stringify(state.data)); }catch(_){}
   }catch(e){
-    if (state.data) $("#updated").textContent = "연결이 불안정해 지난 목록을 보여 드립니다.";
+    if (hotItems().length) $("#updated").textContent = "연결이 불안정해 지난 목록을 보여 드립니다.";
     else $("#updated").textContent = "목록을 불러오지 못했습니다. 잠시 후 다시 열어 주세요.";
   }
   render();
 }
-// 방문·클릭 집계(GoatCounter, 쿠키 없음). 관리자 화면은 세지 않는다
+// 방문·클릭 집계(GoatCounter, 쿠키 없음).
 const COUNTER = "aljjahotdeal";
-if (COUNTER && !admin){
+if (COUNTER){
   const c = document.createElement("script"); c.async = true; c.src = "https://gc.zgo.at/count.js";
   c.dataset.goatcounter = `https://${COUNTER}.goatcounter.com/count`; document.head.append(c);
 }
 const SHOP_OF = {"link.coupang.com":"쿠팡", "influencers.coupang.com":"쿠팡 스토어", "toss.shopping":"토스", "singrun.kr":"싱그런", "open.kakao.com":"톡방"};
 document.addEventListener("click", e => {
-  if (admin || !window.goatcounter || !window.goatcounter.count || e.target.closest("button")) return;
+  if (!window.goatcounter || !window.goatcounter.count || e.target.closest("button")) return;
   const card = e.target.closest(".card,.hero"), link = e.target.closest("a[href]") || (card && card.matches(".card") && card.querySelector("a.buy"));
   if (!link) return;
   const shop = SHOP_OF[new URL(link.href).hostname.replace(/^www\./,"")]; if (!shop) return;
   const t = card && card.querySelector(".title,.name"), name = t ? t.textContent.trim() : "";
   window.goatcounter.count({path:"클릭: " + shop + (name ? " · " + name : ""), title:name || shop, event:true});
 }, true);
-setupAdmin();
-setupBulk();
 // 지난번 목록을 먼저 보여 주고(하루 이내) 새 목록을 받아 바꾼다
-try{ const c = JSON.parse(localStorage.getItem("hd_cache")||"null"); if (c && Date.now()-new Date(c.updated) < 86400000){ state.data = expire(c); showUpdated(); render(); } }catch(e){}
+try{ const c = JSON.parse(localStorage.getItem("hd_cache")||"null"); if (c && Date.now()-new Date(c.updated) < 86400000){ state.data = expire(c); render(); } }catch(e){}
 load();
-// 다른 앱에 갔다가 5분 넘어 돌아오면 새로 받는다. 관리자가 입력 중이면 건드리지 않는다
-document.addEventListener("visibilitychange", () => { if (!document.hidden && !admin && Date.now()-loadedAt > 300000) load(); });
+// 다른 앱에 갔다가 5분 넘어 돌아오면 새로 받는다.
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now()-loadedAt > 300000) load(); });
 </script>
 </body>
 </html>

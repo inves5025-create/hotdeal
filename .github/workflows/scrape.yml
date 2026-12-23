@@ -18,6 +18,7 @@ on:
       - 'coupang_hot.json'
       - 'coupang_seen.json'
       - 'singrun_best.json'
+      - 'site_files.py'
       - '.github/workflows/scrape.yml'
 
 permissions:
@@ -85,7 +86,7 @@ jobs:
           for f in coupang_best.json coupang_state.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           if ! git diff --cached --quiet; then
             git commit -m "핫딜 데이터 자동 갱신"
-            # 그 사이 관리자가 링크를 저장해 충돌하면 이번 커밋만 포기한다 (다음 수집 때 다시 반영)
+            # 그 사이 아침 작업이 먼저 올려 충돌하면 이번 커밋만 포기한다 (다음 수집 때 다시 반영)
             if git pull --rebase origin main; then
               git push origin main || echo "::warning::푸시 실패, 다음 수집 때 다시 시도"
             else
@@ -96,9 +97,7 @@ jobs:
 
       - name: 사이트 파일만 모으기
         run: |
-          mkdir _site
-          cp index.html og.png deals.json toss_best.json coupang_picks.json coupang_hot.json singrun_best.json price_log.json _site/
-          if [ -f coupang_best.json ]; then cp coupang_best.json _site/; fi
+          python site_files.py
 
       - name: GitHub Pages 설정
         uses: actions/configure-pages@v5

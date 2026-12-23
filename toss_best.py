@@ -8,7 +8,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 NOTE = "과일은 직접 테스트해 보니 가격이 저렴해도 품질이 안 좋아서 싹 뺐습니다."
-KEEP = ("rank", "name", "tacaItemId", "commissionRate", "shortUrl", "thumbnailUrl", "low30", "arrive", "rating", "reviews")   # 이 외의 값(가격 등)은 저장하지 않는다
+KEEP = ("rank", "name", "tacaItemId", "shortUrl", "thumbnailUrl", "low30", "arrive", "rating", "reviews")   # 이 외의 값(가격, 수수료율 등)은 저장하지 않는다
 FRUIT = re.compile(
     r"과일|감귤|귤|한라봉|천혜향|레드향|황금향|카라향|오렌지|자몽|레몬|라임|사과|신고배|나주배|꿀배|햇배|원황배"
     r"|(?<![가-힣0-9A-Za-z])배(?![가-힣])|토마토|딸기|포도|샤인\s*머스[캣켓]|거봉|바나나|망고|복숭아|천도|자두|살구|수박|참외|멜론"
