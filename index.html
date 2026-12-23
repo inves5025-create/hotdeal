@@ -766,6 +766,21 @@ async function load(){
   }
   render();
 }
+// 방문·클릭 집계(GoatCounter, 쿠키 없음). 관리자 화면은 세지 않는다
+const COUNTER = "aljjahotdeal";
+if (COUNTER && !admin){
+  const c = document.createElement("script"); c.async = true; c.src = "https://gc.zgo.at/count.js";
+  c.dataset.goatcounter = `https://${COUNTER}.goatcounter.com/count`; document.head.append(c);
+}
+const SHOP_OF = {"link.coupang.com":"쿠팡", "influencers.coupang.com":"쿠팡 스토어", "toss.shopping":"토스", "singrun.kr":"싱그런", "open.kakao.com":"톡방"};
+document.addEventListener("click", e => {
+  if (admin || !window.goatcounter || !window.goatcounter.count || e.target.closest("button")) return;
+  const card = e.target.closest(".card,.hero"), link = e.target.closest("a[href]") || (card && card.matches(".card") && card.querySelector("a.buy"));
+  if (!link) return;
+  const shop = SHOP_OF[new URL(link.href).hostname.replace(/^www\./,"")]; if (!shop) return;
+  const t = card && card.querySelector(".title,.name"), name = t ? t.textContent.trim() : "";
+  window.goatcounter.count({path:"클릭: " + shop + (name ? " · " + name : ""), title:name || shop, event:true});
+}, true);
 setupAdmin();
 setupBulk();
 // 지난번 목록을 먼저 보여 주고(하루 이내) 새 목록을 받아 바꾼다
