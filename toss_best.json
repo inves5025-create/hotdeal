@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:58:07+09:00",
+ "updated": "2026-12-23T14:11:25+09:00",
  "source": "sharelink.toss.im/links/best-ranking",
  "note": "과일은 직접 테스트해 보니 가격이 저렴해도 품질이 안 좋아서 싹 뺐습니다.",
  "items": [
@@ -11,7 +11,7 @@
    "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-05-20/cd8c9328-da99-40ea-a335-e890e3270a29.png",
    "arrive": "내일도착",
    "rating": 4.8,
-   "reviews": 8690
+   "reviews": 8691
   },
   {
    "rank": 2,
@@ -92,7 +92,7 @@
    "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-04-06/ba9574b5-efd8-4dc9-82cf-7fa5cd9b5337.jpeg",
    "arrive": "오늘출발",
    "rating": 4.8,
-   "reviews": 18304
+   "reviews": 18306
   },
   {
    "rank": 10,
@@ -102,60 +102,39 @@
    "shortUrl": "https://toss.shopping/_m/FWTusa9k",
    "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-02-17/32d41410-98f1-42d9-a442-9e8820fad904.jpeg",
    "rating": 4.8,
-   "reviews": 79561
+   "reviews": 79564
   },
   {
    "rank": 11,
-   "name": "오마뎅 진짜 부산떡볶이, 352g, 5개",
-   "commissionRate": 5,
-   "shortUrl": "https://toss.shopping/_m/Zr3a84Vx",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-12-03/8f5e7182-f838-4d9a-842f-c68960ef326b.jpeg",
-   "low30": true,
-   "rating": 4.8,
-   "reviews": 12
-  },
-  {
-   "rank": 12,
    "name": "후디스 소화 편한 우유 오리지널, 190ml, 24개",
    "commissionRate": 5,
    "shortUrl": "https://toss.shopping/_m/X8G6urwB",
    "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-10-13/71e1811b-5f3d-40d9-81e7-06500a63a40a.jpeg",
    "low30": true,
    "rating": 4.8,
-   "reviews": 7511
+   "reviews": 7512
   },
   {
+   "rank": 12,
    "name": "빙그레 바나나맛우유 멀티, 240ml, 4개",
    "commissionRate": 5,
    "shortUrl": "https://toss.shopping/_m/PcaA8dBm",
    "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-09-09/2a0cc9e1-783f-46ab-b71f-66ec31b13b15.jpg",
    "rating": 4.9,
-   "reviews": 4375,
-   "rank": 13
+   "reviews": 4375
   },
   {
-   "name": "도가니탕의 정석, 500g, 10입, 1개",
-   "commissionRate": 3,
-   "shortUrl": "https://toss.shopping/_m/VxH7MH3u",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-07-29/278fcf92-6c92-4705-9724-c114ea499468.jpeg",
-   "low30": true,
-   "arrive": "내일도착",
-   "rating": 5,
-   "reviews": 3,
-   "rank": 14
-  },
-  {
+   "rank": 13,
    "name": "제주 맑은콩 무농약 콩나물, 300g, 1개",
    "commissionRate": 5,
    "shortUrl": "https://toss.shopping/_m/beyulSJx",
    "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-09-03/19b2b5a6-934b-4dd3-bb00-dde44585514e.jpg",
    "low30": true,
    "rating": 4.9,
-   "reviews": 276416,
-   "rank": 15
+   "reviews": 276419
   },
   {
-   "rank": 16,
+   "rank": 14,
    "name": "하람떡방 콩쑥개떡, 30개, 1.8kg",
    "commissionRate": 3,
    "shortUrl": "https://toss.shopping/_m/LHbDxvrb",
@@ -166,7 +145,7 @@
    "reviews": 1623
   },
   {
-   "rank": 17,
+   "rank": 15,
    "name": "팔도 도시락 컵라면, 86g, 12개",
    "commissionRate": 5,
    "shortUrl": "https://toss.shopping/_m/zj2RJZjg",
@@ -176,17 +155,17 @@
    "reviews": 3558
   },
   {
+   "rank": 16,
    "name": "동원참치 라이트 스탠다드, 85g, 6캔",
    "commissionRate": 5,
    "shortUrl": "https://toss.shopping/_m/3uYlGBL3",
    "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-05-21/f2ae4c12-c6b6-4462-b74b-5ad315859d14.jpeg",
    "low30": true,
    "rating": 4.8,
-   "reviews": 2630,
-   "rank": 18
+   "reviews": 2631
   },
   {
-   "rank": 19,
+   "rank": 17,
    "name": "양계장사람들 계란, 왕란, 90구, 1개",
    "commissionRate": 3,
    "shortUrl": "https://toss.shopping/_m/bv5Ez2jA",
@@ -196,6 +175,7 @@
    "reviews": 233
   },
   {
+   "rank": 18,
    "name": "상신 단짠바삭 스틱돈까스, 500g, 1개",
    "commissionRate": 3,
    "shortUrl": "https://toss.shopping/_m/nvRJVw0f",
@@ -203,9 +183,27 @@
    "low30": true,
    "arrive": "내일도착",
    "rating": 4.6,
-   "reviews": 1223,
+   "reviews": 1223
+  },
+  {
+   "name": "원김치 쪽파김치, 가정용, 2kg, 1개",
+   "commissionRate": 5,
+   "shortUrl": "https://toss.shopping/_m/FWnlVao1",
+   "thumbnailUrl": "https://shopping.toss.im/live/taca/ai/v2/MDkxZDUx/QU52Z21LSFI4ZUg3QkoxLzhPZGVRMTF5ZEJvNkdnTnJSZTNWSjhpRGZ0VWk.png",
+   "rating": 4.6,
+   "reviews": 22009,
+   "rank": 19
+  },
+  {
+   "name": "좋은콩 두부, 부침 찌개 겸용, 300g, 2개",
+   "commissionRate": 5,
+   "shortUrl": "https://toss.shopping/_m/J3d8Q66f",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-09-09/c7e940c8-9cee-4bb1-8a43-a80d7ef43a33.jpg",
+   "low30": true,
+   "rating": 5,
+   "reviews": 183097,
    "rank": 20
   }
  ],
- "infoAt": "2026-12-23T13:58:07+09:00"
+ "infoAt": "2026-12-23T14:11:25+09:00"
 }

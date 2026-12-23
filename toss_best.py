@@ -1,4 +1,4 @@
-"""토스 BEST 목록 정리기: 과일·생활용품과 평점 4.5 미만 자동 제외 + 가격 정보 제거
+"""토스 BEST 목록 정리기: 과일·생활용품과 평점 4.5 미만·후기 100개 미만 자동 제외 + 가격 정보 제거
   python toss_best.py            지금 toss_best.json 을 점검해 과일·가격이 있으면 뺀다 (자동 수집 때마다 실행)
   python toss_best.py 새목록.json   새로 뽑은 목록으로 바꾸면서 같은 규칙을 적용한다
 """
@@ -36,7 +36,7 @@ def is_fruit(name):
     return bool(FRUIT.search(t)) and not PROCESSED.search(t)
 
 
-MIN_RATING, MAX_ITEMS = 4.5, 20   # 평점을 확인하지 못한 상품도 뺀다
+MIN_RATING, MIN_REVIEWS, MAX_ITEMS = 4.5, 100, 20   # 평점이나 후기 수를 확인하지 못한 상품도 뺀다
 INFO = {   # 토스 화면에 적힌 그대로일 때만 남긴다 (low30: "지금 30일 내 최저가예요" 표시)
     "low30": lambda v: v is True,
     "arrive": lambda v: v in ("오늘도착", "내일도착", "오늘출발", "내일출발"),
@@ -55,6 +55,8 @@ def clean(data):
             dropped.append(it["name"])
         elif not INFO["rating"](it.get("rating")) or it["rating"] < MIN_RATING:
             dropped.append(f"{it['name']} (평점 {it.get('rating', '없음')})")
+        elif not INFO["reviews"](it.get("reviews")) or it["reviews"] < MIN_REVIEWS:
+            dropped.append(f"{it['name']} (후기 {it.get('reviews', '없음')})")
         elif len(kept) < MAX_ITEMS:
             kept.append({k: it[k] for k in KEEP if it.get(k) is not None and INFO.get(k, lambda v: True)(it[k])})
     for i, it in enumerate(kept, 1):
