@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'new.html'
       - 'my_links.json'
       - 'scraper.py'
       - 'coupang_links.py'
