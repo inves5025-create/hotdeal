@@ -1,25 +1,81 @@
 {
- "updated": "2026-12-22T23:18:13+09:00",
+ "updated": "2026-12-23T09:50:27+09:00",
  "source": "sharelink.toss.im/links/best-ranking",
  "note": "과일은 직접 테스트해 보니 가격이 저렴해도 품질이 안 좋아서 싹 뺐습니다.",
  "items": [
   {
-   "name": "던킨 미니 글레이즈드, 15g, 10개, 3팩",
-   "tacaItemId": 2163303921,
-   "shortUrl": "https://toss.shopping/_m/TIp5YhYe",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-05-20/cd8c9328-da99-40ea-a335-e890e3270a29.png",
+   "name": "파파네정육점 통삼겹살, 수육용, 1kg, 2개",
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/jKhJ9358",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-08-11/d9c79b0d-a6d7-4b23-925b-9293c399fde5.jpeg",
    "rank": 1
   },
   {
    "rank": 2,
-   "name": "스파클 생수, 무라벨, 1L, 24개",
-   "tacaItemId": 36475475,
-   "commissionRate": 3,
-   "shortUrl": "https://toss.shopping/_m/N2bPSDBm",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-03-09/ea1e9597-f8e7-4ba2-8811-35b1e338fafa.jpeg"
+   "name": "던킨 미니 글레이즈드, 15g, 10개, 3팩",
+   "tacaItemId": 2163303921,
+   "shortUrl": "https://toss.shopping/_m/TIp5YhYe",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-05-20/cd8c9328-da99-40ea-a335-e890e3270a29.png"
   },
   {
-   "rank": 3,
+   "name": "농부의 정육점 한돈 뒷고기, 500g, 2개",
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/B7GPcb1z",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-06-24/b785d96f-49c4-44e1-8e5f-da2020ca503f.png",
+   "rank": 3
+  },
+  {
+   "name": "최씨네 소고기 모듬 한판세트, 1.1kg, 1세트",
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/7a5bx2H2",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-11-19/84c9e8c1-d325-40ef-af3e-507171cfc100.png",
+   "rank": 4
+  },
+  {
+   "name": "소소락 시대 순살 돈까스, 130g, 5개",
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/T1HbIoi6",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-07-08/2d0f1d19-a39d-4ecb-bf56-3837d9f9f8d1.jpeg",
+   "rank": 5
+  },
+  {
+   "name": "웅진 하늘보리, 500ml, 20개",
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/nGiG5a4f",
+   "thumbnailUrl": "https://shopping.toss.im/live/taca/ai/v2/NDgxYTA5/QVBUa0c5MzA1TEdaeHZUbG5pdlRXbVRkTytVUHg2L25uM0xVZWFseTFONzI.png",
+   "rank": 6
+  },
+  {
+   "name": "비기온 맛밤, 30g, 15개",
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/9ncxwtMn",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-03-30/28a25391-9cef-48f3-a66c-183e6f21c6e4.png",
+   "rank": 7
+  },
+  {
+   "name": "찬예찬 백명란젓 파치, 1kg, 1개",
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/vEsaKIau",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-11-04/b2d25652-7814-4997-ad68-de35504ec122.jpeg",
+   "rank": 8
+  },
+  {
+   "name": "오마뎅 진짜 부산떡볶이, 352g, 5개",
+   "commissionRate": 5,
+   "shortUrl": "https://toss.shopping/_m/Zr3a84Vx",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-12-03/8f5e7182-f838-4d9a-842f-c68960ef326b.jpeg",
+   "rank": 9
+  },
+  {
+   "rank": 10,
+   "name": "맛꾼 구운란, 대란, 30구, 1개",
+   "tacaItemId": 446375191,
+   "commissionRate": 5,
+   "shortUrl": "https://toss.shopping/_m/XSKMcv68",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-01-27/1bf55bed-c772-4d55-9035-2a657f24e3b3.jpeg"
+  },
+  {
+   "rank": 11,
    "name": "농심 신라면, 120g, 20개",
    "tacaItemId": 1408829939,
    "commissionRate": 5,
@@ -27,47 +83,7 @@
    "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-04-06/ba9574b5-efd8-4dc9-82cf-7fa5cd9b5337.jpeg"
   },
   {
-   "rank": 4,
-   "name": "유별난 이북식 왕만두, 1kg, 2봉",
-   "tacaItemId": 2310519841,
-   "commissionRate": 3,
-   "shortUrl": "https://toss.shopping/_m/5Q0sfAn6",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-06-22/58ae19b7-3542-4464-9218-1a922979f224.jpeg"
-  },
-  {
-   "rank": 5,
-   "name": "셰프애찬 청양 맵짤이, 225g, 2개",
-   "tacaItemId": 2609356619,
-   "commissionRate": 5,
-   "shortUrl": "https://toss.shopping/_m/nEBQORw1",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-07-22/329b9ae1-1c3d-4c23-879e-0b20ef9062c4.jpeg"
-  },
-  {
-   "rank": 6,
-   "name": "원김치 쪽파김치, 가정용, 2kg, 1개",
-   "tacaItemId": 2534121637,
-   "commissionRate": 3,
-   "shortUrl": "https://toss.shopping/_m/FWnlVao1",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-07-24/e9a8a788-8378-4e14-b831-a8d76451c775.jpeg"
-  },
-  {
-   "rank": 7,
-   "name": "바른 돼지국밥, 500g, 5개",
-   "tacaItemId": 2261736857,
-   "commissionRate": 3,
-   "shortUrl": "https://toss.shopping/_m/HGN70rLc",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-06-15/fc748c01-e1e5-4ced-899e-85bb69ecf463.jpeg"
-  },
-  {
-   "rank": 8,
-   "name": "대한민국농수산 착한감자탕, 5kg, 1개",
-   "tacaItemId": 2712675827,
-   "commissionRate": 5,
-   "shortUrl": "https://toss.shopping/_m/DTCHgtDr",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-04-22/5207a1bd-26d6-4fee-80fa-6fc8667f16de.jpeg"
-  },
-  {
-   "rank": 9,
+   "rank": 12,
    "name": "에브리워터 무라벨, 500ml, 40개",
    "tacaItemId": 12833301,
    "commissionRate": 5,
@@ -75,68 +91,61 @@
    "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-02-17/32d41410-98f1-42d9-a442-9e8820fad904.jpeg"
   },
   {
-   "rank": 10,
-   "name": "믈레코비타 아이러브밀크 3.5% 우유, 1L, 12개",
-   "tacaItemId": 166937009,
+   "name": "후디스 소화 편한 우유 오리지널, 190ml, 24개",
    "commissionRate": 5,
-   "shortUrl": "https://toss.shopping/_m/nGdik57k",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2025-08-29/dc11c172-4cb2-4934-9e16-cd13ce84054c.jpeg"
+   "shortUrl": "https://toss.shopping/_m/X8G6urwB",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-10-13/71e1811b-5f3d-40d9-81e7-06500a63a40a.jpeg",
+   "rank": 13
   },
   {
-   "name": "맛꾼 구운란, 대란, 30구, 1개",
-   "tacaItemId": 446375191,
-   "commissionRate": 5,
-   "shortUrl": "https://toss.shopping/_m/XSKMcv68",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-01-27/1bf55bed-c772-4d55-9035-2a657f24e3b3.jpeg",
-   "rank": 11
+   "name": "국내산 닭 솥뚜껑 안동찜닭, 1kg, 2개",
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/nxLdZGi6",
+   "thumbnailUrl": "https://shopping.toss.im/live/taca/ai/ZWI2MGZm/Tmg1VFo1azBUU3lTeG0yTms4MjVaSHNEWVp0c0dRVHI2TWxBU1lEdTNZdz0.png",
+   "rank": 14
   },
   {
-   "name": "국내산 제주흑돼지왕구이, 양념구이, 1kg, 2개",
-   "tacaItemId": 2683965789,
-   "commissionRate": 5,
-   "shortUrl": "https://toss.shopping/_m/d92C6GAc",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-10-16/e4f2e22c-8c8d-4ded-831b-abcb347ab6f7.png",
-   "rank": 12
-  },
-  {
+   "rank": 15,
    "name": "현대농산 국내산 찹쌀, 5kg, 1개",
    "tacaItemId": 2398866849,
    "commissionRate": 5,
    "shortUrl": "https://toss.shopping/_m/brOQoRPi",
-   "thumbnailUrl": "https://shopping.toss.im/372/live/product/737285031/3725fb7d-b550-458d-a46d-4285e788ca70.jpg",
-   "rank": 13
+   "thumbnailUrl": "https://shopping.toss.im/372/live/product/737285031/3725fb7d-b550-458d-a46d-4285e788ca70.jpg"
   },
   {
-   "name": "한입 삼겹살, 500g, 4개",
-   "tacaItemId": 1131361945,
-   "commissionRate": 5,
-   "shortUrl": "https://toss.shopping/_m/hB4rEpkD",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-03-13/cbbce3e2-deb7-45b0-96da-71b3abc716a1.jpeg",
-   "rank": 14
-  },
-  {
-   "name": "대한우리 경주 황리단길 치즈 십원빵, 120g, 6개",
-   "tacaItemId": 109744761,
+   "name": "하람떡방 콩쑥개떡, 30개, 1.8kg",
    "commissionRate": 3,
-   "shortUrl": "https://toss.shopping/_m/ZNPED9m9",
-   "thumbnailUrl": "https://shopping.toss.im/live/taca/ai/ZmRmODhl/QUs1MnNzWmtyeVpHYWxnMms5YWNzTm1tazg1SkdKTEl5UzdiTm1TemE3a2U.png",
-   "rank": 15
-  },
-  {
-   "name": "을지로 연탄불고기식 돼지불고기, 250g, 6개",
-   "tacaItemId": 140300209,
-   "commissionRate": 3,
-   "shortUrl": "https://toss.shopping/_m/BLe7YVxc",
-   "thumbnailUrl": "https://shopping.toss.im/live/taca/ai/NWQ1N2I4/TXBSeCt3NlEzOGNCSk5acjFBb0UvUDFBQVBuL3diUURwL3J4a3BTL2U4UT0.png",
+   "shortUrl": "https://toss.shopping/_m/LHbDxvrb",
+   "thumbnailUrl": "https://shopping.toss.im/live/taca/ai/OGEwZGMx/UGZPck01enRoZkhiT1MyZDJ1cWUwekd1RTBiRlllMFp2cEpUS1dnbG5PZz0.png",
    "rank": 16
   },
   {
-   "name": "스파클 생수, 무라벨, 2L, 24개",
-   "tacaItemId": 90382271,
+   "name": "팔도 도시락 컵라면, 86g, 12개",
    "commissionRate": 5,
-   "shortUrl": "https://toss.shopping/_m/Hi7kSW5n",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-03-18/268e4c6a-1595-43e9-9c1b-f101e5774429.jpeg",
+   "shortUrl": "https://toss.shopping/_m/zj2RJZjg",
+   "thumbnailUrl": "https://shopping.toss.im/live/taca/ai/ZDY4MWFk/TFd5TWJMR1RNbHRPVzhtWGpTd3c1RERoVGx2UEU5dTJPVTgwN09UODNqTT0.png",
    "rank": 17
+  },
+  {
+   "name": "산지직송 제주 햇 가정용 콜라비, 10kg, 1박스",
+   "commissionRate": 5,
+   "shortUrl": "https://toss.shopping/_m/VqWCaEbk",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-12-12/0ff0dae8-0a46-4cfd-9844-4d4abc6417b7.png",
+   "rank": 18
+  },
+  {
+   "name": "동아오츠카 나랑드사이다 제로, 오리지널, 345ml, 24개",
+   "commissionRate": 5,
+   "shortUrl": "https://toss.shopping/_m/5kGPTVMn",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2025-08-16/583742ce-0d94-4d21-b53f-341a22dc0bc6.jpeg",
+   "rank": 19
+  },
+  {
+   "name": "양계장사람들 계란, 왕란, 90구, 1개",
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/bv5Ez2jA",
+   "thumbnailUrl": "https://shopping.toss.im/live/taca/ai/YTk0MjUx/WTVyYkVycjFYSm9oblMzYmtoVGQ0OUlNTXVNekZscTNtV2FScmxWcVpoaz0.png",
+   "rank": 20
   }
  ]
 }
