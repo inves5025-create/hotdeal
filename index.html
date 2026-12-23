@@ -58,14 +58,6 @@
   .talk{display:inline-flex;align-items:center;min-height:44px;background:#fee500;color:#191600;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
   @media (max-width:560px){#tabs:not(.adm){gap:5px} #tabs:not(.adm) .ico{display:none} #tabs:not(.adm) .chip{flex:1 1 auto;justify-content:center;text-align:center;padding:8px 6px;font-size:13px;letter-spacing:-.03em}}
   .unit{font-size:13px;color:var(--sub);margin-top:2px}
-  .track{margin-top:8px;font-size:12px;color:#5f6e57;max-width:260px} .track b{font-weight:700} .track b.low{color:#23613f}
-  .track b.up,.track .up{color:#a8482f} .track .low{color:#23613f}
-  .track .graph{position:relative;height:40px;margin:6px 6px 0 0} .track svg{width:100%;height:40px;display:block;overflow:visible}
-  .track polyline{fill:none;stroke:#c9694c;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-  .track .graph i{position:absolute;right:-4px;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#c9694c;border:2px solid #fff;box-sizing:border-box}
-  .track .days{color:var(--sub);font-size:11px;border-top:1px solid var(--line);margin:3px 0 2px;padding-top:2px}
-  .track .ends{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px;font-size:11.5px}
-  .hero .track{color:#cdd8cf} .hero .track .low,.hero .track b.low{color:#a9dcb9} .hero .track .up,.hero .track b.up{color:#f3cdbb} .hero .track .days{color:#b9c6bc;border-color:#3d5548} .hero .track polyline{stroke:#e8b29a} .hero .track .graph i{background:#e8b29a}
   .price s{font-size:13px;font-weight:500;color:var(--sub);margin-right:6px}
   .price b{color:var(--pct);margin-right:6px}
   .tostore{display:flex;align-items:center;justify-content:center;min-height:48px;background:var(--accent);color:var(--bg);border-radius:12px;padding:10px 16px;font-size:15px;font-weight:700;text-decoration:none}
@@ -123,7 +115,10 @@
   .newline{color:var(--pct)}
   main.grid{max-width:1040px;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px;padding:12px 16px 28px}
   @media (min-width:700px){main.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 16px}}
-  .grid>.hero,.grid>.tostore,.grid>.empty,.grid>.shared{grid-column:1/-1}
+  .grid>.scene{padding-top:14px;border-top:1px solid var(--line)} .scene h2{font:500 20px/1.35 var(--serif);color:var(--head);letter-spacing:-.03em;margin:0} .scene p{font-size:13px;color:var(--sub);margin-top:2px}
+  .why{font-size:13px;line-height:1.4;color:var(--good);font-weight:600;margin:0 0 6px} .hero .why{color:var(--peach);margin:6px 0 2px}
+  .rank{background:var(--green);color:#fff;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700}
+  .grid>.scene,.grid>.hero,.grid>.tostore,.grid>.empty,.grid>.shared{grid-column:1/-1}
   .grid>.card{flex-direction:column;gap:10px;background:none;border:0;border-radius:0;padding:0}
   .grid>.card .thumb{width:100%;height:auto;aspect-ratio:1;border-radius:14px;background:#fff;object-fit:contain}
   .grid>.card .body{display:flex;flex-direction:column}
@@ -220,8 +215,8 @@
 // 방문자에게는 앞의 세 탭만, 관리자 화면에는 확인용 탭도 보인다
 const TABS = [
   {key:"coupang",  en:"REAL-TIME DEAL", label:"⚡ 실시간 핫딜", note:"지금 살 만한 특가만 골랐습니다."},
-  {key:"picks",    en:"COUPANG BEST", label:"🏆 쿠팡 베스트", note:"쿠팡에서 잘 팔리는 인기 식품만 추렸습니다."},
-  {key:"tossbest", en:"TOSS BEST", label:"🔥 토스 베스트", note:"토스쇼핑 인기 식품입니다. 과일은 직접 테스트해 보니 가격이 저렴해도 품질이 안 좋아서 싹 뺐습니다. 가격은 앱에서 바로 확인하실 수 있습니다."},
+  {key:"picks",    en:"COUPANG BEST", label:"🏆 쿠팡 베스트", note:"쿠팡에서 잘 팔리는 인기 식품을 언제 먹을지에 맞춰 나눴습니다."},
+  {key:"tossbest", en:"TOSS BEST", label:"🔥 토스 베스트", note:"토스쇼핑 인기 식품을 언제 먹을지에 맞춰 나눴습니다. 과일은 직접 테스트해 보니 가격이 저렴해도 품질이 안 좋아서 싹 뺐고, 순위도 과일을 뺀 식품 순위입니다. 가격은 앱에서 바로 확인하실 수 있습니다."},
   {key:"singrun",  en:"SINGRUN BEST", label:"🌿 싱그런 베스트", note:"이 사이트 운영자가 직접 운영하는 쇼핑몰 싱그런의 즙입니다. 전 상품 무료배송(제주·도서산간은 추가 배송비)."},
 ];
 const MY_STORE = "https://influencers.coupang.com/s/matmozip";
@@ -619,39 +614,70 @@ function newCount(){
   const k = state.tab, L = k==="picks" ? ((state.picks||{}).items||[]).map(i=>i.url) : k==="tossbest" ? ((state.tossBest||{}).items||[]).map(i=>i.shortUrl) : hotItems().map(i=>i.url);
   return L.filter(isNew).length;
 }
-// 우리가 직접 확인해 쌓은 가격 그래프. 이틀이면 지난번과, 사흘부터는 그동안의 최저가와 비교한다. 오른 상품과 그대로인 상품에는 표시하지 않는다
-const logKey = n => String(n).replace(/[\s,()\[\]]+/g,"").toLowerCase();
-function trackBox(it, price){
-  const row = (state.log||{})[logKey(it.name)], from = Date.now() - 90*86400000;
-  const rec = ((row||{})[it.id && !it.list ? "h" : "p"]||[]).filter(r => new Date(r[0]) > from); if (rec.length < 2) return null;
-  const pts = rec.slice(0,-1).concat([[rec[rec.length-1][0], price]]), all = rec.map(r => r[1]).concat(price);
-  const lo = Math.min(...all), hi = Math.max(...all), n = rec.length, box = el("div","track"), diff = price - rec[n-2][1];
-  const day = d => d.slice(5).replace("-","/").replace(/^0/,""), prev = new Date(pts[n-1][0]) - new Date(pts[n-2][0]) === 86400000 ? "어제" : "지난번";
-  // 내린 상품만 보여 준다: 그동안 확인한 가격 중 가장 싸거나, 바로 전에 확인한 가격보다 싼 경우
-  if (lo === hi || (price !== lo && diff >= 0)) return null;
-  box.append(el("b","low", n > 2 && price === lo ? `✅ ${n}일 중 가장 싼 가격` : `▼ ${prev}보다 ${won(-diff)} 내림`));
-  const t0 = +new Date(pts[0][0]), t1 = +new Date(pts[n-1][0]), X = d => (new Date(d)-t0)/(t1-t0)*100, Y = p => 4+(hi-p)/(hi-lo)*32, NS = "http://www.w3.org/2000/svg";
-  const g = el("div","graph"), svg = document.createElementNS(NS,"svg"), line = document.createElementNS(NS,"polyline"), dot = el("i");
-  svg.setAttribute("viewBox","0 0 100 40"); svg.setAttribute("preserveAspectRatio","none");
-  line.setAttribute("points", pts.map(p => X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")); svg.append(line); dot.style.top = Y(price) + "px";
-  g.append(svg, dot); g.setAttribute("role","img"); g.setAttribute("aria-label",`가격 그래프, 최저 ${won(lo)}, 최고 ${won(hi)}`);
-  const ends = el("div","ends"), days = el("div","ends days"); ends.append(el("span","low","최저 "+won(lo)), el("span","up","최고 "+won(hi)));
-  days.append(el("span",null,day(pts[0][0])), el("span",null,day(pts[n-1][0]))); box.append(g, days, ends); return box;
+// 베스트 탭: 언제 먹을지로 묶고, 상품마다 쓰임새를 한 줄로 알려 준다. 상품명만 보고 확실히 말할 수 있는 내용만 적는다
+const SCENES = [["meal","오늘 저녁, 뭐 먹지?","반찬 걱정 덜어 주는 메뉴"],["quick","밥하기 귀찮은 날","금방 차려 먹는 한 끼"],
+  ["snack","입이 심심할 때","집에 두고 하나씩 꺼내 먹는 간식"],["stock","떨어지기 전에 채워 두기","매일 먹고 마시는 기본 먹거리"],["etc","같이 보면 좋은 인기 상품",""]];
+const WHY = [
+  [/떡볶이/,"quick",["분식집 안 가도 집에서 떡볶이 한 그릇"]],
+  [/사발면|컵라면|큰사발|왕뚜껑/,"quick",["뜨거운 물만 부으면 한 끼 해결","캠핑이나 야근 간식으로 챙겨 두기 좋아요"]],
+  [/짜파게티|짜장|짜왕/,"quick",["주말 점심, 고민 없이 짜장 한 그릇"]],
+  [/라면|탕면|너구리|비빔면|국수|우동|냉면/,"quick",["없으면 꼭 생각나는 한 그릇","계란 하나 톡, 찬밥까지 말아서 든든하게","출출한 밤에 생각나는 국물"]],
+  [/햇반|즉석밥|오뚜기밥|컵밥|볶음밥/,"quick",["밥할 시간 없을 때 전자레인지로 바로 한 공기","집에 두면 밥 떨어진 날 걱정 없어요"]],
+  [/만두|피자|핫도그/,"quick",["냉동실에 두면 급할 때 든든한 한 끼"]],
+  [/수육/,"meal",["푹 삶아 수육 한 접시, 온 가족 저녁으로"]],
+  [/삼겹|목살|뒷고기|항정|돼지|한돈/,"meal",["집에서 고깃집 기분 내는 날","퇴근하고 바로 구워 먹는 저녁"]],
+  [/소고기|한우|갈비|불고기|스테이크/,"meal",["오늘 저녁은 소고기로 푸짐하게"]],
+  [/돈까스|돈가스|치킨|너겟|탕수육/,"meal",["아이 반찬으로도, 맥주 안주로도"]],
+  [/찜닭|닭볶음탕|닭갈비/,"meal",["사 먹던 메뉴를 집에서 온 가족이 함께"]],
+  [/명란|젓갈|김치|장아찌|오그락지|게장/,"meal",["따끈한 밥 위에 올리면 밥 한 공기 뚝딱"]],
+  [/고등어|갈치|생선|연어|오징어|새우|굴비/,"meal",["생선 반찬 하나로 달라지는 저녁상"]],
+  [/김밥|곱창김|조미김|도시락김/,"meal",["김밥 싸는 날, 김부터 넉넉하게"]],
+  [/구운란|훈제란|맥반석/,"snack",["껍질만 까면 되는 든든한 간식"]],
+  [/맛밤|병아리콩|견과|아몬드|땅콩/,"snack",["한 봉씩 뜯어 가방에 쏙","과자 대신 손이 가는 간식"]],
+  [/호떡|도넛|글레이즈드|빵|케이크|와플/,"snack",["커피 한 잔에 곁들이는 달콤한 간식","우유랑 먹으면 아이들 간식으로 딱"]],
+  [/개떡|인절미|찹쌀떡|송편|절편|가래떡/,"snack",["하나씩 꺼내 먹는 쫄깃한 떡 간식"]],
+  [/과자|초코|쿠키|비스킷|칩|파이|젤리|사탕|아이스크림/,"snack",["TV 보면서 하나씩 꺼내 먹기 좋아요"]],
+  [/계란|달걀|대란|왕란|특란|유정란/,"stock",["국에도 볶음밥에도, 매일 쓰는 달걀"]],
+  [/요거트|요구르트/,"stock",["과일이나 시리얼 넣으면 간단한 아침"]],
+  [/우유|두유/,"stock",["바쁜 아침, 한 팩으로 간단하게"]],
+  [/콜라(?!비)|사이다|펩시|탄산|환타/,"stock",["치킨·피자 먹는 날 꺼내 마시기 좋아요","냉장고에 몇 캔 넣어 두면 든든해요","느끼한 음식 먹은 날 시원하게 한 캔"]],
+  [/보리|옥수수수염|녹차|홍차/,"stock",["물 대신 시원하게 마시는 차"]],
+  [/샘물|생수|워터|삼다수|아이시스/,"stock",["무거운 물, 들고 오지 않고 집에서 받기","집에서도 사무실에서도 매일 마시는 물"]],
+  [/찹쌀/,"stock",["찰밥도 영양밥도 집에서 해 먹기"]],
+  [/쌀|잡곡|현미/,"stock",["쌀통 비기 전에 미리 채워 두기"]],
+  [/콜라비/,"meal",["깎아서 간식으로, 무쳐서 반찬으로"]],
+];
+// 같은 종류가 여러 개면 문구가 겹치지 않게 차례로 쓰고, 모자라면 비워 둔다
+function withWhy(items){
+  const used = new Map();
+  return items.map(it => { const w = WHY.find(r => r[0].test(it.name)); if (!w) return {it, scene:"etc", why:""}; const n = used.get(w)||0; used.set(w, n+1); return {it, scene:w[1], why:w[2][n]||""}; });
 }
-function heroCard(it, eye, first){
+function renderScenes(list, rows, make){
+  const few = SCENES.map(s => s[0]).filter(k => rows.filter(r => r.scene===k).length < 2);
+  rows.forEach(r => { if (few.includes(r.scene)) r.scene = "etc"; });
+  SCENES.forEach(([k,title,sub]) => { const g = rows.filter(r => r.scene===k); if (!g.length) return;
+    const h = el("div","scene"); h.append(el("h2",null,title)); if (sub) h.append(el("p",null,sub)); list.append(h); g.forEach(r => list.append(make(r))); });
+}
+// 가격을 적지 않는 토스 상품은 모두 합친 양을 알려 준다
+function totalSize(name){
+  const n = String(name).match(/,\s*(\d+)\s*(?:개|캔|병|봉|포|팩)\s*$/), w = [...String(name).matchAll(/(\d+(?:\.\d+)?)\s*(kg|g|ml|l)(?![a-z])/gi)];
+  if (!n || +n[1] < 2 || w.length!==1 || (String(name).match(/\d+\s*(?:개|캔|병|봉|포|팩)/g)||[]).length!==1) return "";
+  const u = w[0][2].toLowerCase(), t = w[0][1] * n[1] * (u==="kg" || u==="l" ? 1000 : 1), liquid = u.endsWith("l");
+  return "모두 " + (t >= 1000 ? +(t/1000).toFixed(2) + (liquid ? "L" : "kg") : Math.round(t) + (liquid ? "ml" : "g"));
+}
+function heroCard(it, eye, first, why, toss){
   const h = el("section","hero"), t = el("div"), u = safeUrl(it.url), img = safeUrl(it.img), pct = pctOf(it), h3 = el("h3",null,first);
   if (pct >= 5) h3.append(el("em",null,pct+"% 할인"));
   const ey = el("div","eye",eye+" "); ey.append(...newBadge(it.url));
-  t.append(ey, h3, el("div","name",it.name), priceBox(it.price, it.was));
-  const up = unitPrice(it.name, it.price); if (up) t.append(el("div","unit",up));
-  const tr = trackBox(it, it.price); if (tr) t.append(tr);
+  t.append(ey, h3, el("div","name",it.name)); if (why) t.append(el("div","why",why)); if (!toss) t.append(priceBox(it.price, it.was));
+  const up = toss ? totalSize(it.name) : unitPrice(it.name, it.price); if (up) t.append(el("div","unit",up));
   const acts = el("div","acts");
-  if (u){ const l=el("a","buy","바로 구매하기"); l.href=u; l.target="_blank"; l.rel="noopener sponsored"; acts.append(l); }
-  acts.append(shareBtn(it)); t.append(acts); h.append(t);
+  if (u){ const l=el("a","buy",toss ? "앱에서 가격 보기" : "바로 구매하기"); l.href=u; l.target="_blank"; l.rel="noopener sponsored"; acts.append(l); }
+  if (it.id) acts.append(shareBtn(it)); t.append(acts); h.append(t);
   if (img){ const i=el("img","thumb"); i.src=img; i.alt=""; i.referrerPolicy="no-referrer"; i.onerror=()=>i.remove(); h.append(i); }
   return h;
 }
-function pickCard(it, top){
+function pickCard(it, top, why){
   const a = el("div","card"), u = safeUrl(it.url), img = safeUrl(it.img);
   if (u) openable(a, u);
   if (img){ const i=el("img","thumb"); i.src=img; i.loading="lazy"; i.alt=""; i.referrerPolicy="no-referrer"; i.onerror=()=>i.remove(); a.append(i); }
@@ -659,7 +685,7 @@ function pickCard(it, top){
   if (top===true){ a.classList.add("best1"); meta.prepend(el("span","topb","👑 오늘 할인율 1등")); }
   // 하루 넘게 갱신되지 않은 가격은 보이지 않는다
   const at = it.at || (state.picks||{}).updated, price = it.price && Date.now()-new Date(at) < HOT_KEEP_MS ? it.price : null;
-  b.append(meta, el("div","title", it.name)); if (price){ b.append(priceBox(price, it.was)); const up = unitPrice(it.name, price); if (up) b.append(el("div","unit",up)); const tr = trackBox(it, price); if (tr) b.append(tr); }
+  b.append(meta, el("div","title", it.name)); if (why) b.append(el("div","why",why)); if (price){ b.append(priceBox(price, it.was)); const up = unitPrice(it.name, price); if (up) b.append(el("div","unit",up)); }
   const acts = el("div","acts");
   if (u){ const l=el("a","buy", price ? "바로 구매하기" : "쿠팡에서 가격 보기"); l.href=u; l.target="_blank"; l.rel="noopener sponsored"; l.onclick=e=>e.stopPropagation(); acts.append(l); }
   if (it.id) acts.append(shareBtn(it));
@@ -677,7 +703,7 @@ function singrunCard(it){
   if (u){ const l=el("a","buy","구매하기"); l.href=u; l.target="_blank"; l.rel="noopener"; l.onclick=e=>e.stopPropagation(); b.append(l); }
   a.append(b); return a;
 }
-function tossBestCard(it){
+function tossBestCard(it, why, size){
   const a = el("div","card");
   const u = safeUrl(it.shortUrl);
   if (u) openable(a, u);
@@ -685,9 +711,12 @@ function tossBestCard(it){
   if (img){ const i=el("img","thumb"); i.src=img; i.loading="lazy"; i.alt=""; i.referrerPolicy="no-referrer"; i.onerror=()=>i.remove(); a.append(i); }
   const b = el("div","body");
   const meta = el("div","meta");
+  if (it.rank) meta.append(el("span","rank",it.rank+"위"));
   meta.append(el("span","store","토스쇼핑"), ...newBadge(it.shortUrl));
   if (admin && it.commissionRate) meta.append(el("span",null,"수수료 "+it.commissionRate+"%"));
   b.append(meta, el("div","title", it.name));
+  if (why) b.append(el("div","why",why));
+  const all = size ? totalSize(it.name) : ""; if (all) b.append(el("div","unit",all));
   if (u){
     const l = el("a","buy","앱에서 가격 보기");
     l.href=u; l.target="_blank"; l.rel="noopener sponsored";
@@ -735,15 +764,21 @@ function render(){
   renderShared(list);
   if (state.tab==="picks"){
     const items = ((state.picks||{}).items)||[];
-    if (items.length){ const l=el("a","tostore","🛒 스토어에서 한 번에 보기"); l.href=MY_STORE; l.target="_blank"; l.rel="noopener sponsored"; list.append(l); }
-    if (items.length) items.forEach(it => list.append(pickCard(it))); else if (state.loaded) list.append(el("div","empty","쿠팡 베스트 목록을 준비 중입니다."));
+    if (!items.length){ if (state.loaded) list.append(el("div","empty","쿠팡 베스트 목록을 준비 중입니다.")); return; }
+    const rows = withWhy(items), fresh = Date.now()-new Date(state.picks.updated) < HOT_KEEP_MS;
+    const top = fresh ? rows.slice().sort((a,b) => pctOf(b.it)-pctOf(a.it))[0] : null, hero = top && pctOf(top.it)>=20 ? top : null;
+    if (hero) list.append(heroCard(hero.it, "BEST PRICE", "베스트 중 할인율 1등", hero.why));
+    renderScenes(list, rows.filter(r => r!==hero), r => pickCard(r.it, false, r.why));
+    const l=el("a","tostore","🛒 스토어에서 한 번에 보기"); l.href=MY_STORE; l.target="_blank"; l.rel="noopener sponsored"; list.append(l);
     return;
   }
   if (state.tab==="singrun"){ ((state.singrun||{}).items||[]).forEach(it => list.append(singrunCard(it))); return; }
   if (state.tab==="tossbest"){
     const items = (state.tossBest && state.tossBest.items) || [];
     if (!items.length){ if (state.loaded) list.append(el("div","empty","토스 BEST 목록을 준비 중입니다.")); return; }
-    items.forEach(it => list.append(tossBestCard(it)));
+    const rows = withWhy(items), hero = rows.find(r => r.it.rank===1);
+    if (hero) list.append(heroCard({name:hero.it.name, url:hero.it.shortUrl, img:hero.it.thumbnailUrl}, "TOSS NO.1", "토스 인기 식품 1위", hero.why, true));
+    renderScenes(list, rows.filter(r => r!==hero), r => tossBestCard(r.it, r.why, r.scene!=="quick"));
     return;
   }
   if (!state.data) return;
@@ -771,20 +806,18 @@ let loadedAt = 0;
 async function load(){
   if (!state.data) $("#updated").textContent = "불러오는 중…";
   try{
-    const [r, tb, pk, cb, ht, sg, pl] = await Promise.all([
+    const [r, tb, pk, cb, ht, sg] = await Promise.all([
       fetch("deals.json?t=" + Date.now(), {cache:"no-store"}),
       fetch("toss_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
       fetch("coupang_picks.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
       fetch("coupang_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
       fetch("coupang_hot.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
-      fetch("singrun_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null),
-      fetch("price_log.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null)
+      fetch("singrun_best.json?t=" + Date.now(), {cache:"no-store"}).catch(()=>null)
     ]);
     if (tb && tb.ok) state.tossBest = await tb.json();
     if (pk && pk.ok) state.picks = await pk.json().catch(()=>null);
     if (cb && cb.ok) state.coupangBest = await cb.json().catch(()=>null);
     if (sg && sg.ok) state.singrun = await sg.json().catch(()=>null);
-    if (pl && pl.ok) state.log = await pl.json().catch(()=>null);
     if (ht && ht.ok) state.hot = await ht.json().catch(()=>null);
     if (!r.ok) throw new Error(r.status);
     state.data = expire(await r.json());
