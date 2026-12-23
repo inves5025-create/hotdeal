@@ -59,10 +59,13 @@
   @media (max-width:560px){#tabs:not(.adm){gap:5px} #tabs:not(.adm) .ico{display:none} #tabs:not(.adm) .chip{flex:1 1 auto;justify-content:center;text-align:center;padding:8px 6px;font-size:13px;letter-spacing:-.03em}}
   .unit{font-size:13px;color:var(--sub);margin-top:2px}
   .track{margin-top:8px;font-size:12px;color:#5f6e57;max-width:260px} .track b{font-weight:700} .track b.low{color:#23613f}
-  .track .bar{position:relative;height:4px;border-radius:4px;background:linear-gradient(90deg,#8fbf9f,#e8b29a);margin:7px 5px 5px}
-  .track .bar i{position:absolute;top:-3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#1c3327;border:2px solid #fff;box-sizing:border-box;box-shadow:0 0 0 1px #1c3327}
+  .track b.up,.track .up{color:#a8482f} .track .low{color:#23613f}
+  .track .graph{position:relative;height:40px;margin:6px 6px 0 0} .track svg{width:100%;height:40px;display:block;overflow:visible}
+  .track polyline{fill:none;stroke:#c9694c;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+  .track .graph i{position:absolute;right:-4px;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#c9694c;border:2px solid #fff;box-sizing:border-box}
+  .track .days{color:var(--sub);font-size:11px;border-top:1px solid var(--line);margin:3px 0 2px;padding-top:2px}
   .track .ends{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px;font-size:11.5px}
-  .hero .track{color:#cdd8cf} .hero .track b.low{color:#f3cdbb}
+  .hero .track{color:#cdd8cf} .hero .track .low,.hero .track b.low{color:#a9dcb9} .hero .track .up,.hero .track b.up{color:#f3cdbb} .hero .track .days{color:#b9c6bc;border-color:#3d5548} .hero .track polyline{stroke:#e8b29a} .hero .track .graph i{background:#e8b29a}
   .price s{font-size:13px;font-weight:500;color:var(--sub);margin-right:6px}
   .price b{color:var(--pct);margin-right:6px}
   .tostore{display:flex;align-items:center;justify-content:center;min-height:48px;background:var(--accent);color:var(--bg);border-radius:12px;padding:10px 16px;font-size:15px;font-weight:700;text-decoration:none}
@@ -616,17 +619,26 @@ function newCount(){
   const k = state.tab, L = k==="picks" ? ((state.picks||{}).items||[]).map(i=>i.url) : k==="tossbest" ? ((state.tossBest||{}).items||[]).map(i=>i.shortUrl) : hotItems().map(i=>i.url);
   return L.filter(isNew).length;
 }
-// 우리가 직접 확인해 쌓은 가격과 비교한다. 3일 이상 모인 상품만 보인다 (price_log.py 와 같은 규칙)
-const TRACK_MIN = 3, logKey = n => String(n).replace(/[\s,()\[\]]+/g,"").toLowerCase();
+// 우리가 직접 확인해 쌓은 가격 그래프. 이틀이면 지난번과, 사흘부터는 그동안의 최저가와 비교한다
+const logKey = n => String(n).replace(/[\s,()\[\]]+/g,"").toLowerCase();
 function trackBox(it, price){
-  const row = (state.log||{})[logKey(it.name)], from = Date.now() - 30*86400000;
-  const rec = ((row||{})[it.id ? "h" : "p"]||[]).filter(r => new Date(r[0]) > from); if (rec.length < TRACK_MIN) return null;
-  const all = rec.map(r => r[1]).concat(price), lo = Math.min(...all), hi = Math.max(...all), n = rec.length, box = el("div","track");
-  if (lo === hi){ box.append(el("b",null,`${n}일째 같은 가격`)); return box; }
-  box.append(price === lo ? el("b","low",`✅ ${n}일 중 가장 싼 가격`) : el("b",null,`가장 쌀 때보다 ${won(price-lo)} 비쌈`));
-  const bar = el("div","bar"), dot = el("i"); dot.style.left = (price-lo)/(hi-lo)*100 + "%"; bar.append(dot); bar.setAttribute("aria-hidden","true");
-  const ends = el("div","ends"); ends.append(el("span",null,"최저 "+won(lo)), el("span",null,"최고 "+won(hi)));
-  box.append(bar, ends); box.title = `최근 30일 동안 ${n}일 확인한 가격입니다`; return box;
+  const row = (state.log||{})[logKey(it.name)], from = Date.now() - 90*86400000;
+  const rec = ((row||{})[it.id ? "h" : "p"]||[]).filter(r => new Date(r[0]) > from); if (rec.length < 2) return null;
+  const pts = rec.slice(0,-1).concat([[rec[rec.length-1][0], price]]), all = rec.map(r => r[1]).concat(price);
+  const lo = Math.min(...all), hi = Math.max(...all), n = rec.length, box = el("div","track"), diff = price - rec[n-2][1];
+  const day = d => d.slice(5).replace("-","/").replace(/^0/,""), prev = new Date(pts[n-1][0]) - new Date(pts[n-2][0]) === 86400000 ? "어제" : "지난번";
+  let word, cls = "";
+  if (n === 2) [word, cls] = diff ? [`${diff<0 ? "▼" : "▲"} ${prev}보다 ${won(Math.abs(diff))} ${diff<0 ? "내림" : "오름"}`, diff<0 ? "low" : "up"] : [`${prev}와 같은 가격`, ""];
+  else if (lo === hi) word = `${n}일째 같은 가격`;
+  else [word, cls] = price === lo ? [`✅ ${n}일 중 가장 싼 가격`, "low"] : [`가장 쌀 때보다 ${won(price-lo)} 비쌈`, "up"];
+  box.append(el("b",cls,word)); if (lo === hi) return box;
+  const t0 = +new Date(pts[0][0]), t1 = +new Date(pts[n-1][0]), X = d => (new Date(d)-t0)/(t1-t0)*100, Y = p => 4+(hi-p)/(hi-lo)*32, NS = "http://www.w3.org/2000/svg";
+  const g = el("div","graph"), svg = document.createElementNS(NS,"svg"), line = document.createElementNS(NS,"polyline"), dot = el("i");
+  svg.setAttribute("viewBox","0 0 100 40"); svg.setAttribute("preserveAspectRatio","none");
+  line.setAttribute("points", pts.map(p => X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")); svg.append(line); dot.style.top = Y(price) + "px";
+  g.append(svg, dot); g.setAttribute("role","img"); g.setAttribute("aria-label",`가격 그래프, 최저 ${won(lo)}, 최고 ${won(hi)}`);
+  const ends = el("div","ends"), days = el("div","ends days"); ends.append(el("span","low","최저 "+won(lo)), el("span","up","최고 "+won(hi)));
+  days.append(el("span",null,day(pts[0][0])), el("span",null,day(pts[n-1][0]))); box.append(g, days, ends); return box;
 }
 function heroCard(it, eye, first){
   const h = el("section","hero"), t = el("div"), u = safeUrl(it.url), img = safeUrl(it.img), pct = pctOf(it), h3 = el("h3",null,first);
