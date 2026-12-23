@@ -1,210 +1,211 @@
 {
- "updated": "2026-12-23T09:50:27+09:00",
+ "updated": "2026-12-23T13:58:07+09:00",
  "source": "sharelink.toss.im/links/best-ranking",
  "note": "과일은 직접 테스트해 보니 가격이 저렴해도 품질이 안 좋아서 싹 뺐습니다.",
  "items": [
   {
-   "name": "파파네정육점 통삼겹살, 수육용, 1kg, 2개",
-   "commissionRate": 3,
-   "shortUrl": "https://toss.shopping/_m/jKhJ9358",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-08-11/d9c79b0d-a6d7-4b23-925b-9293c399fde5.jpeg",
    "rank": 1,
-   "rating": 4.3,
-   "reviews": 15096,
-   "arrive": "내일도착"
-  },
-  {
-   "rank": 2,
    "name": "던킨 미니 글레이즈드, 15g, 10개, 3팩",
    "tacaItemId": 2163303921,
    "shortUrl": "https://toss.shopping/_m/TIp5YhYe",
    "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-05-20/cd8c9328-da99-40ea-a335-e890e3270a29.png",
+   "arrive": "내일도착",
    "rating": 4.8,
-   "reviews": 8689,
-   "arrive": "내일도착"
+   "reviews": 8690
   },
   {
+   "rank": 2,
    "name": "농부의 정육점 한돈 뒷고기, 500g, 2개",
    "commissionRate": 3,
    "shortUrl": "https://toss.shopping/_m/B7GPcb1z",
    "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-06-24/b785d96f-49c4-44e1-8e5f-da2020ca503f.png",
-   "rank": 3,
-   "rating": 4.5,
-   "reviews": 4718,
-   "low30": true
-  },
-  {
-   "name": "최씨네 소고기 모듬 한판세트, 1.1kg, 1세트",
-   "commissionRate": 3,
-   "shortUrl": "https://toss.shopping/_m/7a5bx2H2",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-11-19/84c9e8c1-d325-40ef-af3e-507171cfc100.png",
-   "rank": 4,
-   "rating": 4.1,
-   "reviews": 331,
    "low30": true,
-   "arrive": "내일도착"
-  },
-  {
-   "name": "소소락 시대 순살 돈까스, 130g, 5개",
-   "commissionRate": 3,
-   "shortUrl": "https://toss.shopping/_m/T1HbIoi6",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-07-08/2d0f1d19-a39d-4ecb-bf56-3837d9f9f8d1.jpeg",
-   "rank": 5,
    "rating": 4.5,
-   "reviews": 880,
-   "arrive": "내일도착"
+   "reviews": 4718
   },
   {
+   "rank": 3,
    "name": "웅진 하늘보리, 500ml, 20개",
    "commissionRate": 3,
    "shortUrl": "https://toss.shopping/_m/nGiG5a4f",
    "thumbnailUrl": "https://shopping.toss.im/live/taca/ai/v2/NDgxYTA5/QVBUa0c5MzA1TEdaeHZUbG5pdlRXbVRkTytVUHg2L25uM0xVZWFseTFONzI.png",
-   "rank": 6,
-   "rating": 4.8,
-   "reviews": 2349,
    "low30": true,
-   "arrive": "내일도착"
-  },
-  {
-   "name": "비기온 맛밤, 30g, 15개",
-   "commissionRate": 3,
-   "shortUrl": "https://toss.shopping/_m/9ncxwtMn",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-03-30/28a25391-9cef-48f3-a66c-183e6f21c6e4.png",
-   "rank": 7,
-   "rating": 4.6,
-   "reviews": 2523,
-   "arrive": "내일도착"
-  },
-  {
-   "name": "찬예찬 백명란젓 파치, 1kg, 1개",
-   "commissionRate": 3,
-   "shortUrl": "https://toss.shopping/_m/vEsaKIau",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-11-04/b2d25652-7814-4997-ad68-de35504ec122.jpeg",
-   "rank": 8,
-   "rating": 4.5,
-   "reviews": 201
-  },
-  {
-   "name": "오마뎅 진짜 부산떡볶이, 352g, 5개",
-   "commissionRate": 5,
-   "shortUrl": "https://toss.shopping/_m/Zr3a84Vx",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-12-03/8f5e7182-f838-4d9a-842f-c68960ef326b.jpeg",
-   "rank": 9,
+   "arrive": "내일도착",
    "rating": 4.8,
-   "reviews": 12,
-   "low30": true
+   "reviews": 2349
   },
   {
-   "rank": 10,
+   "rank": 4,
+   "name": "소소락 시대 순살 돈까스, 130g, 5개",
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/T1HbIoi6",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-07-08/2d0f1d19-a39d-4ecb-bf56-3837d9f9f8d1.jpeg",
+   "arrive": "내일도착",
+   "rating": 4.5,
+   "reviews": 880
+  },
+  {
+   "rank": 5,
    "name": "맛꾼 구운란, 대란, 30구, 1개",
    "tacaItemId": 446375191,
    "commissionRate": 5,
    "shortUrl": "https://toss.shopping/_m/XSKMcv68",
    "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-01-27/1bf55bed-c772-4d55-9035-2a657f24e3b3.jpeg",
+   "arrive": "내일도착",
    "rating": 4.7,
-   "reviews": 24471,
-   "arrive": "내일도착"
+   "reviews": 24471
   },
   {
-   "rank": 11,
+   "rank": 6,
+   "name": "찬예찬 백명란젓 파치, 1kg, 1개",
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/vEsaKIau",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-11-04/b2d25652-7814-4997-ad68-de35504ec122.jpeg",
+   "rating": 4.5,
+   "reviews": 201
+  },
+  {
+   "rank": 7,
+   "name": "동아오츠카 나랑드사이다 제로, 오리지널, 345ml, 24개",
+   "commissionRate": 5,
+   "shortUrl": "https://toss.shopping/_m/5kGPTVMn",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2025-08-16/583742ce-0d94-4d21-b53f-341a22dc0bc6.jpeg",
+   "rating": 4.9,
+   "reviews": 4376
+  },
+  {
+   "rank": 8,
+   "name": "비기온 맛밤, 30g, 15개",
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/9ncxwtMn",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-03-30/28a25391-9cef-48f3-a66c-183e6f21c6e4.png",
+   "arrive": "내일도착",
+   "rating": 4.6,
+   "reviews": 2523
+  },
+  {
+   "rank": 9,
    "name": "농심 신라면, 120g, 20개",
    "tacaItemId": 1408829939,
    "commissionRate": 5,
    "shortUrl": "https://toss.shopping/_m/LAPFPSC2",
    "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-04-06/ba9574b5-efd8-4dc9-82cf-7fa5cd9b5337.jpeg",
+   "arrive": "오늘출발",
    "rating": 4.8,
-   "reviews": 18305,
-   "arrive": "오늘출발"
+   "reviews": 18304
   },
   {
-   "rank": 12,
+   "rank": 10,
    "name": "에브리워터 무라벨, 500ml, 40개",
    "tacaItemId": 12833301,
    "commissionRate": 5,
    "shortUrl": "https://toss.shopping/_m/FWTusa9k",
    "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-02-17/32d41410-98f1-42d9-a442-9e8820fad904.jpeg",
    "rating": 4.8,
-   "reviews": 79556
+   "reviews": 79561
   },
   {
+   "rank": 11,
+   "name": "오마뎅 진짜 부산떡볶이, 352g, 5개",
+   "commissionRate": 5,
+   "shortUrl": "https://toss.shopping/_m/Zr3a84Vx",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-12-03/8f5e7182-f838-4d9a-842f-c68960ef326b.jpeg",
+   "low30": true,
+   "rating": 4.8,
+   "reviews": 12
+  },
+  {
+   "rank": 12,
    "name": "후디스 소화 편한 우유 오리지널, 190ml, 24개",
    "commissionRate": 5,
    "shortUrl": "https://toss.shopping/_m/X8G6urwB",
    "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-10-13/71e1811b-5f3d-40d9-81e7-06500a63a40a.jpeg",
-   "rank": 13,
+   "low30": true,
    "rating": 4.8,
-   "reviews": 7511,
-   "low30": true
+   "reviews": 7511
   },
   {
-   "name": "국내산 닭 솥뚜껑 안동찜닭, 1kg, 2개",
-   "commissionRate": 3,
-   "shortUrl": "https://toss.shopping/_m/nxLdZGi6",
-   "thumbnailUrl": "https://shopping.toss.im/live/taca/ai/ZWI2MGZm/Tmg1VFo1azBUU3lTeG0yTms4MjVaSHNEWVp0c0dRVHI2TWxBU1lEdTNZdz0.png",
-   "rank": 14,
-   "rating": 4.4,
-   "reviews": 1362,
-   "low30": true,
-   "arrive": "내일도착"
-  },
-  {
-   "rank": 15,
-   "name": "현대농산 국내산 찹쌀, 5kg, 1개",
-   "tacaItemId": 2398866849,
+   "name": "빙그레 바나나맛우유 멀티, 240ml, 4개",
    "commissionRate": 5,
-   "shortUrl": "https://toss.shopping/_m/brOQoRPi",
-   "thumbnailUrl": "https://shopping.toss.im/372/live/product/737285031/3725fb7d-b550-458d-a46d-4285e788ca70.jpg",
-   "rating": 4.4,
-   "reviews": 8883,
-   "low30": true,
-   "arrive": "내일출발"
+   "shortUrl": "https://toss.shopping/_m/PcaA8dBm",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-09-09/2a0cc9e1-783f-46ab-b71f-66ec31b13b15.jpg",
+   "rating": 4.9,
+   "reviews": 4375,
+   "rank": 13
   },
   {
+   "name": "도가니탕의 정석, 500g, 10입, 1개",
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/VxH7MH3u",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-07-29/278fcf92-6c92-4705-9724-c114ea499468.jpeg",
+   "low30": true,
+   "arrive": "내일도착",
+   "rating": 5,
+   "reviews": 3,
+   "rank": 14
+  },
+  {
+   "name": "제주 맑은콩 무농약 콩나물, 300g, 1개",
+   "commissionRate": 5,
+   "shortUrl": "https://toss.shopping/_m/beyulSJx",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-09-03/19b2b5a6-934b-4dd3-bb00-dde44585514e.jpg",
+   "low30": true,
+   "rating": 4.9,
+   "reviews": 276416,
+   "rank": 15
+  },
+  {
+   "rank": 16,
    "name": "하람떡방 콩쑥개떡, 30개, 1.8kg",
    "commissionRate": 3,
    "shortUrl": "https://toss.shopping/_m/LHbDxvrb",
    "thumbnailUrl": "https://shopping.toss.im/live/taca/ai/OGEwZGMx/UGZPck01enRoZkhiT1MyZDJ1cWUwekd1RTBiRlllMFp2cEpUS1dnbG5PZz0.png",
-   "rank": 16,
-   "rating": 4.7,
-   "reviews": 1623,
    "low30": true,
-   "arrive": "내일출발"
+   "arrive": "내일출발",
+   "rating": 4.7,
+   "reviews": 1623
   },
   {
+   "rank": 17,
    "name": "팔도 도시락 컵라면, 86g, 12개",
    "commissionRate": 5,
    "shortUrl": "https://toss.shopping/_m/zj2RJZjg",
    "thumbnailUrl": "https://shopping.toss.im/live/taca/ai/ZDY4MWFk/TFd5TWJMR1RNbHRPVzhtWGpTd3c1RERoVGx2UEU5dTJPVTgwN09UODNqTT0.png",
-   "rank": 17,
+   "arrive": "내일도착",
    "rating": 4.8,
-   "reviews": 3557,
-   "arrive": "내일도착"
+   "reviews": 3558
   },
   {
-   "name": "산지직송 제주 햇 가정용 콜라비, 10kg, 1박스",
+   "name": "동원참치 라이트 스탠다드, 85g, 6캔",
    "commissionRate": 5,
-   "shortUrl": "https://toss.shopping/_m/VqWCaEbk",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-12-12/0ff0dae8-0a46-4cfd-9844-4d4abc6417b7.png",
-   "rank": 18,
-   "rating": 4.2,
-   "reviews": 790
+   "shortUrl": "https://toss.shopping/_m/3uYlGBL3",
+   "thumbnailUrl": "https://shopping.toss.im/live/temp/2026-05-21/f2ae4c12-c6b6-4462-b74b-5ad315859d14.jpeg",
+   "low30": true,
+   "rating": 4.8,
+   "reviews": 2630,
+   "rank": 18
   },
   {
-   "name": "동아오츠카 나랑드사이다 제로, 오리지널, 345ml, 24개",
-   "commissionRate": 5,
-   "shortUrl": "https://toss.shopping/_m/5kGPTVMn",
-   "thumbnailUrl": "https://shopping.toss.im/live/temp/2025-08-16/583742ce-0d94-4d21-b53f-341a22dc0bc6.jpeg",
    "rank": 19,
-   "rating": 4.9,
-   "reviews": 4374
-  },
-  {
    "name": "양계장사람들 계란, 왕란, 90구, 1개",
    "commissionRate": 3,
    "shortUrl": "https://toss.shopping/_m/bv5Ez2jA",
    "thumbnailUrl": "https://shopping.toss.im/live/taca/ai/YTk0MjUx/WTVyYkVycjFYSm9oblMzYmtoVGQ0OUlNTXVNekZscTNtV2FScmxWcVpoaz0.png",
+   "low30": true,
+   "rating": 4.7,
+   "reviews": 233
+  },
+  {
+   "name": "상신 단짠바삭 스틱돈까스, 500g, 1개",
+   "commissionRate": 3,
+   "shortUrl": "https://toss.shopping/_m/nvRJVw0f",
+   "thumbnailUrl": "https://shopping.toss.im/live/taca/ai/MDQ4MzRm/QU5ya25Xeks5M1U2dTlVMHFzdFdacU1OR3JMbFBNalJ4cFpOYWJCUExOREs.png",
+   "low30": true,
+   "arrive": "내일도착",
+   "rating": 4.6,
+   "reviews": 1223,
    "rank": 20
   }
  ],
- "infoAt": "2026-12-23T13:42:00+09:00"
+ "infoAt": "2026-12-23T13:58:07+09:00"
 }

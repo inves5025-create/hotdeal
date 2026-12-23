@@ -217,8 +217,8 @@
 // 방문자에게는 앞의 세 탭만, 관리자 화면에는 확인용 탭도 보인다
 const TABS = [
   {key:"coupang",  en:"REAL-TIME DEAL", label:"⚡ 실시간 핫딜", note:"지금 살 만한 특가만 골랐습니다."},
-  {key:"picks",    en:"COUPANG BEST", label:"🏆 쿠팡 베스트", note:"쿠팡에서 잘 팔리는 인기 식품을 언제 먹을지에 맞춰 나눴습니다."},
-  {key:"tossbest", en:"TOSS BEST", label:"🔥 토스 베스트", note:"토스쇼핑 인기 식품을 언제 먹을지에 맞춰 나눴습니다. 과일은 직접 테스트해 보니 가격이 저렴해도 품질이 안 좋아서 싹 뺐고, 순위도 과일을 뺀 식품 순위입니다. 최저가·도착·평점은 매일 아침 토스쇼핑에서 확인한 내용입니다. 가격은 앱에서 바로 확인하실 수 있습니다."},
+  {key:"picks",    en:"COUPANG BEST", label:"🏆 쿠팡 베스트", note:"쿠팡에서 잘 팔리는 식품 중 별점 4.5 이상만 골라 언제 먹을지에 맞춰 나눴습니다."},
+  {key:"tossbest", en:"TOSS BEST", label:"🔥 토스 베스트", note:"토스쇼핑 인기 식품 중 평점 4.5 이상만 판매 순위대로 모았습니다. 과일은 직접 테스트해 보니 가격이 저렴해도 품질이 안 좋아서 싹 뺐습니다. 최저가·도착·평점은 매일 아침 토스쇼핑에서 확인한 내용입니다. 가격은 앱에서 바로 확인하실 수 있습니다."},
   {key:"singrun",  en:"SINGRUN BEST", label:"🌿 싱그런 베스트", note:"이 사이트 운영자가 직접 운영하는 쇼핑몰 싱그런의 즙입니다. 전 상품 무료배송(제주·도서산간은 추가 배송비)."},
 ];
 const MY_STORE = "https://influencers.coupang.com/s/matmozip";
@@ -629,8 +629,12 @@ const WHY = [
   [/수육/,"meal",["푹 삶아 수육 한 접시, 온 가족 저녁으로"]],
   [/삼겹|목살|뒷고기|항정|돼지|한돈/,"meal",["집에서 고깃집 기분 내는 날","퇴근하고 바로 구워 먹는 저녁"]],
   [/소고기|한우|갈비|불고기|스테이크/,"meal",["오늘 저녁은 소고기로 푸짐하게"]],
-  [/돈까스|돈가스|치킨|너겟|탕수육/,"meal",["아이 반찬으로도, 맥주 안주로도"]],
+  [/돈까스|돈가스|치킨|너겟|탕수육/,"meal",["아이 반찬으로도, 맥주 안주로도","카레에도 샌드위치에도 곁들이기 좋아요"]],
   [/찜닭|닭볶음탕|닭갈비/,"meal",["사 먹던 메뉴를 집에서 온 가족이 함께"]],
+  [/도가니탕|곰탕|설렁탕|국밥|감자탕|사골|갈비탕|육개장/,"meal",["뜨끈한 국물 생각나는 날 한 그릇","추운 날 저녁, 밥 말아 든든하게"]],
+  [/콩나물|숙주/,"meal",["콩나물국도 무침도, 자주 찾는 반찬거리"]],
+  [/두부/,"meal",["찌개에도 부침에도 두루 쓰는 두부"]],
+  [/참치/,"meal",["김치찌개에도 김밥에도 두루 쓰는 참치"]],
   [/명란|젓갈|김치|장아찌|오그락지|게장/,"meal",["따끈한 밥 위에 올리면 밥 한 공기 뚝딱"]],
   [/고등어|갈치|생선|연어|오징어|새우|굴비/,"meal",["생선 반찬 하나로 달라지는 저녁상"]],
   [/김밥|곱창김|조미김|도시락김/,"meal",["김밥 싸는 날, 김부터 넉넉하게"]],
@@ -641,7 +645,7 @@ const WHY = [
   [/과자|초코|쿠키|비스킷|칩|파이|젤리|사탕|아이스크림/,"snack",["TV 보면서 하나씩 꺼내 먹기 좋아요"]],
   [/계란|달걀|대란|왕란|특란|유정란/,"stock",["국에도 볶음밥에도, 매일 쓰는 달걀"]],
   [/요거트|요구르트/,"stock",["과일이나 시리얼 넣으면 간단한 아침"]],
-  [/우유|두유/,"stock",["바쁜 아침, 한 팩으로 간단하게"]],
+  [/우유|두유/,"stock",["바쁜 아침, 한 팩으로 간단하게","냉장고에 두고 하나씩 꺼내 마시기 좋아요"]],
   [/콜라(?!비)|사이다|펩시|탄산|환타/,"stock",["치킨·피자 먹는 날 꺼내 마시기 좋아요","냉장고에 몇 캔 넣어 두면 든든해요","느끼한 음식 먹은 날 시원하게 한 캔"]],
   [/보리|옥수수수염|녹차|홍차/,"stock",["물 대신 시원하게 마시는 차"]],
   [/샘물|생수|워터|삼다수|아이시스/,"stock",["무거운 물, 들고 오지 않고 집에서 받기","집에서도 사무실에서도 매일 마시는 물"]],
@@ -677,12 +681,17 @@ function tossInfo(it){
   if (it.rating && it.reviews){ const r = el("div","rate"); r.append(el("i",null,"★"), document.createTextNode(` ${it.rating} · 후기 ${it.reviews.toLocaleString("ko-KR")}개`)); out.push(r); }
   return out;
 }
+// 쿠팡 화면의 별점(별 그림은 0.5 단위)과 후기 수. "9,999+" 는 9,999개가 넘는다는 뜻이다
+function starLine(it){
+  if (!(it.stars >= 4.5) || !/^[\d,]+\+?$/.test(it.reviews||"")) return [];
+  const r = el("div","rate"); r.append(el("i",null,it.stars >= 5 ? "★★★★★" : "★★★★½"), document.createTextNode(` 후기 ${it.reviews.replace("+","")}개${it.reviews.endsWith("+") ? " 이상" : ""}`)); return [r];
+}
 function heroCard(it, eye, first, why, toss){
   const h = el("section","hero"), t = el("div"), u = safeUrl(it.url), img = safeUrl(it.img), pct = pctOf(it), h3 = el("h3",null,first);
   if (pct >= 5) h3.append(el("em",null,pct+"% 할인"));
   const ey = el("div","eye",eye+" "); ey.append(...newBadge(it.url));
   t.append(ey, h3, el("div","name",it.name)); if (why) t.append(el("div","why",why)); if (!toss) t.append(priceBox(it.price, it.was));
-  const up = toss ? totalSize(it.name) : unitPrice(it.name, it.price); if (up) t.append(el("div","unit",up)); if (toss) t.append(...tossInfo(toss));
+  const up = toss ? totalSize(it.name) : unitPrice(it.name, it.price); if (up) t.append(el("div","unit",up)); t.append(...(toss ? tossInfo(toss) : starLine(it)));
   const acts = el("div","acts");
   if (u){ const l=el("a","buy",toss ? "앱에서 가격 보기" : "바로 구매하기"); l.href=u; l.target="_blank"; l.rel="noopener sponsored"; acts.append(l); }
   if (it.id) acts.append(shareBtn(it)); t.append(acts); h.append(t);
@@ -697,7 +706,7 @@ function pickCard(it, top, why){
   if (top===true){ a.classList.add("best1"); meta.prepend(el("span","topb","👑 오늘 할인율 1등")); }
   // 하루 넘게 갱신되지 않은 가격은 보이지 않는다
   const at = it.at || (state.picks||{}).updated, price = it.price && Date.now()-new Date(at) < HOT_KEEP_MS ? it.price : null;
-  b.append(meta, el("div","title", it.name)); if (why) b.append(el("div","why",why)); if (price){ b.append(priceBox(price, it.was)); const up = unitPrice(it.name, price); if (up) b.append(el("div","unit",up)); }
+  b.append(meta, el("div","title", it.name)); if (why) b.append(el("div","why",why)); if (price){ b.append(priceBox(price, it.was)); const up = unitPrice(it.name, price); if (up) b.append(el("div","unit",up)); b.append(...starLine(it)); }
   const acts = el("div","acts");
   if (u){ const l=el("a","buy", price ? "바로 구매하기" : "쿠팡에서 가격 보기"); l.href=u; l.target="_blank"; l.rel="noopener sponsored"; l.onclick=e=>e.stopPropagation(); acts.append(l); }
   if (it.id) acts.append(shareBtn(it));
@@ -789,8 +798,8 @@ function render(){
     const items = (state.tossBest && state.tossBest.items) || [];
     if (!items.length){ if (state.loaded) list.append(el("div","empty","토스 BEST 목록을 준비 중입니다.")); return; }
     const rows = withWhy(items), hero = rows.find(r => r.it.rank===1);
-    if (hero) list.append(heroCard({name:hero.it.name, url:hero.it.shortUrl, img:hero.it.thumbnailUrl}, "TOSS NO.1", "토스 인기 식품 1위", hero.why, hero.it));
-    renderScenes(list, rows.filter(r => r!==hero), r => tossBestCard(r.it, r.why, r.scene!=="quick"));
+    if (hero) list.append(heroCard({name:hero.it.name, url:hero.it.shortUrl, img:hero.it.thumbnailUrl}, "TOSS PICK", "평점 4.5 이상 중 인기 1위", hero.why, hero.it));
+    rows.filter(r => r!==hero).forEach(r => list.append(tossBestCard(r.it, r.why, r.scene!=="quick")));
     return;
   }
   if (!state.data) return;
