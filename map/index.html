@@ -289,8 +289,13 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
       pts.push([it.lat, it.lng]);
     });
     if (pts.length) {
-      var b = L.latLngBounds(pts);
-      map.fitBounds(b, { padding:[30,30], maxZoom:15 });
+      // 중심 덩어리 기준으로 지도 범위를 맞춘다 (담양 등 먼 지점 하나 때문에 전체가 축소되지 않게)
+      var las = pts.map(function(p){ return p[0]; }).sort(function(a,b){ return a-b; });
+      var lns = pts.map(function(p){ return p[1]; }).sort(function(a,b){ return a-b; });
+      var mla = las[Math.floor(las.length/2)], mln = lns[Math.floor(lns.length/2)];
+      var core = pts.filter(function(p){ return Math.abs(p[0]-mla) < 0.10 && Math.abs(p[1]-mln) < 0.13; });
+      var use = (core.length >= 5 && core.length >= pts.length * 0.6) ? core : pts;
+      map.fitBounds(L.latLngBounds(use), { padding:[30,30], maxZoom:15 });
     }
   }
 
