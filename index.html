@@ -97,7 +97,8 @@
   .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px} .tags span{font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--good-bg);color:var(--good)} .tags .low{background:var(--bad-bg);color:var(--pct)}
   .rate{font-size:12.5px;color:var(--sub);margin-top:4px} .rate i{font-style:normal;color:#d9912b} .hero .rate{color:#cdd8cf}
   .rank{background:var(--green);color:#fff;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700}
-  .grid>.scene,.grid>.hero,.grid>.tostore,.grid>.empty,.grid>.shared{grid-column:1/-1}
+  .views{display:flex;gap:6px;flex-wrap:wrap} .views .chip{background:var(--card);border-color:var(--line);padding:6px 12px;font-size:13px} .views .chip[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+  .grid>.views,.grid>.scene,.grid>.hero,.grid>.tostore,.grid>.empty,.grid>.shared{grid-column:1/-1}
   .grid>.card{flex-direction:column;gap:10px;background:none;border:0;border-radius:0;padding:0}
   .grid>.card .thumb{width:100%;height:auto;aspect-ratio:1;border-radius:14px;background:#fff;object-fit:contain}
   .grid>.card .body{display:flex;flex-direction:column}
@@ -291,8 +292,20 @@ function newCount(){
 }
 // 베스트 탭: 언제 먹을지로 묶고, 상품마다 쓰임새를 한 줄로 알려 준다. 상품명만 보고 확실히 말할 수 있는 내용만 적는다
 const SCENES = [["meal","오늘 저녁, 뭐 먹지?","반찬 걱정 덜어 주는 메뉴"],["quick","밥하기 귀찮은 날","금방 차려 먹는 한 끼"],
-  ["snack","입이 심심할 때","집에 두고 하나씩 꺼내 먹는 간식"],["stock","떨어지기 전에 채워 두기","매일 먹고 마시는 기본 먹거리"],["etc","같이 보면 좋은 인기 상품",""]];
+  ["cook","맛을 살리는 재료","한 번 사 두면 두고두고 쓰는 양념과 재료"],["snack","입이 심심할 때","집에 두고 하나씩 꺼내 먹는 간식"],["stock","떨어지기 전에 채워 두기","매일 먹고 마시는 기본 먹거리"],["etc","같이 보면 좋은 인기 상품",""]];
 const WHY = [
+  [/짜요짜요|짜먹는/,"snack",["냉장고에 두고 아이 간식으로 하나씩"]],
+  [/아몬드\s*브리즈|아몬드\s*음료/,"stock",["우유 대신 가볍게, 한 팩씩 꺼내 마시기"]],
+  [/쌀밥|흰밥|백미밥/,"quick",["전자레인지에 돌리면 바로 밥 한 공기","밥할 시간 없는 날을 위해 넉넉히"]],
+  [/또띠아/,"quick",["속재료만 올려 돌돌 말면 간단한 한 끼"]],
+  [/불닭\s*소스|핫소스/,"cook",["매운맛이 당길 때 한 바퀴 두르기"]],
+  [/맛술/,"cook",["고기 재울 때, 생선 조릴 때 한 숟갈"]],
+  [/백간장|진간장|국간장|양조간장|쯔유/,"cook",["국물에도 무침에도, 간 맞출 때 쓰는 간장"]],
+  [/스위트콘|옥수수콘/,"cook",["샐러드에도 볶음밥에도 톡톡 넣기 좋아요"]],
+  [/쨈|잼(?!버)/,"cook",["아침 식빵에 쓱 발라 간단하게"]],
+  [/봄동|쌈채소|상추/,"meal",["겉절이로 무치거나 고기 쌈으로"]],
+  [/패티/,"meal",["집에서 만드는 수제 버거 한 끼"]],
+  [/재래식탁김|식탁김|광천김/,"meal",["반찬 없는 날에도 밥 한 공기"]],
   [/떡볶이/,"quick",["분식집 안 가도 집에서 떡볶이 한 그릇"]],
   [/사발면|컵라면|큰사발|왕뚜껑/,"quick",["뜨거운 물만 부으면 한 끼 해결","캠핑이나 야근 간식으로 챙겨 두기 좋아요"]],
   [/짜파게티|짜장|짜왕/,"quick",["주말 점심, 고민 없이 짜장 한 그릇"]],
@@ -331,10 +344,23 @@ function withWhy(items){
   const used = new Map();
   return items.map(it => { const w = WHY.find(r => r[0].test(it.name)); if (!w) return {it, scene:"etc", why:""}; const n = used.get(w)||0; used.set(w, n+1); return {it, scene:w[1], why:w[2][n]||""}; });
 }
+const today = () => Math.floor((Date.now()+9*3600000)/86400000);
+// 쿠팡 베스트 보기 방식. 고르면 묶음 대신 그 순서로 한 줄로 보여 준다
+const reviewsOf = it => +String(it.reviews||"0").replace(/\D/g,"");
+const VIEWS = [["scene","상황별"],["sale","할인 큰 순",r=>r.filter(x=>pctOf(x.it)>=5).sort((a,b)=>pctOf(b.it)-pctOf(a.it))],
+  ["cheap","5천 원 이하",r=>r.filter(x=>x.it.price<=5000).sort((a,b)=>a.it.price-b.it.price)],["review","후기 많은 순",r=>r.slice().sort((a,b)=>reviewsOf(b.it)-reviewsOf(a.it))]];
+let view = "scene";
+function viewBar(){
+  const bar = el("div","views"); bar.setAttribute("role","group"); bar.setAttribute("aria-label","보기 방식");
+  VIEWS.forEach(([k,label]) => { const b = el("button","chip",label); b.type = "button"; b.setAttribute("aria-pressed", view===k); b.onclick = () => { view = k; render(); const on = $(".views [aria-pressed=true]"); if (on) on.focus({preventScroll:true}); }; bar.append(b); });
+  return bar;
+}
 function renderScenes(list, rows, make){
   const few = SCENES.map(s => s[0]).filter(k => rows.filter(r => r.scene===k).length < 2);
   rows.forEach(r => { if (few.includes(r.scene)) r.scene = "etc"; });
-  SCENES.forEach(([k,title,sub]) => { const g = rows.filter(r => r.scene===k); if (!g.length) return;
+  // 날마다 묶음 순서를 한 칸씩 돌려 늘 같은 화면으로 보이지 않게 한다 ("같이 보면 좋은"은 늘 맨 끝)
+  const main = SCENES.slice(0,-1), n = today() % main.length;
+  main.slice(n).concat(main.slice(0,n), SCENES.slice(-1)).forEach(([k,title,sub]) => { const g = rows.filter(r => r.scene===k); if (!g.length) return;
     const h = el("div","scene"); h.append(el("h2",null,title)); if (sub) h.append(el("p",null,sub)); list.append(h); g.forEach(r => list.append(make(r))); });
 }
 // 가격을 적지 않는 토스 상품은 모두 합친 양을 알려 준다
@@ -450,9 +476,13 @@ function render(){
     const items = ((state.picks||{}).items)||[];
     if (!items.length){ if (state.loaded) list.append(el("div","empty","쿠팡 베스트 목록을 준비 중입니다.")); return; }
     const rows = withWhy(items), fresh = Date.now()-new Date(state.picks.updated) < HOT_KEEP_MS;
-    const top = fresh ? rows.slice().sort((a,b) => pctOf(b.it)-pctOf(a.it))[0] : null, hero = top && pctOf(top.it)>=20 ? top : null;
-    if (hero) list.append(heroCard(hero.it, "BEST PICK", "잘 팔리는데 할인까지", hero.why));
-    renderScenes(list, rows.filter(r => r!==hero), r => pickCard(r.it, false, r.why));
+    const v = fresh && VIEWS.find(x => x[0]===view && x[2]), make = r => pickCard(r.it, false, r.why);
+    if (fresh) list.append(viewBar());
+    // 맨 위 상품은 20% 이상 할인하는 상품 중에서 날마다 돌아가며 고른다
+    const tops = fresh ? rows.filter(r => pctOf(r.it)>=20).sort((a,b) => pctOf(b.it)-pctOf(a.it)).slice(0,5) : [], hero = !v && tops.length ? tops[today() % tops.length] : null;
+    if (v){ const r = v[2](rows); r.length ? r.forEach(x => list.append(make(x))) : list.append(el("div","empty","오늘은 여기에 맞는 상품이 없습니다.")); }
+    else { if (hero) list.append(heroCard(hero.it, "BEST PICK", "잘 팔리는데 할인까지", hero.why));
+    renderScenes(list, rows.filter(r => r!==hero), make); }
     const l=el("a","tostore","🛒 스토어에서 한 번에 보기"); l.href=MY_STORE; l.target="_blank"; l.rel="noopener sponsored"; list.append(l);
     return;
   }
