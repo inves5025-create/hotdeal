@@ -3,33 +3,73 @@
   "title": "진짜 검증된 광주 맛집 지도",
   "source": "스레드 @_j_choice · https://www.threads.com/@_j_choice/post/DhUO67KklKC",
   "collected_at": "2026-12-25 09:15 KST",
-  "updated_at": "2026-12-25 11:30 KST (신규 댓글 반영)",
+  "updated_at": "2026-12-25 15:00 KST (신규 댓글 반영 2차)",
   "stats": {
-   "posts": "조회 25,933 · 좋아요 104 · 답글 220 · 리포스트 36 · 공유 36 (2026-12-25 11:22 KST)",
-   "user_comments": 119,
-   "unique_users": 97,
-   "total_places": 207,
+   "posts": "조회 28,500 · 좋아요 117 · 답글 252 · 리포스트 44 · 공유 43 (2026-12-25 14:50 KST)",
+   "user_comments": 128,
+   "unique_users": 104,
+   "total_places": 214,
    "top36": 36,
-   "once": 171,
+   "once": 178,
    "by_count": {
     "5": 1,
-    "4": 3,
-    "3": 7,
+    "4": 4,
+    "3": 6,
     "2": 25,
-    "1": 171
+    "1": 178
    },
    "by_category": {
-    "국밥·곰탕·탕": 37,
-    "회·해산물": 9,
-    "고기·구이": 32,
+    "국밥·곰탕·탕": 42,
+    "고기·구이": 33,
     "한식·백반": 48,
-    "중식·면·분식": 36,
+    "중식·면·분식": 37,
+    "회·해산물": 9,
     "일식": 22,
     "양식·피자": 15,
     "카페·기타": 8
    },
-   "coord_verified": 180,
-   "coord_unverified": 27
+   "coord_verified": 187,
+   "coord_unverified": 27,
+   "comment_checked_at": "2026-12-25 14:50 KST",
+   "breakdown": {
+    "main_post": {
+     "url": "https://www.threads.com/@_j_choice/post/DhUO67KklKC",
+     "user_comments": 122,
+     "unique_users": 100,
+     "new_this_update": {
+      "user_comments": 3,
+      "unique_users": 3,
+      "users": [
+       "iamuuuuuuu0",
+       "sol_n_rang",
+       "kimbigmac"
+      ]
+     }
+    },
+    "haejang_post": {
+     "url": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn",
+     "title": "7차 참여형 광주 해장 국밥집",
+     "posts": "조회 1,089 · 좋아요 4 · 답글 12 · 공유 1 (2026-12-25 14:50 KST)",
+     "user_comments": 6,
+     "unique_users": 4,
+     "places_recommended": [
+      "내고향국밥",
+      "별미집",
+      "다해국밥",
+      "첨단돌솥감자탕(주월점)",
+      "도화정"
+     ],
+     "new_places_added": [
+      "내고향국밥",
+      "별미집",
+      "다해국밥"
+     ],
+     "overlap_not_added": [
+      "첨단돌솥감자탕(주월점)",
+      "도화정"
+     ]
+    }
+   }
   },
   "categories": [
    "국밥·곰탕·탕",
@@ -146,11 +186,12 @@
   {
    "id": "r6",
    "name": "김서방국밥",
-   "count": 3,
+   "count": 4,
    "users": [
     "ssseul.2",
     "choco.song.i",
-    "shez_humming"
+    "shez_humming",
+    "iamuuuuuuu0"
    ],
    "category": "국밥·곰탕·탕",
    "area": "화정동",
@@ -967,7 +1008,7 @@
    "users": [],
    "category": "국밥·곰탕·탕",
    "area": "",
-   "note": "본점(월계) 기준 · 하남·쌍촌·봉선·쌍암공원점 있음",
+   "note": "본점(월계) 기준 · 하남·쌍촌·봉선·쌍암공원점 있음 · 7차 해장 국밥집 글에서도 \"첨단돌솥감자탕 주월(파지뼈해장국)\" 언급(@dmswjd9475 · 주월점=남구 회재로 1218, 별도 글이라 횟수 미가산)",
    "address": "전남광주통합특별시 광산구 첨단중앙로106번길 37",
    "lat": 35.21523,
    "lng": 126.845063,
@@ -2587,7 +2628,7 @@
    "users": [],
    "category": "회·해산물",
    "area": "문흥동",
-   "note": "키조개탕",
+   "note": "키조개탕 · 7차 해장 국밥집 글에서도 추천(@jacob.kony · 별도 글이라 횟수 미가산)",
    "address": "광주광역시 북구 문흥동 954-9",
    "lat": 35.186944,
    "lng": 126.920556,
@@ -3269,6 +3310,114 @@
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%9C%A8%EB%9D%BD%EC%9D%98%EC%95%84%EC%B9%A8",
    "verified_tier": "once",
    "coord_source": "google"
+  },
+  {
+   "id": "r208",
+   "name": "행복담",
+   "count": 1,
+   "users": [],
+   "category": "국밥·곰탕·탕",
+   "area": "동명동",
+   "note": "댓글 표기 \"행복담\" · 정식 상호 \"행복한 담벼락\" · 크림순대국밥 · 2026-12-25 추가 댓글 @iamuuuuuuu0",
+   "address": "광주광역시 동구 서석로85번길 2",
+   "lat": 35.1495643,
+   "lng": 126.9205897,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8F%99%EB%AA%85%EB%8F%99%20%ED%96%89%EB%B3%B5%EB%8B%B4",
+   "verified_tier": "once",
+   "coord_source": "google"
+  },
+  {
+   "id": "r209",
+   "name": "매운돼지등갈비찜",
+   "count": 1,
+   "users": [],
+   "category": "고기·구이",
+   "area": "월산동",
+   "note": "매운 돼지등갈비찜 (옛 상호 조선별관) · 2026-12-25 추가 댓글 @iamuuuuuuu0",
+   "address": "광주광역시 남구 군분로 163",
+   "lat": 35.1465899,
+   "lng": 126.886944,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%A7%A4%EC%9A%B4%EB%8F%BC%EC%A7%80%EB%93%B1%EA%B0%88%EB%B9%84%EC%B0%9C",
+   "verified_tier": "once",
+   "coord_source": "google"
+  },
+  {
+   "id": "r210",
+   "name": "들깨마을",
+   "count": 1,
+   "users": [],
+   "category": "중식·면·분식",
+   "area": "용봉동",
+   "note": "들깨수제비·들깨칼국수 (지도 표기 \"들깨마을 칼국수전문점\") · 2026-12-25 추가 댓글 @sol_n_rang",
+   "address": "광주광역시 북구 용봉택지로 50",
+   "lat": 35.1784086,
+   "lng": 126.8918217,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%93%A4%EA%B9%A8%EB%A7%88%EC%9D%84%20%EC%B9%BC%EA%B5%AD%EC%88%98",
+   "verified_tier": "once",
+   "coord_source": "google"
+  },
+  {
+   "id": "r211",
+   "name": "육장옥",
+   "count": 1,
+   "users": [],
+   "category": "국밥·곰탕·탕",
+   "area": "동명동",
+   "note": "육개장·육갈탕 (동구 제봉로140번길 8 1층) · 2026-12-25 추가 댓글 @kimbigmac",
+   "address": "광주광역시 동구 제봉로140번길 8",
+   "lat": 35.1506364,
+   "lng": 126.9217106,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8F%99%EB%AA%85%EB%8F%99%20%EC%9C%A1%EC%9E%A5%EC%98%A5",
+   "verified_tier": "once",
+   "coord_source": "google"
+  },
+  {
+   "id": "r212",
+   "name": "내고향국밥",
+   "count": 1,
+   "users": [],
+   "category": "국밥·곰탕·탕",
+   "area": "운암동",
+   "note": "7차 참여형 해장 국밥집 글 댓글 추천 (@zldyd · 북구) · 1999년 개업 · 메인 글 집계와 별도",
+   "address": "광주광역시 북구 황계로 11",
+   "lat": 35.1737084,
+   "lng": 126.875692,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9A%B4%EC%95%94%EB%8F%99%20%EB%82%B4%EA%B3%A0%ED%96%A5%EA%B5%AD%EB%B0%A5",
+   "verified_tier": "once",
+   "coord_source": "google",
+   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn"
+  },
+  {
+   "id": "r213",
+   "name": "별미집",
+   "count": 1,
+   "users": [],
+   "category": "국밥·곰탕·탕",
+   "area": "상무지구",
+   "note": "콩나물국밥 (24시간 영업) · 7차 참여형 해장 국밥집 글 댓글 추천 (@jaeyeong9967) · 메인 글 집계와 별도",
+   "address": "광주광역시 서구 상무연하로 61",
+   "lat": 35.1537406,
+   "lng": 126.8499256,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%83%81%EB%AC%B4%20%EB%B3%84%EB%AF%B8%EC%A7%91",
+   "verified_tier": "once",
+   "coord_source": "google",
+   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn"
+  },
+  {
+   "id": "r214",
+   "name": "다해국밥",
+   "count": 1,
+   "users": [],
+   "category": "국밥·곰탕·탕",
+   "area": "주월동",
+   "note": "무등시장 상가 · 7차 참여형 해장 국밥집 글 댓글 추천 (@dmswjd9475) · 메인 글 집계와 별도",
+   "address": "광주광역시 남구 군분로 27 무등시장상가 6동 1층",
+   "lat": 35.1360876,
+   "lng": 126.8947431,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%A3%BC%EC%9B%94%EB%8F%99%20%EB%8B%A4%ED%95%B4%EA%B5%AD%EB%B0%A5",
+   "verified_tier": "once",
+   "coord_source": "google",
+   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn"
   }
  ]
 }
