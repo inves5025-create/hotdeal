@@ -62,7 +62,7 @@
   .price s{font-size:13px;font-weight:500;color:var(--sub);margin-right:6px}
   .price b{color:var(--pct);margin-right:6px}
   .tostore{display:flex;align-items:center;justify-content:center;min-height:48px;background:var(--accent);color:var(--bg);border-radius:12px;padding:10px 16px;font-size:15px;font-weight:700;text-decoration:none}
-  .price small{font-size:12px;font-weight:600;color:var(--sub);margin-left:4px}
+  .price small{font-size:12px;font-weight:600;color:var(--sub);margin-left:4px} .price small.src{margin:0 4px 0 0} .hero .price small.src{display:none}
   .empty{text-align:center;color:var(--sub);padding:48px 12px}
   .buy{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;background:var(--accent);color:var(--bg);border-radius:10px;padding:8px 16px;font-size:14px;font-weight:700;text-decoration:none}
   .store{font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
@@ -253,10 +253,10 @@ function renderShared(list){
   if (d){ list.append(heroCard(d, "SHARED DEAL", "공유받은 특가")); return; }
   list.append(box);
 }
-// 할인 전 가격과 할인율. 5% 미만은 할인으로 내세우지 않는다
+// 할인 전 가격과 할인율. 쿠팡이 적은 취소선 가격으로 계산한 값이므로 "쿠팡 표시"라고 밝힌다. 5% 미만은 할인으로 내세우지 않는다
 function priceBox(price, was){
   const p = el("div","price"), pct = was > price ? Math.floor((was-price)/was*100) : 0;
-  if (pct >= 5) p.append(el("s",null,won(was)), el("b",null,pct+"%"));
+  if (pct >= 5) p.append(el("s",null,won(was)), el("small","src","쿠팡 표시 할인율"), el("b",null,pct+"%"));
   p.append(document.createTextNode(won(price))); return p;
 }
 // 상품명 끝의 개수로 한 개당 가격을, 낱개면 100g(ml)당 가격을 계산한다. 확실하지 않으면 보이지 않는다
@@ -347,7 +347,7 @@ function withWhy(items){
 const today = () => Math.floor((Date.now()+9*3600000)/86400000);
 // 쿠팡 베스트 보기 방식. 고르면 묶음 대신 그 순서로 한 줄로 보여 준다
 const reviewsOf = it => +String(it.reviews||"0").replace(/\D/g,"");
-const VIEWS = [["scene","상황별"],["sale","할인 큰 순",r=>r.filter(x=>pctOf(x.it)>=5).sort((a,b)=>pctOf(b.it)-pctOf(a.it))],
+const VIEWS = [["scene","상황별"],["sale","쿠팡 표시 할인율순",r=>r.filter(x=>pctOf(x.it)>=5).sort((a,b)=>pctOf(b.it)-pctOf(a.it))],
   ["cheap","5천 원 이하",r=>r.filter(x=>x.it.price<=5000).sort((a,b)=>a.it.price-b.it.price)],["review","후기 많은 순",r=>r.slice().sort((a,b)=>reviewsOf(b.it)-reviewsOf(a.it))]];
 let view = "scene";
 function viewBar(){
@@ -387,7 +387,7 @@ function starLine(it){
 }
 function heroCard(it, eye, first, why, toss){
   const h = el("section","hero"), t = el("div"), u = safeUrl(it.url), img = safeUrl(it.img), pct = pctOf(it), h3 = el("h3",null,first);
-  if (pct >= 5) h3.append(el("em",null,pct+"% 할인"));
+  if (pct >= 5) h3.append(el("em",null,"쿠팡 표시 할인율 "+pct+"%"));
   const ey = el("div","eye",eye+" "); ey.append(...newBadge(it.url));
   t.append(ey, h3, el("div","name",it.name)); if (why) t.append(el("div","why",why)); if (!toss) t.append(priceBox(it.price, it.was));
   const up = toss ? totalSize(it.name) : unitPrice(it.name, it.price); if (up) t.append(el("div","unit",up)); t.append(...(toss ? tossInfo(toss) : starLine(it)));
@@ -402,7 +402,7 @@ function pickCard(it, top, why){
   if (u) openable(a, u);
   if (img){ const i=el("img","thumb"); i.src=img; i.loading="lazy"; i.alt=""; i.referrerPolicy="no-referrer"; i.onerror=()=>i.remove(); a.append(i); }
   const b = el("div","body"), meta = el("div","meta"); meta.append(el("span","store","쿠팡"), ...newBadge(it.url));
-  if (top===true){ a.classList.add("best1"); meta.prepend(el("span","topb","👑 오늘 할인율 1등")); }
+  if (top===true){ a.classList.add("best1"); meta.prepend(el("span","topb","👑 쿠팡 표시 할인율 1등")); }
   // 하루 넘게 갱신되지 않은 가격은 보이지 않는다
   const at = it.at || (state.picks||{}).updated, price = it.price && Date.now()-new Date(at) < HOT_KEEP_MS ? it.price : null;
   b.append(meta, el("div","title", it.name)); if (why || (price && it.note)) b.append(el("div","why",why || it.note)); if (price){ b.append(priceBox(price, it.was)); const up = unitPrice(it.name, price); if (up) b.append(el("div","unit",up)); b.append(...starLine(it)); }
@@ -496,7 +496,7 @@ function render(){
     return;
   }
   const hot = hotItems().sort((a,b) => pctOf(b)-pctOf(a));
-  hot.forEach((it,i) => list.append(i===0 && pctOf(it)>=20 && !sharedId ? heroCard(it, "TODAY'S BEST", "오늘 할인율 1등") : pickCard(it)));
+  hot.forEach((it,i) => list.append(i===0 && pctOf(it)>=20 && !sharedId ? heroCard(it, "TODAY'S BEST", "오늘의 특가") : pickCard(it)));
   if (!renderCoupangBest(list) && !hot.length && state.loaded) list.append(el("div","empty","지금은 특가를 확인하고 있습니다. 잠시 뒤 다시 들러 주세요."));
 }
 
