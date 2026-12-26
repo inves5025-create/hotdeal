@@ -3,70 +3,80 @@
   "title": "진짜 검증된 광주 맛집 지도",
   "source": "스레드 @_j_choice · https://www.threads.com/@_j_choice/post/DhUO67KklKC",
   "collected_at": "2026-12-25 09:15 KST",
-  "updated_at": "2026-12-25 15:00 KST (신규 댓글 반영 2차)",
+  "updated_at": "2026-12-26 09:50 KST (신규 댓글 반영 3차)",
   "stats": {
-   "posts": "조회 28,500 · 좋아요 117 · 답글 252 · 리포스트 44 · 공유 43 (2026-12-25 14:50 KST)",
-   "user_comments": 128,
-   "unique_users": 104,
-   "total_places": 214,
-   "top36": 36,
-   "once": 178,
+   "posts": "조회 33,939 (조회한 사람 27,262) · 좋아요 135 · 답글 262 · 리포스트 56 · 공유 53 · 프로필 방문 32 · 팔로우 9 (2026-12-26 09:20 KST)",
+   "user_comments": 144,
+   "unique_users": 120,
+   "total_places": 220,
+   "top36": 37,
+   "once": 183,
    "by_count": {
     "5": 1,
     "4": 4,
     "3": 6,
-    "2": 25,
-    "1": 178
+    "2": 26,
+    "1": 183
    },
    "by_category": {
-    "국밥·곰탕·탕": 42,
-    "고기·구이": 33,
+    "국밥·곰탕·탕": 45,
+    "고기·구이": 35,
     "한식·백반": 48,
     "중식·면·분식": 37,
-    "회·해산물": 9,
+    "회·해산물": 10,
     "일식": 22,
     "양식·피자": 15,
     "카페·기타": 8
    },
-   "coord_verified": 187,
+   "coord_verified": 193,
    "coord_unverified": 27,
-   "comment_checked_at": "2026-12-25 14:50 KST",
+   "comment_checked_at": "2026-12-26 09:20 KST",
    "breakdown": {
     "main_post": {
      "url": "https://www.threads.com/@_j_choice/post/DhUO67KklKC",
-     "user_comments": 122,
-     "unique_users": 100,
+     "user_comments": 128,
+     "unique_users": 104,
      "new_this_update": {
-      "user_comments": 3,
-      "unique_users": 3,
+      "user_comments": 6,
+      "unique_users": 4,
       "users": [
-       "iamuuuuuuu0",
-       "sol_n_rang",
-       "kimbigmac"
+       "sun_flower_3971",
+       "m.r_eel",
+       "gwangju__muckbang",
+       "ohn_unni"
       ]
      }
     },
     "haejang_post": {
      "url": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn",
-     "title": "7차 참여형 광주 해장 국밥집",
-     "posts": "조회 1,089 · 좋아요 4 · 답글 12 · 공유 1 (2026-12-25 14:50 KST)",
-     "user_comments": 6,
-     "unique_users": 4,
+     "title": "광주 해장 국밥집 추천 (술 마실 예정… 해장 국밥집 추천 글)",
+     "posts": "조회 4,572 (조회한 사람 3,986) · 좋아요 9 · 답글 28 · 공유 2 · 프로필 방문 15 · 팔로우 0 (2026-12-26 09:30 KST)",
+     "user_comments": 16,
+     "unique_users": 16,
      "places_recommended": [
       "내고향국밥",
       "별미집",
       "다해국밥",
       "첨단돌솥감자탕(주월점)",
-      "도화정"
+      "도화정",
+      "오치애진곰탕",
+      "시민국밥",
+      "아리영국밥",
+      "해남식당",
+      "김서방국밥",
+      "장어총각"
      ],
      "new_places_added": [
-      "내고향국밥",
-      "별미집",
-      "다해국밥"
+      "오치애진곰탕",
+      "시민국밥",
+      "아리영국밥"
      ],
      "overlap_not_added": [
-      "첨단돌솥감자탕(주월점)",
-      "도화정"
+      "해남식당",
+      "김서방국밥",
+      "첨단돌솥감자탕",
+      "도화정",
+      "장어총각"
      ]
     }
    }
@@ -156,7 +166,7 @@
    ],
    "category": "회·해산물",
    "area": "충장로",
-   "note": "조개해장국·백반 · 충장로점(중앙로 149-5) 기준 · 동구 백서로125번길 29에도 동명 업소 있음",
+   "note": "조개해장국·백반 · 충장로점(중앙로 149-5) 기준 · 동구 백서로125번길 29에도 동명 업소 있음 · 해장 국밥집 글에서도 추가 언급 다수(@kia___.116·@kimjunchul7·@0514w.u · 조개해장국)",
    "address": "전남광주통합특별시 동구 중앙로 149-5",
    "lat": 35.14798,
    "lng": 126.912115,
@@ -195,7 +205,7 @@
    ],
    "category": "국밥·곰탕·탕",
    "area": "화정동",
-   "note": "국밥",
+   "note": "국밥 · 해장 국밥집 글에서도 언급(@3833w)",
    "address": "전남광주통합특별시 서구 화정로260번길 11-2",
    "lat": 35.146918,
    "lng": 126.885927,
@@ -1008,7 +1018,7 @@
    "users": [],
    "category": "국밥·곰탕·탕",
    "area": "",
-   "note": "본점(월계) 기준 · 하남·쌍촌·봉선·쌍암공원점 있음 · 7차 해장 국밥집 글에서도 \"첨단돌솥감자탕 주월(파지뼈해장국)\" 언급(@dmswjd9475 · 주월점=남구 회재로 1218, 별도 글이라 횟수 미가산)",
+   "note": "본점(월계) 기준 · 하남·쌍촌·봉선·쌍암공원점 있음 · 7차 해장 국밥집 글에서도 \"첨단돌솥감자탕 주월(파지뼈해장국)\" 언급(@dmswjd9475 · 주월점=남구 회재로 1218, 별도 글이라 횟수 미가산) · 해장 글 추가 언급(@ung_hxan 파지해장국, @0514w.u)",
    "address": "전남광주통합특별시 광산구 첨단중앙로106번길 37",
    "lat": 35.21523,
    "lng": 126.845063,
@@ -1934,16 +1944,18 @@
   {
    "id": "r116",
    "name": "첨단순우리",
-   "count": 1,
-   "users": [],
+   "count": 2,
+   "users": [
+    "ohn_unni"
+   ],
    "category": "한식·백반",
    "area": "첨단",
-   "note": "지도 표기 \"순우리감자탕\" (월계동)",
+   "note": "지도 표기 \"순우리감자탕\" (월계동) · 메인 글 댓글에서 \"순우리감자탕\"으로 추가 추천(@ohn_unni)",
    "address": "광주광역시 광산구 월계동 828-2",
    "lat": 35.213113,
    "lng": 126.842494,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B2%A8%EB%8B%A8%EC%88%9C%EC%9A%B0%EB%A6%AC",
-   "verified_tier": "once",
+   "verified_tier": "top36",
    "coord_source": "google"
   },
   {
@@ -2628,7 +2640,7 @@
    "users": [],
    "category": "회·해산물",
    "area": "문흥동",
-   "note": "키조개탕 · 7차 해장 국밥집 글에서도 추천(@jacob.kony · 별도 글이라 횟수 미가산)",
+   "note": "키조개탕 · 7차 해장 국밥집 글에서도 추천(@jacob.kony · 별도 글이라 횟수 미가산) · 해장 글 추가 언급(@eun._____.s2)",
    "address": "광주광역시 북구 문흥동 954-9",
    "lat": 35.186944,
    "lng": 126.920556,
@@ -3417,6 +3429,105 @@
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%A3%BC%EC%9B%94%EB%8F%99%20%EB%8B%A4%ED%95%B4%EA%B5%AD%EB%B0%A5",
    "verified_tier": "once",
    "coord_source": "google",
+   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn"
+  },
+  {
+   "id": "r215",
+   "name": "불구멍",
+   "count": 1,
+   "users": [
+    "sun_flower_3971"
+   ],
+   "category": "고기·구이",
+   "area": "첨단",
+   "note": "숯불구이 · 첨단점(댓글 표기 \"불구멍 첨단점\") · 표고버섯밥·된장술국 · 저녁 17~23시",
+   "address": "전남광주통합특별시 광산구 첨단중앙로106번길 42",
+   "lat": 35.21474316651221,
+   "lng": 126.84530319838044,
+   "coord_source": "kakao",
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B2%A8%EB%8B%A8%20%EB%B6%88%EA%B5%AC%EB%A9%8D",
+   "verified_tier": "once"
+  },
+  {
+   "id": "r216",
+   "name": "장어총각",
+   "count": 1,
+   "users": [
+    "m.r_eel"
+   ],
+   "category": "회·해산물",
+   "area": "운천동",
+   "note": "장어탕·장어구이 · 댓글 \"장어총각 장어탕\"",
+   "address": "전남광주통합특별시 서구 운천로 131",
+   "lat": 35.1445483133115,
+   "lng": 126.856297847342,
+   "coord_source": "kakao",
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9A%B4%EC%B2%9C%EB%8F%99%20%EC%9E%A5%EC%96%B4%EC%B4%9D%EA%B0%81",
+   "verified_tier": "once"
+  },
+  {
+   "id": "r217",
+   "name": "청해식육식당",
+   "count": 1,
+   "users": [
+    "gwangju__muckbang"
+   ],
+   "category": "고기·구이",
+   "area": "농성동",
+   "note": "숯불구이 · 보성녹돈 삼겹살·꽃삼겹 · 16:30~24:00",
+   "address": "전남광주통합특별시 서구 내방로418번길 4 (농성동) 1층",
+   "lat": 35.1588383980465,
+   "lng": 126.885589659569,
+   "coord_source": "kakao",
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%86%8D%EC%84%B1%EB%8F%99%20%EC%B2%AD%ED%95%B4%EC%8B%9D%EC%9C%A1%EC%8B%9D%EB%8B%B9",
+   "verified_tier": "once"
+  },
+  {
+   "id": "r218",
+   "name": "오치애진곰탕",
+   "count": 1,
+   "users": [],
+   "category": "국밥·곰탕·탕",
+   "area": "오치동",
+   "note": "곰탕 · 24시간 영업 · 해장 국밥집 글 댓글 추천(@ijiala7) · 메인 글 집계와 별도",
+   "address": "광주광역시 북구 오치동 721-2 1층",
+   "lat": 35.1924562,
+   "lng": 126.8990194,
+   "coord_source": "google",
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%98%A4%EC%B9%98%EB%8F%99%20%EC%95%A0%EC%A7%84%EA%B3%B0%ED%83%95",
+   "verified_tier": "once",
+   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn"
+  },
+  {
+   "id": "r219",
+   "name": "시민국밥",
+   "count": 1,
+   "users": [],
+   "category": "국밥·곰탕·탕",
+   "area": "송정동",
+   "note": "국밥 · 해장 국밥집 글 댓글 추천(@jjjjjyh_81) · 메인 글 집계와 별도",
+   "address": "전남광주통합특별시 광산구 송정로29번길 64",
+   "lat": 35.1375125529429,
+   "lng": 126.797215674853,
+   "coord_source": "kakao",
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%86%A1%EC%A0%95%EB%8F%99%20%EC%8B%9C%EB%AF%BC%EA%B5%AD%EB%B0%A5",
+   "verified_tier": "once",
+   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn"
+  },
+  {
+   "id": "r220",
+   "name": "아리영국밥",
+   "count": 1,
+   "users": [],
+   "category": "국밥·곰탕·탕",
+   "area": "동천동",
+   "note": "모둠국밥·암뽕국밥·순대국밥 · 해장 국밥집 글 댓글 추천(@eeenlaon, 댓글엔 \"아리영\") · 메인 글 집계와 별도",
+   "address": "전남광주통합특별시 서구 천변우하로 369 (동천동)",
+   "lat": 35.168861433916,
+   "lng": 126.860808308178,
+   "coord_source": "kakao",
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8F%99%EC%B2%9C%EB%8F%99%20%EC%95%84%EB%A6%AC%EC%98%81%EA%B5%AD%EB%B0%A5",
+   "verified_tier": "once",
    "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn"
   }
  ]
