@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-27T09:01:09.162567+09:00",
+ "updated": "2026-12-27T09:16:05.325776+09:00",
  "errors": [
   "뽐뿌: HTTP 403 차단",
   "루리웹: 응답 시간 초과 (3번 시도)",
   "아카라이브: HTTP 403",
-  "가격 비교(일본 칼비 피자 감자 22g × 12 봉지): HTTP 403",
-  "가격 비교(푸루사 건망고 100g x 10개): HTTP 403"
+  "가격 비교(남양과수원 제로 사과 190ml 48개): HTTP 403",
+  "가격 비교(너구리 얼큰한맛 120g 15개): HTTP 403"
  ],
  "deals": [
   {
@@ -512,28 +512,6 @@
    "product_url": "https://www.coupang.com/vp/products/4763370937?itemId=2750489154&vendorItemId=85190805417",
    "store": "coupang",
    "my_link": null,
-   "verdict": "unverified"
-  },
-  {
-   "source": "아카라이브",
-   "id": "ac193187582",
-   "title": "[토스쇼핑] 꿀이구마 호박 찹쌀 약과, 30g, 30개",
-   "url": "https://arca.live/b/hotdeal/193187582",
-   "votes": 1,
-   "comments": 12,
-   "img": null,
-   "price": 7800,
-   "free_ship": true,
-   "seen_at": "2026-12-27T06:46:25.264410+09:00",
-   "kept": true,
-   "posted": "2026-12-24T09:05:52+09:00",
-   "category": "식품",
-   "popular": true,
-   "danawa": null,
-   "product_url": "https://toss.shopping/_m/zplw5Nyv",
-   "store": "toss",
-   "taca_id": 177768671,
-   "my_link": "https://toss.shopping/_m/Jswb3bPq",
    "verdict": "unverified"
   },
   {
