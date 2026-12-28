@@ -41,7 +41,7 @@ def post(hot, picks, log, now, evening=False):
     for n, it in enumerate(chosen, 1):
         m = re.search(r"(\d+)\s*(개|캔|봉|팩|병|입)$", it["name"])
         unit = f", 1{m[2]}당 {round(it['price'] / int(m[1])):,}원" if m and int(m[1]) > 1 else ""
-        out += [f"{n}. {it['name']}", f"{it['price']:,}원 (쿠팡 표시 할인율 {pct(it)}%{unit}){best_note(it, log)}", ""]
+        out += [f"{n}. {it['name']}", f"{it['price']:,}원 ({pct(it)}% 할인{unit}){best_note(it, log)}", ""]
     return "\n".join(out + ["나머지 특가는 여기 모아 뒀어요", SITE, "", "※ 가격은 바뀌거나 품절될 수 있어요. 링크로 구매하시면 운영자가 수수료를 받습니다."])
 
 
