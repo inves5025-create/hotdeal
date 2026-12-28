@@ -480,7 +480,8 @@ function render(){
     rows.filter(r => r!==hero).forEach(r => list.append(tossBestCard(r.it, r.why, r.scene!=="quick")));
     return;
   }
-  const hot = hotItems().sort((a,b) => pctOf(b)-pctOf(a));
+  // 실제로 내린 상품을 먼저, 할인율만 보고 채운 상품(sale)은 뒤에 보인다
+  const hot = hotItems().sort((a,b) => !!a.sale-!!b.sale || pctOf(b)-pctOf(a));
   hot.forEach((it,i) => list.append(i===0 && pctOf(it)>=20 && !sharedId ? heroCard(it, "TODAY'S BEST", "오늘의 특가") : pickCard(it)));
   if (!renderCoupangBest(list) && !hot.length && state.loaded) list.append(el("div","empty","지금은 특가를 확인하고 있습니다. 잠시 뒤 다시 들러 주세요."));
 }

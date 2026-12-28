@@ -25,11 +25,11 @@ def post(hot, picks, log, now, evening=False):
     today = now.astimezone(KST).date().isoformat()
     items = [dict(i, src="p" if i.get("list") else "h", hot=True) for i in hot.get("items", []) if day_of(i["at"]) == today]
     chosen, seen = [], set()
-    ranked = sorted(items, key=lambda i: (not i.get("hot"), -pct(i)))
+    ranked = sorted(items, key=lambda i: (bool(i.get("sale")), -pct(i)))
     if evening:
         fresh = [i for i in ranked if (now - datetime.fromisoformat(i["at"].replace("Z", "+00:00"))).total_seconds() < 3 * 3600 and (pct(i) >= 10 or i.get("note"))]
         ranked = fresh[3:] + fresh[:3]
-    # 실제로 내린 것을 확인한 실시간 핫딜만 쓴다. 모자라도 쿠팡 베스트로 채우지 않는다 (취소선 할인율은 근거가 되지 않음)
+    # 실제로 내린 것을 확인한 상품을 먼저 쓰고, 모자라면 할인율 40% 이상으로 채운 상품(sale)을 쓴다
     for it in ranked:
         if (pct(it) >= 10 or it.get("note")) and key(it["name"]) not in seen and len(chosen) < 3:
             seen.add(key(it["name"]))
