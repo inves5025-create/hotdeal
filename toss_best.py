@@ -45,9 +45,15 @@ INFO = {   # 토스 화면에 적힌 그대로일 때만 남긴다 (low30: "지�
 }
 
 
+def same_key(name):
+    """용량과 개수를 뺀 상품 이름. 이것이 같으면 용량이나 개수만 다른 같은 상품으로 본다"""
+    t = re.sub(r"\d+(?:\.\d+)?\s*(?:kg|g|ml|l|개입|매입|개|병|캔|봉|팩|입|구|포|박스|세트|미|p)(?![A-Za-z가-힣])", "", name, flags=re.I)
+    return re.sub(r"[\s,]+", "", t).lower()
+
+
 def clean(data):
     items = data if isinstance(data, list) else data.get("items", [])
-    kept, dropped = [], []
+    kept, dropped, seen = [], [], set()
     for it in items:
         if not it.get("name") or not str(it.get("shortUrl", "")).startswith("https://"):
             dropped.append(it.get("name") or "(이름 없음)")
@@ -57,7 +63,10 @@ def clean(data):
             dropped.append(f"{it['name']} (평점 {it.get('rating', '없음')})")
         elif not INFO["reviews"](it.get("reviews")) or it["reviews"] < MIN_REVIEWS:
             dropped.append(f"{it['name']} (후기 {it.get('reviews', '없음')})")
+        elif same_key(it["name"]) in seen:
+            dropped.append(f"{it['name']} (용량이나 개수만 다른 상품이 이미 있음, 다음 순위로 채워 주세요)")
         elif len(kept) < MAX_ITEMS:
+            seen.add(same_key(it["name"]))
             kept.append({k: it[k] for k in KEEP if it.get(k) is not None and INFO.get(k, lambda v: True)(it[k])})
     for i, it in enumerate(kept, 1):
         it["rank"] = i
