@@ -27,11 +27,11 @@ def post(hot, picks, log, now, evening=False):
     chosen, seen = [], set()
     ranked = sorted(items, key=lambda i: (not i.get("hot"), -pct(i)))
     if evening:
-        fresh = [i for i in ranked if (now - datetime.fromisoformat(i["at"].replace("Z", "+00:00"))).total_seconds() < 3 * 3600 and pct(i) >= 10]
+        fresh = [i for i in ranked if (now - datetime.fromisoformat(i["at"].replace("Z", "+00:00"))).total_seconds() < 3 * 3600 and (pct(i) >= 10 or i.get("note"))]
         ranked = fresh[3:] + fresh[:3]
     # 실제로 내린 것을 확인한 실시간 핫딜만 쓴다. 모자라도 쿠팡 베스트로 채우지 않는다 (취소선 할인율은 근거가 되지 않음)
     for it in ranked:
-        if pct(it) >= 10 and key(it["name"]) not in seen and len(chosen) < 3:
+        if (pct(it) >= 10 or it.get("note")) and key(it["name"]) not in seen and len(chosen) < 3:
             seen.add(key(it["name"]))
             chosen.append(it)
     if not chosen:
@@ -41,7 +41,8 @@ def post(hot, picks, log, now, evening=False):
     for n, it in enumerate(chosen, 1):
         m = re.search(r"(\d+)\s*(개|캔|봉|팩|병|입)$", it["name"])
         unit = f", 1{m[2]}당 {round(it['price'] / int(m[1])):,}원" if m and int(m[1]) > 1 else ""
-        out += [f"{n}. {it['name']}", f"{it['price']:,}원 ({pct(it)}% 할인{unit}){best_note(it, log)}", ""]
+        why = f"{pct(it)}% 할인" if pct(it) >= 10 else it["note"]
+        out += [f"{n}. {it['name']}", f"{it['price']:,}원 ({why}{unit}){best_note(it, log)}", ""]
     return "\n".join(out + ["나머지 특가는 여기 모아 뒀어요", SITE, "", "※ 가격은 바뀌거나 품절될 수 있어요. 링크로 구매하시면 운영자가 수수료를 받습니다."])
 
 

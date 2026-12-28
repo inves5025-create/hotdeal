@@ -26,6 +26,8 @@ def judge(it, state, price, was, ship, at, now):
     if "note" in it:
         if price > it["price"]:
             return None, f"내림 (가격 오름 {it['price']:,} → {price:,}원): {n}"
+        if type(was) is int and price < was:
+            new["was"] = was
     elif type(was) is int and price <= was * 0.7:
         new["was"] = was
     else:
