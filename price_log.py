@@ -2,6 +2,7 @@
   python3 price_log.py              지금 목록(coupang_hot·picks·seen)의 가격을 기록한다
   python3 price_log.py drops        오늘 확인한 상품 중 최근 7일 최고가보다 많이 내린 순서로 적는다 (기록은 바꾸지 않는다)
   - h: 상품 페이지에서 본 가격, p: 인플루언서 목록에서 본 가격. 쿠폰 차이로 값이 달라 섞어 비교하지 않는다
+  - o: 쿠팡이 아닌 쇼핑몰의 가격 (이름 앞에 쇼핑몰을 붙여 따로 기록한다)
   - 하루에 여러 번 보면 가장 싼 값을 남기고, 90일이 지난 기록은 지운다
 """
 import json
@@ -42,17 +43,24 @@ def add(log, item, src, at):
 def prune(log, today):
     old = (datetime.fromisoformat(today) - timedelta(days=KEEP_DAYS)).date().isoformat()
     for k in list(log):
-        for src in ("h", "p"):
+        for src in ("h", "p", "o"):
             if src in log[k]:
                 log[k][src] = [r for r in log[k][src] if r[0] > old]
                 if not log[k][src]:
                     del log[k][src]
-        if not ("h" in log[k] or "p" in log[k]):
+        if not any(src in log[k] for src in "hpo"):
             del log[k]
 
 
+def named(it):
+    """기록에 쓸 (이름을 붙인 상품, 종류). 와우회원가는 인플루언서 목록 가격과 같으므로 p 에 쌓는다"""
+    if it.get("shop"):
+        return dict(it, name=f"[{it['shop']}] {it['name']}"), "o"
+    return it, "p" if it.get("list") or it.get("wow") else "h"
+
+
 def record(log, hot=None, picks=None, seen=None):
-    n = sum(add(log, it, "p" if it.get("list") else "h", it.get("at")) for it in (hot or {}).get("items", []))
+    n = sum(add(log, *named(it), it.get("at")) for it in (hot or {}).get("items", []))
     for d in (picks, seen):
         n += sum(add(log, it, "p", (d or {}).get("updated")) for it in (d or {}).get("items", []))
     return n
@@ -62,7 +70,7 @@ def drops(log, today, days=7, least=3, percent=5):
     """[내린 비율, 이름, 7일 최고가, 오늘 가격, 확인한 날 수] 를 많이 내린 순서로"""
     start, out = (datetime.fromisoformat(today) - timedelta(days=days)).date().isoformat(), []
     for row in log.values():
-        for src in ("h", "p"):
+        for src in ("h", "p", "o"):
             rec = [r for r in row.get(src, []) if r[0] >= start]
             if len(rec) < least or rec[-1][0] != today:
                 continue

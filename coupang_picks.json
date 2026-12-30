@@ -15,9 +15,11 @@
    "name": "아쿠아시스 먹는샘물 무라벨, 2L, 12개",
    "url": "https://link.coupang.com/a/jTkvsOODjE",
    "img": "https://thumbnail5.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/74510331583477-646fbf19-5958-429d-9565-895a4fed4086.jpg",
-   "price": 5990,
+   "price": 5590,
    "stars": 5,
-   "reviews": "124,037"
+   "reviews": "124,037",
+   "wow": true,
+   "normal": 5990
   },
   {
    "name": "햇반 백미밥, 210g, 12개",
@@ -58,10 +60,12 @@
    "name": "나랑드사이다 제로, 245ml, 30개",
    "url": "https://link.coupang.com/a/jTkoQYprt6",
    "img": "https://t5c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/80870368036782-dc973a90-7102-44fc-9689-b902862ddd29.jpg",
-   "price": 12900,
+   "price": 10960,
    "was": 15000,
    "stars": 5,
-   "reviews": "253,239"
+   "reviews": "253,239",
+   "wow": true,
+   "normal": 12900
   },
   {
    "name": "비비고 한입 떡갈비 (냉동), 320g, 1개",

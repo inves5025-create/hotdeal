@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500&display=swap">
-<title>알짜 핫딜 · 오늘의 쿠팡·토스 식품 특가 모음</title>
-<meta name="description" content="가격을 직접 확인한 쿠팡 식품 특가와 쿠팡·토스 인기 식품을 매일 골라 모읍니다. 라면, 즉석밥, 생수, 간식, 정육까지 한 번에 보세요.">
+<title>알짜 핫딜 · 오늘의 식품 특가 모음</title>
+<meta name="description" content="여러 쇼핑몰에서 가격을 직접 확인한 식품 특가와 쿠팡·토스 인기 식품을 매일 골라 모읍니다. 라면, 즉석밥, 생수, 간식, 정육까지 한 번에 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="알짜 핫딜">
@@ -104,6 +104,8 @@
   .grid>.card .title{font-size:14.5px;font-weight:500;line-height:1.4;-webkit-line-clamp:3;margin:4px 0 6px}
   .grid>.card .price s{display:block;font-size:12.5px;margin:0 0 1px}
   .grid .price{font-size:17px;color:var(--ink)} .price b{color:var(--pct)}
+  .wow{font-size:12.5px;font-weight:700;color:#5b3fa0;margin-top:2px} .vs{font-size:12.5px;font-weight:700;color:var(--pct);margin-top:2px} .cond{font-size:12px;color:var(--sub);margin-top:2px}
+  .hero .wow{color:#d9ccff} .hero .vs{color:var(--peach)} .hero .cond{color:#cdd8cf}
   .grid .unit{color:#5f6e57;font-size:12.5px;font-weight:600}
   .grid>.card .acts,.grid>.card>.body>.buy{margin-top:auto}
   .grid>.card .acts{padding-top:10px;gap:6px;flex-wrap:nowrap}
@@ -152,7 +154,7 @@
 <main id="list" class="grid"></main>
 <footer>
   <p class="logo">알짜 핫딜</p>
-  <p>  이 페이지의 쿠팡·토스쇼핑 구매 링크는 쿠팡 파트너스·쿠팡 인플루언서·토스쇼핑 쉐어링크 제휴 링크이며, 이를 통해 구매하시면 운영자가 일정액의 수수료를 받을 수 있습니다. 싱그런 베스트는 운영자가 직접 판매하는 상품입니다.
+  <p>  이 페이지의 쿠팡·토스쇼핑 구매 링크는 쿠팡 파트너스·쿠팡 인플루언서·토스쇼핑 쉐어링크 제휴 링크이며, 이를 통해 구매하시면 운영자가 일정액의 수수료를 받을 수 있습니다. 싱그런 베스트는 운영자가 직접 판매하는 상품입니다. G마켓, 11번가 등 그 밖의 쇼핑몰 링크는 수수료가 없는 일반 링크입니다.
   이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
   이 포스팅은 쿠팡 인플루언서 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
   가격과 재고는 바뀔 수 있으니 구매 전에 판매 페이지에서 확인해 주세요.</p>
@@ -164,7 +166,7 @@
 const FROM = "";
 const ROOT = new URL(FROM ? "../" : "./", location.href.split(/[?#]/)[0]).pathname;
 const TABS = [
-  {key:"coupang",  en:"REAL-TIME DEAL", label:"⚡ 실시간 핫딜", note:"지금 살 만한 특가만 골랐습니다."},
+  {key:"coupang",  en:"REAL-TIME DEAL", label:"⚡ 실시간 핫딜", note:"쿠팡, G마켓, 11번가, 롯데온 등에서 다른 곳보다 싸거나 가격이 내린 것만 골랐습니다."},
   {key:"picks",    en:"COUPANG BEST", label:"🏆 쿠팡 베스트", note:"쿠팡에서 잘 팔리는 식품 중 별점 4.5 이상만 골랐습니다."},
   {key:"tossbest", en:"TOSS BEST", label:"🔥 토스 베스트", note:"과일은 직접 테스트해 보니 가격이 저렴해도 품질이 안 좋아서 싹 뺐습니다."},
   {key:"singrun",  en:"SINGRUN BEST", label:"🌿 싱그런 베스트", note:"이 사이트 운영자가 직접 운영하는 쇼핑몰 싱그런의 즙입니다. 전 상품 무료배송(제주·도서산간은 추가 배송비)."},
@@ -251,6 +253,18 @@ function renderShared(list){
   box.append(el("p",null, "공유받은 특가는 끝났습니다. 지금 살 만한 상품을 보여 드립니다."));
   if (d){ list.append(heroCard(d, "SHARED DEAL", "공유받은 특가")); return; }
   list.append(box);
+}
+// 쇼핑몰이 적혀 있지 않은 상품은 쿠팡이다. 내 제휴 링크가 아닌 쇼핑몰은 일반 링크로 연다
+const shopOf = it => it.shop || "쿠팡";
+const relOf = it => it.shop && it.shop !== "토스" ? "noopener" : "noopener sponsored";
+const vsPct = it => it.vs > it.price ? Math.floor((it.vs-it.price)/it.vs*100) : 0;
+// 와우회원가, 다른 곳과의 가격 비교, 배송·소비기한 조건을 가격 아래에 적는다
+function dealInfo(it){
+  const out = [];
+  if (it.wow) out.push(el("div","wow", "와우회원가" + (it.normal > it.price ? ` · 일반 ${won(it.normal)}` : "")));
+  if (vsPct(it) >= 10) out.push(el("div","vs", `다른 곳 최저 ${won(it.vs)}보다 ${vsPct(it)}% 저렴`));
+  [it.ship, it.until].filter(Boolean).forEach(t => out.push(el("div","cond",t)));
+  return out;
 }
 // 할인 전 가격과 할인율(숫자만). 5% 미만은 할인으로 내세우지 않는다
 function priceBox(price, was){
@@ -375,11 +389,11 @@ function starLine(it){
 function heroCard(it, eye, first, why, toss){
   const h = el("section","hero"), t = el("div"), u = safeUrl(it.url), img = safeUrl(it.img), pct = pctOf(it), h3 = el("h3",null,first);
   if (pct >= 5) h3.append(el("em",null,pct+"% 할인"));
-  const ey = el("div","eye",eye+" "); ey.append(...newBadge(it.url));
-  t.append(ey, h3, el("div","name",it.name)); if (why) t.append(el("div","why",why)); if (!toss) t.append(priceBox(it.price, it.was));
+  const ey = el("div","eye",eye+(it.shop ? " · "+it.shop : "")+" "); ey.append(...newBadge(it.url));
+  t.append(ey, h3, el("div","name",it.name)); if (why) t.append(el("div","why",why)); if (!toss) t.append(priceBox(it.price, it.was), ...dealInfo(it));
   const up = toss ? totalSize(it.name) : unitPrice(it.name, it.price); if (up) t.append(el("div","unit",up)); t.append(...(toss ? tossInfo(toss) : starLine(it)));
   const acts = el("div","acts");
-  if (u){ const l=el("a","buy",toss ? "앱에서 가격 보기" : "바로 구매하기"); l.href=u; l.target="_blank"; l.rel="noopener sponsored"; acts.append(l); }
+  if (u){ const l=el("a","buy",toss ? "앱에서 가격 보기" : "바로 구매하기"); l.href=u; l.target="_blank"; l.rel=relOf(it); acts.append(l); }
   if (it.id) acts.append(shareBtn(it)); t.append(acts); h.append(t);
   if (img){ const i=el("img","thumb"); i.src=img; i.alt=""; i.referrerPolicy="no-referrer"; i.onerror=()=>i.remove(); h.append(i); }
   return h;
@@ -388,13 +402,13 @@ function pickCard(it, top, why){
   const a = el("div","card"), u = safeUrl(it.url), img = safeUrl(it.img);
   if (u) openable(a, u);
   if (img){ const i=el("img","thumb"); i.src=img; i.loading="lazy"; i.alt=""; i.referrerPolicy="no-referrer"; i.onerror=()=>i.remove(); a.append(i); }
-  const b = el("div","body"), meta = el("div","meta"); meta.append(el("span","store","쿠팡"), ...newBadge(it.url));
+  const b = el("div","body"), meta = el("div","meta"); meta.append(el("span","store",shopOf(it)), ...newBadge(it.url));
   if (top===true){ a.classList.add("best1"); meta.prepend(el("span","topb","👑 할인율 1등")); }
   // 하루 넘게 갱신되지 않은 가격은 보이지 않는다
   const at = it.at || (state.picks||{}).updated, price = it.price && Date.now()-new Date(at) < HOT_KEEP_MS ? it.price : null;
-  b.append(meta, el("div","title", it.name)); if (why || (price && it.note)) b.append(el("div","why",why || it.note)); if (price){ b.append(priceBox(price, it.was)); const up = unitPrice(it.name, price); if (up) b.append(el("div","unit",up)); b.append(...starLine(it)); }
+  b.append(meta, el("div","title", it.name)); if (why || (price && it.note)) b.append(el("div","why",why || it.note)); if (price){ b.append(priceBox(price, it.was), ...dealInfo(it)); const up = unitPrice(it.name, price); if (up) b.append(el("div","unit",up)); b.append(...starLine(it)); }
   const acts = el("div","acts");
-  if (u){ const l=el("a","buy", price ? "바로 구매하기" : "쿠팡에서 가격 보기"); l.href=u; l.target="_blank"; l.rel="noopener sponsored"; l.onclick=e=>e.stopPropagation(); acts.append(l); }
+  if (u){ const l=el("a","buy", price ? "바로 구매하기" : shopOf(it)+"에서 가격 보기"); l.href=u; l.target="_blank"; l.rel=relOf(it); l.onclick=e=>e.stopPropagation(); acts.append(l); }
   if (it.id) acts.append(shareBtn(it));
   b.append(acts);
   a.append(b); return a;
@@ -481,7 +495,8 @@ function render(){
     return;
   }
   // 실제로 내린 상품을 먼저, 할인율만 보고 채운 상품(sale)은 뒤에 보인다
-  const hot = hotItems().sort((a,b) => !!a.sale-!!b.sale || pctOf(b)-pctOf(a));
+  const power = it => Math.max(vsPct(it)*2, pctOf(it));   // 다른 곳과 비교한 차이를 취소선 할인율보다 크게 본다
+  const hot = hotItems().sort((a,b) => !!a.sale-!!b.sale || power(b)-power(a));
   hot.forEach((it,i) => list.append(i===0 && pctOf(it)>=20 && !sharedId ? heroCard(it, "TODAY'S BEST", "오늘의 특가") : pickCard(it)));
   if (!renderCoupangBest(list) && !hot.length && state.loaded) list.append(el("div","empty","지금은 특가를 확인하고 있습니다. 잠시 뒤 다시 들러 주세요."));
 }
@@ -525,7 +540,7 @@ if (COUNTER){
     document.addEventListener("visibilitychange", count); count();
   };
 }
-const SHOP_OF = {"link.coupang.com":"쿠팡", "influencers.coupang.com":"쿠팡 스토어", "toss.shopping":"토스", "singrun.kr":"싱그런", "open.kakao.com":"톡방"};
+const SHOP_OF = {"link.coupang.com":"쿠팡", "influencers.coupang.com":"쿠팡 스토어", "toss.shopping":"토스", "singrun.kr":"싱그런", "item.gmarket.co.kr":"G마켓", "itempage3.auction.co.kr":"옥션", "11st.co.kr":"11번가", "lotteon.com":"롯데온", "store.ohou.se":"오늘의집", "open.kakao.com":"톡방"};
 document.addEventListener("click", e => {
   if (!window.goatcounter || !window.goatcounter.count || e.target.closest("button")) return;
   const card = e.target.closest(".card,.hero"), link = e.target.closest("a[href]") || (card && card.matches(".card") && card.querySelector("a.buy"));
