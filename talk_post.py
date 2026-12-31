@@ -6,7 +6,7 @@ import re
 import sys
 from datetime import datetime
 
-from price_log import KST, day_of, key, load, named
+from price_log import KST, day_of, key, load
 
 SITE = "https://inves5025-create.github.io/hotdeal/talk/"
 
@@ -24,21 +24,20 @@ def power(it):
     return max(vs_pct(it) * 2, pct(it))
 
 
-def best_note(it, log):
-    logged, src = named(it)
-    rows = log.get(key(logged["name"]), {}).get(src, [])[-30:]
-    prices = [p for _, p in rows] + [it["price"]]
-    return f" ✅ 확인한 {len(rows)}일 중 가장 싼 가격" if len(rows) >= 3 and it["price"] == min(prices) < max(prices) else ""
-
-
 MOST, LEAST = 5, 3   # 글 하나에 넣는 상품 수
+MANY = 8   # 오늘 확인한 핫딜이 이만큼 있으면 "많이 올라왔네요"라고 쓴다
 
 
 def good(it):
     return pct(it) >= 10 or vs_pct(it) >= 10 or bool(it.get("note"))
 
 
-def post(hot, picks, log, now, evening=False):
+def short(it):
+    """톡방에 적을 짧은 이름. 상품에 short 가 없으면 이름에서 괄호와 쉼표만 뺀다"""
+    return it.get("short") or re.sub(r"\s+", " ", re.sub(r"\([^)]*\)|,", " ", it["name"])).strip()
+
+
+def post(hot, now, evening=False):
     today = now.astimezone(KST).date().isoformat()
     items = [dict(i) for i in hot.get("items", []) if day_of(i["at"]) == today]
     chosen, seen = [], set()
@@ -54,18 +53,15 @@ def post(hot, picks, log, now, evening=False):
     if len(chosen) < LEAST:   # 살 만한 특가가 적은 날에는 글을 만들지 않는다
         return None
     d = now.astimezone(KST)
-    out = [f"🌿 알짜 핫딜 {d.month}/{d.day}({'월화수목금토일'[d.weekday()]}){' 저녁' if evening else ''}", "방금 다시 확인했어요, 아직 살 수 있는 특가예요" if evening else "오늘 가격을 확인한 식품 특가예요", ""]
-    for n, it in enumerate(chosen, 1):
-        m = re.search(r"(\d+)\s*(개|캔|봉|팩|병|입)$", it["name"])
-        unit = f", 1{m[2]}당 {round(it['price'] / int(m[1])):,}원" if m and int(m[1]) > 1 else ""
-        why = f"다른 곳보다 {vs_pct(it)}% 저렴" if vs_pct(it) >= 10 else f"{pct(it)}% 할인" if pct(it) >= 10 else it["note"]
-        wow = f"와우회원가 {it['price']:,}원 / 일반 {it['normal']:,}원" if it.get("wow") else f"{it['price']:,}원"
-        more = [f"※ {t}" for t in (it.get("ship"), it.get("until")) if t]
-        out += [f"{n}. [{it.get('shop', '쿠팡')}] {it['name']}", f"{wow} ({why}{unit}){best_note(it, log)}", *more, ""]
-    return "\n".join(out + ["나머지 특가는 여기 모아 뒀어요", SITE, "", "※ 가격은 바뀌거나 품절될 수 있어요. 쿠팡·토스 링크로 구매하시면 운영자가 수수료를 받습니다."])
+    hello = "아까 못 보신 분들, 아직 살 수 있는 핫딜이에요" if evening else "오늘은 핫딜 좀 많이 올라왔네요" if len(items) >= MANY else "오늘 건진 핫딜이에요"
+    out = [f"🌿 알짜 핫딜 {d.month}/{d.day}({'월화수목금토일'[d.weekday()]}){' 저녁' if evening else ''}", hello, ""]
+    for it in chosen:   # 한 줄에 상품 하나: 짧은 이름과 가격만 적어 눈에 잘 보이게 한다
+        out.append(f"{short(it)} {it['price']}원{' (와우회원가)' if it.get('wow') else ''}")
+        out += [f"※ {it[k]}" for k in ("ship", "until") if it.get(k)]
+    return "\n".join(out + ["", "실시간핫딜은 금방 품절되거나 가격변동되니", "올려드렸을때 바로 확인해보세요~", "", SITE])
 
 
 if __name__ == "__main__":
-    text = post(load("coupang_hot.json"), load("coupang_picks.json"), load("price_log.json"), datetime.now(KST), sys.argv[1:] == ["저녁"])
+    text = post(load("coupang_hot.json"), datetime.now(KST), sys.argv[1:] == ["저녁"])
     print(text or "오늘 확인한 할인 상품이 없어 글을 만들지 않았습니다. (특가가 3개보다 적은 날도 만들지 않습니다)")
     sys.exit(not text)

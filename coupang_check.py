@@ -61,6 +61,8 @@ def problems(items, least, now=None, need_at=False, need_stars=False, need_deal=
             bad.append(f"{n}: 할인이 30%보다 작고, 다른 곳보다 10% 이상 싸다는 비교(vs)도 없습니다")
         if it.get("sale") and not (type(it.get("was")) is int and type(it.get("price")) is int and it["price"] <= it["was"] * 0.6):
             bad.append(f"{n}: 채움 상품(sale)은 할인이 40% 이상이어야 합니다")
+        if need_deal and not re.fullmatch(r"[^,()\n]{2,22}", str(it.get("short", ""))):
+            bad.append(f"{n}: 톡방 글에 쓸 짧은 이름 short 가 필요합니다. 쉼표와 괄호 없이 22자 이내로, 전체 개수로 끝냅니다 (예 \"풀무원 점보핫도그 8개\", \"토레타 제로 900ml 12개\")")
         if is_household(n):
             bad.append(f"{n}: 생활용품으로 보입니다")
         if it.get("url") in seen:
