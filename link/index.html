@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1c3327">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<title>싱그런 · 매일 특가 톡방</title>
+<meta name="description" content="영상에서 본 건강즙 바로 보기 &amp; 매일 식품 특가 오픈채팅방">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="싱그런 · 맛도리모음집">
+<meta property="og:title" content="싱그런 · 매일 특가 톡방">
+<meta property="og:description" content="영상에서 본 건강즙 바로 보기 &amp; 매일 식품 특가 오픈채팅방">
+<meta property="og:url" content="https://inves5025-create.github.io/hotdeal/link/">
+<meta property="og:image" content="https://inves5025-create.github.io/hotdeal/og.png?v=2">
+<link rel="canonical" href="https://inves5025-create.github.io/hotdeal/link/">
+<style>
+  :root{
+    --bg:#f5f2e9; --card:#fff; --ink:#2b332d; --sub:#6b6a60; --line:#e4decf; --beige:#efe8da;
+    --green:#1c3327; --head:#2b4a39; --pct:#b0503a; --good:#1a7f5c; --good-bg:#e3f0e8;
+    --kakao:#fee500; --kakao-ink:#191600;
+    --serif:"Noto Serif KR","Nanum Myeongjo",AppleMyungjo,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{color-scheme:light;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  :focus-visible{outline:2px solid var(--good);outline-offset:2px}
+  a{-webkit-tap-highlight-color:rgba(28,51,39,.08)}
+
+  .strip{background:var(--green);color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.01em;text-align:center;padding:calc(9px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 9px calc(12px + env(safe-area-inset-left))}
+
+  .page{max-width:480px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+  @media (min-width:560px){ .page{padding-left:20px;padding-right:20px} }
+
+  /* 상단 프로필 */
+  .hero{padding:30px 4px 22px;text-align:center}
+  .en{font:400 10px/1.4 Georgia,"Times New Roman",serif;letter-spacing:.26em;color:#6d7c64}
+  .hero h1{font:500 28px/1.25 var(--serif);color:var(--head);letter-spacing:-.035em;margin-top:5px}
+  .hero p{margin-top:9px;font-size:13.5px;line-height:1.5;color:var(--sub)}
+
+  /* 원클릭 링크 */
+  .cta{display:grid;gap:8px}
+  .kakao{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;padding:12px 14px;border-radius:16px;background:var(--kakao);color:var(--kakao-ink);font-size:17.5px;font-weight:800;letter-spacing:-.03em;text-decoration:none;box-shadow:0 3px 0 #e3cb00,0 10px 20px rgba(28,51,39,.10)}
+  .kakao .ico{font-size:19px;line-height:1}
+  .kakao:active{transform:translateY(2px);box-shadow:0 1px 0 #e3cb00}
+  .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .duo a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:52px;padding:8px 6px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--head);font-size:14.5px;font-weight:700;letter-spacing:-.035em;text-decoration:none;white-space:nowrap;box-shadow:0 1px 2px rgba(43,51,45,.04)}
+  .duo a span{font-size:15px;line-height:1}
+  .duo a.store{background:var(--head);border-color:var(--head);color:#fff}
+  .duo a:active{transform:translateY(1px)}
+
+  /* 싱그런 베스트 */
+  .best{margin-top:30px}
+  .sec-head{padding:0 2px 12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  .sec-head h2{font:500 21px/1.3 var(--serif);color:var(--head);letter-spacing:-.035em;margin-top:4px}
+  .sec-head p{font-size:12.5px;color:var(--sub);margin-top:6px}
+
+  .list{display:grid;gap:10px}
+  .item{display:flex;align-items:center;gap:12px;min-height:102px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:inherit;text-decoration:none;box-shadow:0 2px 8px rgba(43,51,45,.04)}
+  a.item:active{transform:scale(.985)}
+  .thumb{flex:none;width:78px;height:78px;border-radius:12px;object-fit:cover;background:#fff;border:1px solid var(--line)}
+  .info{flex:1;min-width:0}
+  .name{font-size:14.5px;font-weight:700;line-height:1.35;letter-spacing:-.025em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .prices{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:5px}
+  .pct{color:var(--pct);font-size:14px;font-weight:800;letter-spacing:-.02em}
+  .was{color:var(--sub);font-size:12.5px;text-decoration:line-through;text-decoration-thickness:1px}
+  .now{font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.2;margin-top:2px}
+  .now .won{font-size:13.5px;font-weight:700;margin-left:1px}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .opt{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--good-bg);color:var(--good);font-size:12px;font-weight:700;line-height:1.45}
+  .go{display:inline-flex;align-items:center;gap:3px;margin-left:auto;padding:4px 11px;border-radius:999px;background:var(--green);color:#fff;font-size:11.5px;font-weight:700;line-height:1.4;letter-spacing:-.01em;white-space:nowrap}
+  .noscript{margin-top:10px;font-size:12.5px;color:var(--sub);text-align:center}
+
+  /* 하단 */
+  .map-row{margin-top:24px;text-align:center}
+  .map{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:8px 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--head);font-size:13.5px;font-weight:600;text-decoration:none}
+  .map:active{background:#faf8f2}
+  footer{margin-top:24px;padding:16px 6px 0;border-top:1px solid var(--line);text-align:center;font-size:11.5px;color:var(--sub);line-height:1.75}
+
+  @media (max-width:350px){
+    .hero h1{font-size:25px}
+    .duo a{font-size:13px;letter-spacing:-.04em}
+    .kakao{font-size:16px}
+  }
+  @media (prefers-reduced-motion:reduce){ .kakao:active,.duo a:active,a.item:active{transform:none} }
+</style>
+</head>
+<body>
+<div class="strip">건강즙·특가 한곳에 모음</div>
+<main class="page">
+  <header class="hero">
+    <div class="en">SINGRUN · MASDORI</div>
+    <h1>싱그런 · 맛도리모음집</h1>
+    <p>영상에서 보신 즙 바로 보기 &amp; 매일 특가 톡방</p>
+  </header>
+
+  <section class="cta" aria-label="바로가기">
+    <a class="kakao" href="https://open.kakao.com/o/g2jSRIef" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">💬</span><span>매일 특가 톡방 입장하기</span></a>
+    <div class="duo">
+      <a href="../talk/"><span aria-hidden="true">🔥</span>오늘의 핫딜 보기</a>
+      <a class="store" href="https://singrun.kr" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span>싱그런 전체 몰</a>
+    </div>
+  </section>
+
+  <section class="best" aria-labelledby="best-title">
+    <div class="sec-head">
+      <div class="en">SINGRUN BEST</div>
+      <h2 id="best-title">싱그런 베스트 즙 모아보기</h2>
+      <p>싱그런에서 직접 판매하는 대표 건강즙이에요.</p>
+    </div>
+    <div id="list" class="list" aria-live="polite"></div>
+    <noscript><p class="noscript">상품 목록을 보려면 자바스크립트를 켜 주세요. 위 <b>🛒 싱그런 전체 몰</b>에서도 보실 수 있어요.</p></noscript>
+  </section>
+
+  <div class="map-row">
+    <a class="map" href="../map/">📍 광주 맛집 지도 보기</a>
+  </div>
+
+  <footer>
+    <p>싱그런 베스트는 운영자가 직접 판매하는 상품입니다.</p>
+    <p>가격과 재고는 판매 페이지 기준으로 달라질 수 있습니다.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  // singrun_best.json 을 못 불러와도 화면이 비지 않도록 2026-12-31 기준 목록을 내장한다
+  var FALLBACK = [{"name":"ABC 사과비트당근즙, 30포","price":28900,"was":35000,"url":"https://singrun.kr/product/detail.html?product_no=1278","img":"https://ecimg.cafe24img.com/pg1198b39262526098/inves502550/web/product/big/20261216/907911c2f94704dd66b7ac6cd68a37db.png","more":{"count":120,"price":79800}},{"name":"무안 자색양파즙 26년 햇양파, 100포","price":50000,"was":65000,"url":"https://singrun.kr/product/detail.html?product_no=1312","img":"https://ecimg.cafe24img.com/pg1198b39262526098/inves502550/web/product/big/20260929/75e2a238847e94071bb59bef381ec03e.png","more":{"count":200,"price":98000}},{"name":"보은 대추즙 110ml, 30포","price":32800,"was":40000,"url":"https://singrun.kr/product/detail.html?product_no=1352","img":"https://ecimg.cafe24img.com/pg1198b39262526098/inves502550/web/product/big/20261211/8934ba8d31b729cf347762885c15fc95.png","more":{"count":90,"price":79800}},{"name":"칡즙 120ml, 30포","price":35000,"was":40000,"url":"https://singrun.kr/product/detail.html?product_no=1409","img":"https://ecimg.cafe24img.com/pg1198b39262526098/inves502550/web/product/big/20261216/ef3834d1a03db12d4b6c8ae638f7a4f7.png","more":{"count":90,"price":79800}},{"name":"무안 양배추즙, 100포","price":45000,"was":50000,"url":"https://singrun.kr/product/detail.html?product_no=1313","img":"https://ecimg.cafe24img.com/pg1198b39262526098/inves502550/web/product/big/20261216/40a6e7dd2a94fb8f88f79827591b2a6c.png","more":{"count":200,"price":88000}},{"name":"국내산 착즙 포도즙, 60포","price":40000,"was":69000,"url":"https://singrun.kr/product/detail.html?product_no=384","img":"https://ecimg.cafe24img.com/pg1198b39262526098/inves502550/web/product/big/20250122/cd20d0ca22a10a485dc67edb788222dc.jpg"},{"name":"통으로 갈아만든 사과즙, 100포","price":45000,"was":106000,"url":"https://singrun.kr/product/detail.html?product_no=1304","img":"https://ecimg.cafe24img.com/pg1198b39262526098/inves502550/web/product/big/20261008/0970e2e8e4aad45dd29441b0f838056c.jpg"}];
+  var listEl = document.getElementById("list");
+
+  function safeUrl(u){
+    if (typeof u !== "string") return "";
+    u = u.trim();
+    return /^https?:\/\//i.test(u) ? u : "";
+  }
+  function won(n){
+    n = Number(n);
+    if (!isFinite(n) || n <= 0) return "";
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원";
+  }
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function card(it){
+    var url = safeUrl(it.url), src = safeUrl(it.img);
+    var a = el(url ? "a" : "div", "item");
+    if (url){ a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+
+    var img = el("img", "thumb");
+    img.alt = (it.name || "상품") + " 이미지";
+    img.width = 78; img.height = 78;
+    img.loading = "lazy"; img.decoding = "async";
+    img.referrerPolicy = "no-referrer";
+    if (src){
+      img.src = src;
+      img.addEventListener("error", function(){ img.style.visibility = "hidden"; });
+    } else {
+      img.style.visibility = "hidden";
+    }
+    a.appendChild(img);
+
+    var info = el("div", "info");
+    info.appendChild(el("div", "name", it.name || "상품"));
+
+    var price = Number(it.price) || 0, was = Number(it.was) || 0;
+    if (was > price && price > 0){
+      var pct = Math.floor((was - price) / was * 100);
+      var row = el("div", "prices");
+      if (pct > 0) row.appendChild(el("span", "pct", pct + "%"));
+      row.appendChild(el("s", "was", won(was)));
+      info.appendChild(row);
+    }
+    if (price > 0){
+      var now = el("div", "now", won(price).replace(/원$/, ""));
+      now.appendChild(el("span", "won", "원"));
+      info.appendChild(now);
+    }
+
+    var foot = el("div", "foot");
+    if (it.more && it.more.count && it.more.price){
+      foot.appendChild(el("span", "opt", it.more.count + "포 " + won(it.more.price)));
+    }
+    if (url) foot.appendChild(el("span", "go", "보러가기 →"));
+    if (foot.childNodes.length) info.appendChild(foot);
+
+    a.appendChild(info);
+    return a;
+  }
+
+  function render(items){
+    if (!items || !items.length) return false;
+    var frag = document.createDocumentFragment(), n = 0;
+    for (var i = 0; i < items.length; i++){
+      var it = items[i];
+      if (!it || !it.name) continue;
+      frag.appendChild(card(it)); n++;
+    }
+    if (!n) return false;
+    listEl.textContent = "";
+    listEl.appendChild(frag);
+    return true;
+  }
+
+  // 내장 목록으로 먼저 그리고, 최신 목록을 받아오면 바꿔 끼운다
+  render(FALLBACK);
+  fetch("../singrun_best.json?t=" + Date.now(), {cache: "no-store"})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(data){ if (data && Array.isArray(data.items)) render(data.items); })
+    .catch(function(){});
+})();
+</script>
+</body>
+</html>

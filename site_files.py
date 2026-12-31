@@ -68,6 +68,9 @@ def main():
     # 지도 페이지(맛집 지도)도 사이트에 함께 올린다
     if os.path.isdir("map"):
         shutil.copytree("map", f"{OUT}/map")
+    # 인스타 프로필용 링크 모음 페이지도 사이트에 함께 올린다
+    if os.path.isdir("link"):
+        shutil.copytree("link", f"{OUT}/link")
     # 구글·네이버 소유 확인 파일. 지우면 검색 등록이 풀린다
     for name in glob.glob("google*.html") + glob.glob("naver*.html"):
         shutil.copy(name, OUT)
