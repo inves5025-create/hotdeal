@@ -3,23 +3,23 @@
   "title": "진짜 검증된 광주 맛집 지도",
   "source": "스레드 @_j_choice · https://www.threads.com/@_j_choice/post/DhUO67KklKC",
   "collected_at": "2026-12-25 09:15 KST",
-  "updated_at": "2026-12-26 09:50 KST (신규 댓글 반영 3차)",
+  "updated_at": "2026-12-31 21:30 KST (신규 댓글 반영 4차 · 별미해장국 1곳 추가)",
   "stats": {
    "posts": "조회 33,939 (조회한 사람 27,262) · 좋아요 135 · 답글 262 · 리포스트 56 · 공유 53 · 프로필 방문 32 · 팔로우 9 (2026-12-26 09:20 KST)",
    "user_comments": 144,
    "unique_users": 120,
-   "total_places": 220,
+   "total_places": 221,
    "top36": 37,
-   "once": 183,
+   "once": 184,
    "by_count": {
     "5": 1,
     "4": 4,
     "3": 6,
     "2": 26,
-    "1": 183
+    "1": 184
    },
    "by_category": {
-    "국밥·곰탕·탕": 45,
+    "국밥·곰탕·탕": 46,
     "고기·구이": 35,
     "한식·백반": 48,
     "중식·면·분식": 37,
@@ -28,9 +28,9 @@
     "양식·피자": 15,
     "카페·기타": 8
    },
-   "coord_verified": 193,
+   "coord_verified": 194,
    "coord_unverified": 27,
-   "comment_checked_at": "2026-12-26 09:20 KST",
+   "comment_checked_at": "2026-12-31 21:24 KST",
    "breakdown": {
     "main_post": {
      "url": "https://www.threads.com/@_j_choice/post/DhUO67KklKC",
@@ -50,9 +50,9 @@
     "haejang_post": {
      "url": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn",
      "title": "광주 해장 국밥집 추천 (술 마실 예정… 해장 국밥집 추천 글)",
-     "posts": "조회 4,572 (조회한 사람 3,986) · 좋아요 9 · 답글 28 · 공유 2 · 프로필 방문 15 · 팔로우 0 (2026-12-26 09:30 KST)",
-     "user_comments": 16,
-     "unique_users": 16,
+     "posts": "조회 4,839 · 좋아요 9 · 표시 답글 43 (2026-12-31 21:24 KST)",
+     "user_comments": 19,
+     "unique_users": 19,
      "places_recommended": [
       "내고향국밥",
       "별미집",
@@ -64,12 +64,14 @@
       "아리영국밥",
       "해남식당",
       "김서방국밥",
-      "장어총각"
+      "장어총각",
+      "별미해장국"
      ],
      "new_places_added": [
       "오치애진곰탕",
       "시민국밥",
-      "아리영국밥"
+      "아리영국밥",
+      "별미해장국"
      ],
      "overlap_not_added": [
       "해남식당",
@@ -77,7 +79,16 @@
       "첨단돌솥감자탕",
       "도화정",
       "장어총각"
-     ]
+     ],
+     "new_after_1226": {
+      "user_comments": 1,
+      "users": [
+       "yy.89.m"
+      ],
+      "text": "별미해장국.... 안맵게 국물 리필",
+      "posted_at": "2026-12-26 12:07 KST",
+      "permalink": "https://www.threads.com/@yy.89.m/post/DhZWX6mHz1g"
+     }
     }
    }
   },
@@ -3527,6 +3538,22 @@
    "lng": 126.860808308178,
    "coord_source": "kakao",
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8F%99%EC%B2%9C%EB%8F%99%20%EC%95%84%EB%A6%AC%EC%98%81%EA%B5%AD%EB%B0%A5",
+   "verified_tier": "once",
+   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn"
+  },
+  {
+   "id": "r221",
+   "name": "별미해장국",
+   "count": 1,
+   "users": [],
+   "category": "국밥·곰탕·탕",
+   "area": "두암동",
+   "note": "뼈해장국·콩나물해장국·파박감자탕·닭볶음탕 · 주문 시 맵기 조절(안 맵게 가능) · 해장 국밥집 글 댓글 추천(@yy.89.m \"별미해장국.... 안맵게 국물 리필\") · 메인 글 집계와 별도",
+   "address": "전남광주통합특별시 북구 동문대로204번길 36 (두암동)",
+   "lat": 35.179796301237,
+   "lng": 126.932021814255,
+   "coord_source": "kakao",
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%91%90%EC%95%94%EB%8F%99%20%EB%B3%84%EB%AF%B8%ED%95%B4%EC%9E%A5%EA%B5%AD",
    "verified_tier": "once",
    "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn"
   }
