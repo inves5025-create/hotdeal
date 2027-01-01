@@ -1,136 +1,138 @@
 {
- "updated": "2026-12-31T09:47:50+09:00",
- "source": "쿠팡 인플루언서 판매율 상위 상품",
+ "updated": "2027-01-01T10:51:00+09:00",
+ "source": "쿠팡 인플루언서 식품의 인기 상품",
  "items": [
   {
-   "name": "안성탕면 125g, 5개",
-   "url": "https://link.coupang.com/a/jK1P2pys8a",
-   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/66263343501995-05c20a04-6773-4225-b5a3-9871bbeaeec1.jpg",
-   "price": 3500,
+   "name": "오뚜기 진라면 매운맛 120g, 5개",
+   "url": "https://link.coupang.com/a/jWJnk3UtH2",
+   "img": "https://t4a.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/146334482453870-551cb6db-4905-4c66-aa8e-474a69450a95.jpg",
+   "price": 3950,
+   "was": 3980,
    "stars": 5,
-   "reviews": "484,769"
+   "reviews": "597,751"
   },
   {
-   "name": "오뚜기 흰밥, 210g, 24개",
-   "url": "https://link.coupang.com/a/jP059LMzyn",
-   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1658657703213702-0284eccf-4b54-4ce2-86d1-242a49a524ba.jpg",
-   "price": 21810,
-   "was": 37920,
+   "name": "칠성사이다, 190ml, 30개",
+   "url": "https://link.coupang.com/a/jWJnzEh7lI",
+   "img": "https://thumbnail14.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/11/21/14/9/50e8e23d-65cc-4118-951c-036886ff5ca4.jpg",
+   "price": 12900,
    "stars": 5,
-   "reviews": "907,381"
+   "reviews": "374,823"
   },
   {
-   "name": "짜파게티 올리브 140g, 5개",
-   "url": "https://link.coupang.com/a/jGYQzpyW8O",
-   "img": "https://thumbnail3.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/825592908312-ac4fe7f0-9052-4f0c-9801-bc7369a5a778.png",
-   "price": 4980,
+   "name": "동원샘물 무라벨, 2L, 12개",
+   "url": "https://link.coupang.com/a/jWJnOUNccu",
+   "img": "https://thumbnail12.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/72118911526235-307e16d6-4196-4c54-8ea0-c9a9d10fe1ab.png",
+   "price": 6330,
+   "was": 9960,
    "stars": 5,
-   "reviews": "114,926"
+   "reviews": "349,974"
   },
   {
-   "name": "가시제거연구소 고등어밥상 오렌지라벨 4~5입 (냉동), 550g, 1개",
-   "url": "https://link.coupang.com/a/jK1NXXRFts",
-   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/rs_quotation_api/0xis45od/db3c6d2fe5a449d4ab2185a49a1fc41b.jpg",
-   "price": 17570,
-   "wow": true,
-   "normal": 18570,
+   "name": "카누 마일드 로스트 아메리카노 원두커피믹스, 900mg, 30개입, 1개",
+   "url": "https://link.coupang.com/a/jWJowVbysC",
+   "img": "https://t2c.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/7d09/63428238af5ce2e997d5e5267dd3f12b28917dcd6140a385855ad555f294.jpg",
+   "price": 7160,
    "stars": 5,
-   "reviews": "24,435"
+   "reviews": "307,585"
   },
   {
-   "name": "서울우유 더 진한 순수 플레인 요거트, 1.8L, 1개",
-   "url": "https://link.coupang.com/a/jGYPC4ChsO",
-   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/275657824626049-0d169748-1588-4c7e-a3d9-137b5a65d702.jpg",
-   "price": 6980,
+   "name": "사조참치 안심따개 살코기, 85g, 4개",
+   "url": "https://link.coupang.com/a/jWJohY5XKm",
+   "img": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/7050/516536c9e6794cff8f8937f2d83270d35e4679dedda7ff502488b1ac5c57.jpg",
+   "price": 6640,
+   "was": 8990,
    "stars": 5,
-   "reviews": "693,473"
+   "reviews": "245,233"
   },
   {
-   "name": "신라면 120g, 5개",
-   "url": "https://link.coupang.com/a/jP07D92pA4",
-   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/149204461106639-a3213849-725f-414d-ac77-c07255d08ed9.jpg",
-   "price": 4150,
+   "name": "삼양라면 120g, 10개",
+   "url": "https://link.coupang.com/a/jWJn3jNfps",
+   "img": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1058726740436568-157892c1-0772-487e-863c-37f1a117f1cd.png",
+   "price": 6160,
+   "was": 7360,
    "stars": 5,
-   "reviews": "1,059,365"
+   "reviews": "237,483"
   },
   {
-   "name": "육개장 사발면 86g, 6개",
-   "url": "https://link.coupang.com/a/jGYQNnXRM4",
-   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/51586520879333-fe463e3d-3f2a-4d39-909e-b68f8dd1ba75.jpg",
-   "price": 5780,
+   "name": "이롬 황성주 박사의 국산콩 두유 검은콩 고칼슘, 190ml, 16개",
+   "url": "https://link.coupang.com/a/jWJrtsf9hc",
+   "img": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/266767928166666-d019f58d-81ca-4f54-ab77-df09b5cd276e.png",
+   "price": 10400,
+   "was": 17900,
    "stars": 5,
-   "reviews": "595,715"
+   "reviews": "219,500"
   },
   {
-   "name": "만전김 두번구운 김밥용김 10p, 25g, 1개",
-   "url": "https://link.coupang.com/a/jGYQGlxrIi",
-   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/86024123322562-8900aad7-8b77-483a-887f-1e0a0ac76e9f.jpg",
-   "price": 2990,
-   "was": 4000,
+   "name": "첵스초코 오곡으로 만든 시리얼, 570g, 1개",
+   "url": "https://link.coupang.com/a/jWJrH1JI4q",
+   "img": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/37485321608886-38d437db-0a8b-4303-8924-2def29f3269e.jpg",
+   "price": 4740,
+   "was": 7980,
    "stars": 5,
-   "reviews": "32,786"
+   "reviews": "171,738"
   },
   {
-   "name": "탐사 샘물, 500ml, 40개",
-   "url": "https://link.coupang.com/a/jUZWtoRfYO",
-   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/99181674455001-8c55bb66-0342-4729-ba95-c3bbcef464ad.jpg",
-   "price": 7990,
-   "was": 12980,
+   "name": "광동옥수수수염차, 1.5L, 12개",
+   "url": "https://link.coupang.com/a/jWJsqkD4fY",
+   "img": "https://t1c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/22742401356790-6de14dcb-81af-4f66-af8b-012005c4c7ca.jpg",
+   "price": 15140,
+   "was": 21500,
    "stars": 5,
-   "reviews": "653,544"
+   "reviews": "171,903"
   },
   {
-   "name": "샘트리 촉촉한 맛병아리콩 오리지널, 20g, 20개",
-   "url": "https://link.coupang.com/a/jGYQUAzuzk",
-   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/vendor_inventory/0522/a8e55fbc364484c2dea16c216429a066ef72cae98c379104ee49723f6003.png",
-   "price": 9590,
-   "was": 18000,
+   "name": "불닭볶음면 140g, 5개",
+   "url": "https://link.coupang.com/a/jWJsbzbhwO",
+   "img": "https://thumbnail10.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/344801787593852-567aaca7-a965-4d97-adc9-4214051864f5.png",
+   "price": 5000,
+   "was": 5100,
    "stars": 5,
-   "reviews": "55,626"
+   "reviews": "166,599"
   },
   {
-   "name": "곰곰 2026년산 햅쌀 소중한 우리쌀 상등급, 10kg, 1개",
-   "url": "https://link.coupang.com/a/jK1OPTEnJs",
-   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/104668365196847-23c1fd12-c627-4504-a4a1-15642b9de4bb.jpg",
-   "price": 34990,
-   "was": 42800,
+   "name": "햇반 발아현미밥, 210g, 3개",
+   "url": "https://link.coupang.com/a/jWJtbNAKBM",
+   "img": "https://t4c.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/2025/07/18/15/4/c136a324-78f9-4cc7-8eec-f2a9173d99ae.png",
+   "price": 4750,
+   "was": 7500,
    "stars": 5,
-   "reviews": "666,969"
+   "reviews": "166,220"
   },
   {
-   "name": "코카콜라 오리지널, 190ml, 30개",
-   "url": "https://link.coupang.com/a/jGYQ1c1sEC",
-   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/89720961368927-a2bc7a57-cb63-4376-b222-56cce7c5c2fd.jpg",
-   "price": 15740,
-   "wow": true,
-   "normal": 15900,
-   "was": 21900,
+   "name": "청정원순창 양념듬뿍 쌈장, 500g, 1개",
+   "url": "https://link.coupang.com/a/jWJsInAO0i",
+   "img": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/460864786653613-2ca8b523-31fe-462a-98f6-66f32bd7cd84.jpg",
+   "price": 2850,
+   "was": 6160,
    "stars": 5,
-   "reviews": "378,182"
+   "reviews": "165,043"
   },
   {
-   "name": "펩시 콜라 제로슈가 라임향, 355ml, 24개",
-   "url": "https://link.coupang.com/a/jGYRAXnu32",
-   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/1833014874097978-8784ec72-4b1c-4437-9d50-81973f4f584c.jpg",
-   "price": 16750,
+   "name": "복음자리 딸기잼, 380g, 1개",
+   "url": "https://link.coupang.com/a/jWJrWTpgpU",
+   "img": "https://thumbnail9.coupangcdn.com/thumbnails/remote/212x212ex/image/product/image/vendoritem/2018/01/17/3000014813/6c9d29b8-23b5-44aa-910a-e26c11ca1da4.jpg",
+   "price": 5490,
    "stars": 5,
-   "reviews": "94,733"
+   "reviews": "164,639"
   },
   {
-   "name": "조인 무항생제 백색대란, 30구, 1개",
-   "url": "https://link.coupang.com/a/jK1PLGRACi",
-   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/4045883079889-28548b8b-a8c9-419c-92a1-37bdcf7c64a4.jpg",
-   "price": 8690,
+   "name": "팔도 비락식혜, 238ml, 12개",
+   "url": "https://link.coupang.com/a/jWJsWVXDvo",
+   "img": "https://thumbnail11.coupangcdn.com/thumbnails/remote/212x212ex/image/1025_amir_coupang_oct_80k/f0a2/26f071c8a8af0b4900b66ebfe904b6054f2ca42bfef4d35cc813f90a4932.jpg",
+   "price": 7620,
+   "was": 17600,
    "stars": 5,
-   "reviews": "150,229"
+   "reviews": "160,953"
   },
   {
-   "name": "삼립 미니 꿀호떡, 400g, 1개",
-   "url": "https://link.coupang.com/a/jK1QiBf44i",
-   "img": "https://thumbnail2.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/60785227795172-ab866f82-4c48-43e5-9389-0e73d78b6d36.jpg",
-   "price": 4190,
+   "name": "담터 호두 아몬드 율무차, 18g, 30개입, 1개",
+   "url": "https://link.coupang.com/a/jWJtqrDxIa",
+   "img": "https://thumbnail8.coupangcdn.com/thumbnails/remote/212x212ex/image/retail/images/15592505216242-f20e4a6b-23f3-4f45-b576-bad48964bb2c.jpg",
+   "price": 8200,
+   "was": 12900,
    "stars": 5,
-   "reviews": "27,971"
+   "reviews": "155,715"
   }
  ]
 }
