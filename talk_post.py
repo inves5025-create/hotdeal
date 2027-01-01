@@ -58,7 +58,7 @@ def post(hot, now, evening=False):
     for it in chosen:   # 한 줄에 상품 하나: 짧은 이름과 가격만 적어 눈에 잘 보이게 한다
         out.append(f"{short(it)} {it['price']}원{' (와우회원가)' if it.get('wow') else ''}")
         out += [f"※ {it[k]}" for k in ("ship", "until") if it.get(k)]
-    return "\n".join(out + ["", "실시간핫딜은 금방 품절되거나 가격변동되니", "올려드렸을때 바로 확인해보세요~", "", SITE])
+    return "\n".join(out + ["", "실시간핫딜은 금방 품절되거나 가격변동되니", "올려드렸을때 바로 확인해보세요~", "", f"{SITE}?v={d:%m%d}"])   # 날짜를 붙여야 카카오톡이 그날의 새 그림을 보여 준다
 
 
 if __name__ == "__main__":
