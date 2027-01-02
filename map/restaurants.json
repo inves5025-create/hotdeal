@@ -3,12 +3,12 @@
   "title": "진짜 검증된 광주 맛집 지도",
   "source": "스레드 @_j_choice · https://www.threads.com/@_j_choice/post/DhUO67KklKC",
   "collected_at": "2026-12-25 09:15 KST",
-  "updated_at": "2027-01-02 11:30 KST (인스타그램 @_j_choice 직접 방문 글 병합 · 총 331곳 · 직접 방문 113곳)",
+  "updated_at": "2027-01-02 11:55 KST (미노라멘 추가 · 총 332곳 · 직접 방문 114곳)",
   "stats": {
    "posts": "조회 33,939 (조회한 사람 27,262) · 좋아요 135 · 답글 262 · 리포스트 56 · 공유 53 · 프로필 방문 32 · 팔로우 9 (2026-12-26 09:20 KST)",
    "user_comments": 144,
    "unique_users": 120,
-   "total_places": 331,
+   "total_places": 332,
    "top36": 37,
    "once": 184,
    "by_count": {
@@ -24,12 +24,12 @@
     "한식·백반": 59,
     "중식·면·분식": 50,
     "회·해산물": 17,
-    "일식": 28,
+    "일식": 29,
     "양식·피자": 19,
     "카페·기타": 46,
     "술집·이자카야": 11
    },
-   "coord_verified": 294,
+   "coord_verified": 295,
    "coord_unverified": 37,
    "comment_checked_at": "2026-12-31 21:24 KST",
    "breakdown": {
@@ -93,26 +93,26 @@
     }
    },
    "threads_places": 221,
-   "visited_places": 113,
-   "visited_videos": 107,
+   "visited_places": 114,
+   "visited_videos": 108,
    "visited_new": 98,
    "visited_existing_linked": 2,
    "visited_coord_unverified": 10,
    "visited_by_region": {
-    "광주": 53,
+    "광주": 54,
     "기타": 32,
     "전남": 28
    },
    "by_region": {
-    "광주": 269,
+    "광주": 270,
     "전남": 30,
     "기타": 32
    },
-   "visited_youtube_places": 100,
-   "visited_instagram_places": 111,
+   "visited_youtube_places": 101,
+   "visited_instagram_places": 112,
    "visited_instagram_only_places": 13,
-   "instagram_posts_linked": 119,
-   "instagram_new_places": 12,
+   "instagram_posts_linked": 120,
+   "instagram_new_places": 13,
    "instagram_promoted_existing": [
     "r218"
    ],
@@ -128,7 +128,8 @@
     "r328",
     "r329",
     "r330",
-    "r331"
+    "r331",
+    "r332"
    ]
   },
   "categories": [
@@ -143,7 +144,7 @@
    "술집·이자카야"
   ],
   "visited_source": "유튜브 맛도리모음집 (@matmozip · UCFFpV1P-7gIwnxtndoDjGaQ) 전체 공개 영상 254개 전수 조사 (2027-01-02)",
-  "instagram_source": "인스타그램 @_j_choice (https://www.instagram.com/_j_choice/) 게시물 535건 중 캡션 확보 323건 전수 스캔 (2027-01-02) · 직접 방문 글 118건 연결"
+  "instagram_source": "인스타그램 @_j_choice (https://www.instagram.com/_j_choice/) 게시물 535건 중 캡션 확보 323건 전수 스캔 (2027-01-02) · 직접 방문 글 119건 연결"
  },
  "restaurants": [
   {
@@ -8519,6 +8520,49 @@
      "date": "2022-12-24",
      "type": "post",
      "title": "십여년전 저희가족의 단골식당이였던 초유지가 갑자기 떠올라 오랜만에 방문하게 되었습니다. 근데 기대가 너무컸는지, 그 사이 제 "
+    }
+   ]
+  },
+  {
+   "id": "r332",
+   "name": "미노라멘",
+   "count": 0,
+   "users": [],
+   "category": "일식",
+   "area": "동명동",
+   "note": "동명동 라멘집 · 상호는 인스타 댓글 orai.pick '미노라멘 짱맛🔥' 힌트 기준(작성자·위치태그 미확인) · 11:30~21:00(브레이크 15~17시)",
+   "address": "광주광역시 동구 동계로10번길 14",
+   "lat": 35.152399,
+   "lng": 126.925696,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%AF%B8%EB%85%B8%EB%9D%BC%EB%A9%98",
+   "verified_tier": "visited",
+   "coord_source": "google",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/OWp0ougzBEU",
+   "video_title": "광주 동명동에서 라멘집은 여기!!!",
+   "video_date": "2026-08-31",
+   "video_id": "OWp0ougzBEU",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "OWp0ougzBEU",
+     "url": "https://www.youtube.com/shorts/OWp0ougzBEU",
+     "title": "광주 동명동에서 라멘집은 여기!!!",
+     "date": "2026-08-31",
+     "views": 1536
+    }
+   ],
+   "ig_url": "https://www.instagram.com/reel/DcuY14ssFQM/",
+   "ig_date": "2026-09-01",
+   "ig_title": "간만에 만난 인생 라멘집 요즘 동명동에 실망을 좀 많이했거든요? 여기는 존맛탱 음식 5분만에 나오고 국물 진하고 면 쫄깃하고 ",
+   "ig_count": 1,
+   "igs": [
+    {
+     "url": "https://www.instagram.com/reel/DcuY14ssFQM/",
+     "date": "2026-09-01",
+     "type": "reel",
+     "title": "간만에 만난 인생 라멘집 요즘 동명동에 실망을 좀 많이했거든요? 여기는 존맛탱 음식 5분만에 나오고 국물 진하고 면 쫄깃하고 "
     }
    ]
   }
