@@ -86,6 +86,9 @@
   /* 광주 맛집 지도 버튼 ([02]) */
   .map{display:flex;align-items:center;justify-content:center;gap:7px;min-height:58px;padding:12px 14px;border-radius:16px;background:var(--card);border:1.5px solid var(--head);color:var(--head);font-size:16.5px;font-weight:800;letter-spacing:-.03em;text-decoration:none;box-shadow:0 3px 0 #e4decf,0 10px 20px rgba(28,51,39,.06)}
   .map .ico{font-size:18px;line-height:1}
+  .map .txt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+  .map .main{line-height:1.3}
+  .map .visit{display:inline-block;padding:1px 7px;border-radius:6px;background:var(--good-bg);color:var(--good);font-size:12px;font-weight:700;line-height:1.5;letter-spacing:-.01em;white-space:nowrap}
   .map:active{transform:translateY(2px);box-shadow:0 1px 0 #e4decf}
 
   /* 하단 */
@@ -110,7 +113,7 @@
 
   <section class="cta" aria-label="바로가기">
     <a class="kakao" href="https://open.kakao.com/o/g2jSRIef" target="_blank" rel="noopener"><span class="num">[01]</span><span class="ico" aria-hidden="true">💬</span><span>매일 특가 톡방 입장하기</span></a>
-    <a class="map" href="../map/"><span class="num">[02]</span><span class="ico" aria-hidden="true">📍</span><span>광주 맛집 지도 (332곳)</span></a>
+    <a class="map" href="../map/"><span class="num">[02]</span><span class="ico" aria-hidden="true">📍</span><span class="txt"><span class="main">광주 맛집 지도 (332곳)</span><span class="visit">✓ 직접 방문 114곳</span></span></a>
     <div class="duo">
       <a href="../talk/"><span aria-hidden="true">🔥</span>오늘의 핫딜 보기</a>
       <a class="store" href="https://singrun.kr" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span>싱그런 전체 몰</a>
