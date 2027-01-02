@@ -104,8 +104,8 @@
     "전남": 26
    },
    "by_region": {
-    "광주": 252,
-    "전남": 38,
+    "광주": 262,
+    "전남": 28,
     "기타": 29
    }
   },
@@ -1876,7 +1876,7 @@
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%A4%91%EC%A0%95",
    "verified_tier": "once",
    "coord_source": "google",
-   "region": "전남"
+   "region": "광주"
   },
   {
    "id": "r103",
@@ -1988,7 +1988,7 @@
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%95%B4%EC%8B%A4%EB%8B%AC%EC%8B%A4",
    "verified_tier": "once",
    "coord_source": "google",
-   "region": "전남"
+   "region": "광주"
   },
   {
    "id": "r110",
@@ -2004,7 +2004,7 @@
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B1%84%EC%9B%80%EB%8A%98",
    "verified_tier": "once",
    "coord_source": "google",
-   "region": "전남"
+   "region": "광주"
   },
   {
    "id": "r111",
@@ -2068,7 +2068,7 @@
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%82%B0%EB%93%A4%EC%95%A0",
    "verified_tier": "once",
    "coord_source": "google",
-   "region": "전남"
+   "region": "광주"
   },
   {
    "id": "r115",
@@ -2118,7 +2118,7 @@
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%201011",
    "verified_tier": "once",
    "coord_source": "google",
-   "region": "전남"
+   "region": "광주"
   },
   {
    "id": "r118",
@@ -2214,7 +2214,7 @@
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%84%B8%EB%B3%B4%EB%84%A4",
    "verified_tier": "once",
    "coord_source": "google",
-   "region": "전남"
+   "region": "광주"
   },
   {
    "id": "r124",
@@ -2390,7 +2390,7 @@
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B5%AD%EA%B0%80%EB%8C%80%ED%91%9C%EC%A7%AC%EB%BD%95",
    "verified_tier": "once",
    "coord_source": "google",
-   "region": "전남"
+   "region": "광주"
   },
   {
    "id": "r135",
@@ -2550,7 +2550,7 @@
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%B6%95%EC%96%B4%EB%9E%91%EB%A9%94%EA%B8%B0%EB%9E%912%ED%98%B8%EC%A0%90",
    "verified_tier": "once",
    "coord_source": "google",
-   "region": "전남"
+   "region": "광주"
   },
   {
    "id": "r145",
@@ -2806,7 +2806,7 @@
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8B%A4%EB%8F%84%ED%95%B4%EB%AC%BC%EB%82%98%EB%9D%BC",
    "verified_tier": "once",
    "coord_source": "google",
-   "region": "전남"
+   "region": "광주"
   },
   {
    "id": "r161",
@@ -3588,7 +3588,7 @@
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%9C%A8%EB%9D%BD%EC%9D%98%EC%95%84%EC%B9%A8",
    "verified_tier": "once",
    "coord_source": "google",
-   "region": "전남"
+   "region": "광주"
   },
   {
    "id": "r208",
