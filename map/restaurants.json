@@ -3,12 +3,12 @@
   "title": "진짜 검증된 광주 맛집 지도",
   "source": "스레드 @_j_choice · https://www.threads.com/@_j_choice/post/DhUO67KklKC",
   "collected_at": "2026-12-25 09:15 KST",
-  "updated_at": "2026-12-31 21:30 KST (신규 댓글 반영 4차 · 별미해장국 1곳 추가)",
+  "updated_at": "2027-01-02 09:50 KST (유튜브 @matmozip 254개 영상 전수 조사 · 직접 방문 100곳 반영)",
   "stats": {
    "posts": "조회 33,939 (조회한 사람 27,262) · 좋아요 135 · 답글 262 · 리포스트 56 · 공유 53 · 프로필 방문 32 · 팔로우 9 (2026-12-26 09:20 KST)",
    "user_comments": 144,
    "unique_users": 120,
-   "total_places": 221,
+   "total_places": 319,
    "top36": 37,
    "once": 184,
    "by_count": {
@@ -19,17 +19,18 @@
     "1": 184
    },
    "by_category": {
-    "국밥·곰탕·탕": 46,
-    "고기·구이": 35,
-    "한식·백반": 48,
-    "중식·면·분식": 37,
-    "회·해산물": 10,
-    "일식": 22,
-    "양식·피자": 15,
-    "카페·기타": 8
+    "국밥·곰탕·탕": 50,
+    "고기·구이": 46,
+    "한식·백반": 59,
+    "중식·면·분식": 48,
+    "회·해산물": 17,
+    "일식": 27,
+    "양식·피자": 19,
+    "카페·기타": 44,
+    "술집·이자카야": 9
    },
-   "coord_verified": 194,
-   "coord_unverified": 27,
+   "coord_verified": 284,
+   "coord_unverified": 35,
    "comment_checked_at": "2026-12-31 21:24 KST",
    "breakdown": {
     "main_post": {
@@ -90,6 +91,22 @@
       "permalink": "https://www.threads.com/@yy.89.m/post/DhZWX6mHz1g"
      }
     }
+   },
+   "threads_places": 221,
+   "visited_places": 100,
+   "visited_videos": 107,
+   "visited_new": 98,
+   "visited_existing_linked": 2,
+   "visited_coord_unverified": 8,
+   "visited_by_region": {
+    "광주": 45,
+    "기타": 29,
+    "전남": 26
+   },
+   "by_region": {
+    "광주": 252,
+    "전남": 38,
+    "기타": 29
    }
   },
   "categories": [
@@ -100,8 +117,10 @@
    "회·해산물",
    "일식",
    "양식·피자",
-   "카페·기타"
-  ]
+   "카페·기타",
+   "술집·이자카야"
+  ],
+  "visited_source": "유튜브 맛도리모음집 (@matmozip · UCFFpV1P-7gIwnxtndoDjGaQ) 전체 공개 영상 254개 전수 조사 (2027-01-02)"
  },
  "restaurants": [
   {
@@ -123,7 +142,8 @@
    "lng": 126.84371,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B2%A8%EB%8B%A8%EA%B3%B5%EC%9B%90%EA%B5%AD%EB%B0%A5%20%EB%B3%B8%EC%A0%90",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r2",
@@ -143,7 +163,8 @@
    "lng": 126.83795,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B5%B4%EC%84%B8%EC%83%81%20%EC%8B%A0%EC%B0%BD%EC%A0%90",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r3",
@@ -163,7 +184,8 @@
    "lng": 126.849743,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%83%81%EB%AC%B4%20%EC%B1%84%EA%B0%80%EA%B3%B0%ED%83%95",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r4",
@@ -183,7 +205,8 @@
    "lng": 126.912115,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B6%A9%EC%9E%A5%EB%A1%9C%20%ED%95%B4%EB%82%A8%EC%8B%9D%EB%8B%B9",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r5",
@@ -202,7 +225,8 @@
    "lng": 126.878858,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%96%91%EC%82%B0%EB%8F%99%2025%EC%8B%9C%EC%B0%B8%EC%88%AF%EA%B5%AC%EC%9D%B4",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r6",
@@ -222,7 +246,8 @@
    "lng": 126.885927,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%99%94%EC%A0%95%EB%8F%99%20%EA%B9%80%EC%84%9C%EB%B0%A9%EA%B5%AD%EB%B0%A5",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r7",
@@ -241,7 +266,8 @@
    "lng": 126.79651,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%86%A1%EC%A0%95%20%EC%84%9C%EC%9A%B8%EA%B3%B1%EC%B0%BD",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r8",
@@ -259,7 +285,8 @@
    "lng": 126.920465,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%84%9D%EC%95%94%EB%8F%8C%EC%86%A5%EB%B0%A5",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r9",
@@ -278,7 +305,8 @@
    "lng": 126.797582,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%86%A1%EC%A0%95%EC%8B%9C%EC%9E%A5%20%EC%8B%9C%EC%9E%A5%EA%B5%AD%EB%B0%A5%EC%A7%91",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r10",
@@ -297,7 +325,8 @@
    "lng": 126.923116,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8F%99%EB%AA%85%EB%8F%99%20%EC%97%B4%EB%8F%84%EC%A7%80",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r11",
@@ -315,7 +344,8 @@
    "lng": 126.865671,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B3%A0%EC%95%BC%EA%B3%B0%ED%83%95%20%EC%B2%A8%EB%8B%A8%EC%8B%A0%EC%9A%A9%EC%A0%90",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r12",
@@ -333,7 +363,8 @@
    "lng": 126.913227,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9A%A9%EB%B4%89%EB%8F%99%20%EA%B3%A8%EB%AA%A9%EB%8C%80%EC%9E%A5",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r13",
@@ -351,7 +382,8 @@
    "lng": 126.789156,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%82%A8%EA%B4%91%EB%86%8D%EC%9B%90%20%EC%98%A4%EB%A6%AC",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r14",
@@ -369,7 +401,8 @@
    "lng": 126.914792,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%85%B8%EB%A6%87%EB%85%B8%EB%A6%87%EC%8B%9D%EB%8B%B9",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r15",
@@ -387,7 +420,8 @@
    "lng": 126.882563,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%86%8D%EC%84%B1%ED%99%94%EB%A1%9C%20%EB%B3%B8%EC%A0%90",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r16",
@@ -405,7 +439,8 @@
    "lng": 126.885324,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%92%8D%EC%95%94%20%EB%8B%A4%EB%AF%B8%EC%A0%95",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r17",
@@ -423,7 +458,8 @@
    "lng": 126.794604,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8C%80%EC%96%91%EA%BC%AC%EB%A6%AC%EA%B3%B0%ED%83%95",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r18",
@@ -441,7 +477,8 @@
    "lng": 126.931852,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%A7%80%EC%9B%90%EB%8F%99%20%EB%A7%89%EB%8F%99%EC%9D%B4%ED%9A%8C%EA%B4%80",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r19",
@@ -459,7 +496,8 @@
    "lng": 126.922651,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%A7%90%EB%A6%AC%ED%99%94",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r20",
@@ -477,7 +515,8 @@
    "lng": 126.846372,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%A7%A4%EC%9B%94%EB%86%8D%EC%9B%90%20%EB%B3%B8%EC%A0%90",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r21",
@@ -495,7 +534,8 @@
    "lng": 126.92769,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%AC%B8%ED%9D%A5%EB%8F%99%20%EB%AC%B8%EC%82%B0%EA%B3%B0%ED%83%95",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r22",
@@ -513,7 +553,8 @@
    "lng": 126.918796,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B6%A9%EC%9E%A5%EB%A1%9C%20%EB%AF%BC%EC%86%8D%EC%B4%8C",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r23",
@@ -531,7 +572,8 @@
    "lng": 126.916417,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%B0%95%EC%88%9C%EC%9E%90%EB%85%B9%EB%91%90%EC%A7%91",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r24",
@@ -549,7 +591,8 @@
    "lng": 126.934346,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%91%90%EC%95%94%EB%8F%99%20%EB%B0%A4%EC%8B%A4%EB%A7%88%EC%9D%84",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r25",
@@ -566,7 +609,8 @@
    "lng": 126.91531,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B3%84%EB%A6%BC%EB%8F%99%20%EB%B6%81%EA%B2%BD",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r26",
@@ -584,7 +628,8 @@
    "lng": 126.925492,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%86%A1%EA%B2%BD%EC%86%A5%EB%B0%A5%20%EB%8F%99%EB%AA%85%EC%A0%90",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r27",
@@ -603,7 +648,8 @@
    "lng": 126.907232,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%A7%84%EC%9B%94%EB%8F%99%20%EC%8B%9C%EA%B3%A8%EC%A7%91%EC%B6%94%EC%96%B4%ED%83%95",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r28",
@@ -621,7 +667,8 @@
    "lng": 127.021934,
    "naver_url": "https://map.naver.com/p/search/%EB%8B%B4%EC%96%91%20%EC%9C%A0%EC%A7%84%EC%A0%95",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "전남"
   },
   {
    "id": "r29",
@@ -639,7 +686,8 @@
    "lng": 126.852789,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%83%81%EB%AC%B4%EC%A7%80%EA%B5%AC%20%EC%A2%85%EA%B0%80%EC%A7%91%20%EC%84%A4%EB%A0%81%ED%83%95",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r30",
@@ -657,7 +705,8 @@
    "lng": 126.905608,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%8B%A0%EC%95%88%EB%8F%99%20%EC%A7%84%EC%8B%9D%EB%8B%B9",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r31",
@@ -675,7 +724,8 @@
    "lng": 126.8381,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%8B%A0%EC%B0%BD%EB%8F%99%20%EC%B2%9C%EC%9E%90%EB%AC%B8",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r32",
@@ -693,7 +743,8 @@
    "lng": 126.914535,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%96%91%EB%A6%BC%EB%8F%99%20%EC%B9%B8%EC%84%B8%EC%9D%B4%EC%8A%A4%EC%8B%9C",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r33",
@@ -711,7 +762,8 @@
    "lng": 126.922192,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8F%99%EB%AA%85%EB%8F%99%20%EC%BA%90%EC%B9%98%EC%8A%A4%ED%94%BC%EC%9E%90",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r34",
@@ -729,7 +781,8 @@
    "lng": 126.898033,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%82%BC%EA%B0%81%EB%8F%99%20%ED%83%B1%EA%B3%A0%EC%95%84%EA%B5%AC%EC%B0%9C",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r35",
@@ -747,7 +800,8 @@
    "lng": 126.924279,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%86%A0%EB%B0%A9%EB%8B%AD%EB%A7%A4%EC%9A%B4%ED%83%95",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r36",
@@ -765,7 +819,8 @@
    "lng": 126.912761,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%96%89%EB%B3%B5%ED%95%9C%ED%98%BC%EB%81%BC%20%EC%A0%84%EB%8C%80%EB%B3%B8%EC%A0%90",
    "verified_tier": "top36",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r37",
@@ -780,7 +835,8 @@
    "lng": 126.884156,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9E%A5%EC%88%98%EB%82%98%EC%A3%BC%EA%B3%B0%ED%83%95",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r38",
@@ -795,7 +851,8 @@
    "lng": 126.871579,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B0%88%EB%8A%A5%EC%9D%B4%EA%B3%B0%EB%8A%A5%EC%9D%B4",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r39",
@@ -810,7 +867,8 @@
    "lng": 126.872343,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%82%98%EC%A3%BC%EA%B3%B0%ED%83%95%ED%95%98%EC%96%80%EC%A7%91",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r40",
@@ -825,7 +883,8 @@
    "lng": 126.86477,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%82%A8%EB%8F%84%EC%9D%B8%EB%82%98%EC%A3%BC%EA%B3%B0%ED%83%95",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r41",
@@ -840,7 +899,8 @@
    "lng": 126.91691,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%A7%84%EC%A7%84%EC%84%A4%EA%B3%B0%ED%83%95",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r42",
@@ -855,7 +915,8 @@
    "lng": 126.85972,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B2%A8%EB%8B%A8%EC%9B%90%EC%A1%B0%EB%82%98%EC%A3%BC%EA%B3%B0%ED%83%95",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r43",
@@ -870,7 +931,8 @@
    "lng": 126.93453,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%A7%84%EB%AF%B8%EB%82%98%EC%A3%BC%EA%B3%B0%ED%83%95",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r44",
@@ -885,7 +947,8 @@
    "lng": 126.867935,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%A7%88%EC%A4%91%EB%AC%BC%EC%B6%94%EC%96%B4%ED%83%95",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r45",
@@ -900,7 +963,8 @@
    "lng": 126.878573,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%82%A8%EC%9B%90%EC%B6%94%EC%96%B4%ED%83%95%20%EC%B6%94%EC%96%B4%EB%9D%BD",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r46",
@@ -915,7 +979,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%82%A8%EC%9B%90%EC%B6%94%EC%96%B4%ED%83%95",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r47",
@@ -930,7 +995,8 @@
    "lng": 126.807013,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%B3%84%EB%AF%B8%EC%B6%94%EC%96%B4%ED%83%95",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r48",
@@ -945,7 +1011,8 @@
    "lng": 126.839863,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9B%90%EC%A1%B0%EC%98%9B%EB%82%A0%ED%95%A0%EB%A7%A4%EA%B3%B0%ED%83%95",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r49",
@@ -960,7 +1027,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B0%80%EB%A7%88%EC%86%A5%ED%86%A0%EC%A2%85%EC%88%9C%EB%8C%80%EA%B5%AD",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r50",
@@ -975,7 +1043,8 @@
    "lng": 126.881654,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B8%88%ED%98%B8%EC%88%9C%EB%8C%80%EA%B5%AD%EB%B0%A5",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r51",
@@ -990,7 +1059,8 @@
    "lng": 126.846579,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%83%81%EB%AC%B4%EC%95%94%EB%BD%95%EC%88%9C%EB%8C%80%EA%B5%AD%EB%B0%A5",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r52",
@@ -1005,7 +1075,8 @@
    "lng": 126.804214,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%96%B4%EB%93%B1%EB%BC%88%ED%95%B4%EC%9E%A5%EA%B5%AD",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r53",
@@ -1020,7 +1091,8 @@
    "lng": 126.839041,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%88%99%EC%84%B1%EB%90%9C%EA%B0%90%EC%9E%90%ED%83%95",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r54",
@@ -1035,7 +1107,8 @@
    "lng": 126.845063,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B2%A8%EB%8B%A8%EB%8F%8C%EC%86%A5%EA%B0%90%EC%9E%90%ED%83%95",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r55",
@@ -1050,7 +1123,8 @@
    "lng": 126.897598,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%BC%88%ED%86%B5",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r56",
@@ -1065,7 +1139,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%A0%95%EC%9A%B0%EB%A6%BC%EA%B5%AD%EB%B0%A5",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r57",
@@ -1080,7 +1155,8 @@
    "lng": 126.932733,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%98%A4%EB%B3%B5%EC%8B%9D%EB%8B%B9",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r58",
@@ -1095,7 +1171,8 @@
    "lng": 126.864975,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%AA%85%ED%92%88%EA%B0%80%EB%A7%88%EC%86%A5%EC%86%8C%EB%A8%B8%EB%A6%AC%EA%B5%AD%EB%B0%A5",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r59",
@@ -1110,7 +1187,8 @@
    "lng": 126.926929,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%91%90%EC%95%94%EA%B3%A8",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r60",
@@ -1125,7 +1203,8 @@
    "lng": 126.846239,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B0%B8%EC%9D%BC%EB%8A%A5%EC%9D%B4",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r61",
@@ -1140,7 +1219,8 @@
    "lng": 126.870831,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%95%BD%EC%88%98%20%ED%95%9C%EB%B0%A9%20%EC%82%BC%EA%B3%84%ED%83%95",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r62",
@@ -1155,7 +1235,8 @@
    "lng": 126.864963,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%92%8D%EC%A7%84%EA%B0%88%EB%B9%84%ED%83%95",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r63",
@@ -1170,7 +1251,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%95%9C%EB%A7%88%EC%9D%8C%EB%B6%80%EB%8C%80%EC%B0%8C%EA%B0%9C",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r64",
@@ -1185,7 +1267,8 @@
    "lng": 126.908179,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%88%98%EB%A6%BC%EA%B0%88%EB%B9%84",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r65",
@@ -1200,7 +1283,8 @@
    "lng": 126.933141,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B5%AC%EC%88%98%EC%88%AF%EB%B6%88%EA%B0%88%EB%B9%84",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r66",
@@ -1215,7 +1299,8 @@
    "lng": 126.861762,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%8B%9C%EA%B3%A8%ED%86%B5%EB%8F%BC%EC%A7%80",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r67",
@@ -1230,7 +1315,8 @@
    "lng": 126.87399,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%88%AF%EB%B6%88%EC%97%90%EA%B5%AC%EC%9D%B4%EA%B5%AC%EC%9D%B4",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r68",
@@ -1245,7 +1331,8 @@
    "lng": 126.889117,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%98%A4%EB%8F%8C%EB%BC%88%EC%99%80%EB%A7%89%EC%B0%BD%EA%B3%A8",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r69",
@@ -1260,7 +1347,8 @@
    "lng": 126.836354,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B8%88%EC%88%98%EC%82%B0%ED%95%9C%EC%9A%B0",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r70",
@@ -1275,7 +1363,8 @@
    "lng": 126.702596,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%98%81%EC%9D%BC%EC%8B%9D%EC%9C%A1%EC%8B%9D%EB%8B%B9",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r71",
@@ -1290,7 +1379,8 @@
    "lng": 126.857968,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%95%9C%EC%9A%B0%EC%B4%8C",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r72",
@@ -1305,7 +1395,8 @@
    "lng": 126.839286,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%B0%B1%EB%85%84%EC%86%8C%EA%B0%88%EB%B9%84",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r73",
@@ -1320,7 +1411,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B0%95%EC%A7%84%EC%8B%9D%EC%9C%A1%EC%8B%9D%EB%8B%B9",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r74",
@@ -1335,7 +1427,8 @@
    "lng": 126.88227,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%88%AF%EB%8F%BC%EC%A7%80",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r75",
@@ -1350,7 +1443,8 @@
    "lng": 126.913545,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%99%94%EC%84%9D%EC%8B%9C%EB%8C%80",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r76",
@@ -1365,7 +1459,8 @@
    "lng": 126.846098,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%83%9C%EB%B0%B1%EA%B9%80%EC%B9%98%EC%82%BC%EA%B2%B9%EC%82%B4",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r77",
@@ -1380,7 +1475,8 @@
    "lng": 126.909084,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%B0%B1%EB%A1%9C%EA%B3%B1%EC%B0%BD",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r78",
@@ -1395,7 +1491,8 @@
    "lng": 126.916256,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8B%B4%EC%96%91%EC%B0%B8%EC%88%AF%EB%8F%BC%EC%A7%80%EA%B0%88%EB%B9%84%EB%96%A1%EA%B0%88%EB%B9%84",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r79",
@@ -1410,7 +1507,8 @@
    "lng": 126.898342,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9B%94%ED%95%98%EB%A6%AC",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r80",
@@ -1425,7 +1523,8 @@
    "lng": 126.869403,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%98%A4%EB%A6%AC%ED%95%9C%EB%A7%88%EB%8B%B9",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r81",
@@ -1440,7 +1539,8 @@
    "lng": 126.9211,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B8%88%ED%96%A5%EA%B0%88%EB%B9%84",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r82",
@@ -1455,7 +1555,8 @@
    "lng": 126.881948,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B4%91%EB%AA%85%EC%8B%9D%EB%8B%B9",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r83",
@@ -1470,7 +1571,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%82%BC%EB%8F%84%EC%98%81%EC%9D%BC%EC%8B%9D%EB%8B%B9",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r84",
@@ -1485,7 +1587,8 @@
    "lng": 126.84762,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%B3%B8%EC%95%A4%EC%9A%B0480",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r85",
@@ -1500,7 +1603,8 @@
    "lng": 126.903872,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B4%88%EA%B0%80%EC%99%95%EC%A1%B1%EB%B0%9C",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r86",
@@ -1515,7 +1619,8 @@
    "lng": 126.804095,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%AC%B8%EC%A7%80%ED%98%84%EC%AD%88%EA%BE%B8%EB%AF%B8",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r87",
@@ -1530,7 +1635,8 @@
    "lng": 126.853963,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9D%B4%ED%97%8C%ED%95%9C%EC%9A%B0",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r88",
@@ -1545,7 +1651,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B8%88%ED%98%B8%EC%86%A1%EC%A0%95%EB%96%A1%EA%B0%88%EB%B9%84",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r89",
@@ -1560,7 +1667,8 @@
    "lng": 126.934556,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%98%A4%EC%96%8F%EB%A6%AC%EB%8F%8C%EC%86%A5%EB%B0%A5",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r90",
@@ -1575,7 +1683,8 @@
    "lng": 126.912723,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%98%88%ED%96%A5%EC%8B%9D%EB%8B%B9",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r91",
@@ -1590,7 +1699,8 @@
    "lng": 126.917502,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9B%94%EA%B3%84%EC%88%98",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r92",
@@ -1605,7 +1715,8 @@
    "lng": 126.918552,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9E%A5%EB%8F%85%EB%8C%80",
    "verified_tier": "once",
-   "coord_source": "kakao"
+   "coord_source": "kakao",
+   "region": "광주"
   },
   {
    "id": "r93",
@@ -1620,7 +1731,8 @@
    "lng": 126.893519,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%98%B8%ED%98%B8%EC%86%A5%EB%B0%A5",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r94",
@@ -1635,7 +1747,8 @@
    "lng": 126.924215,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%82%B0%EC%88%98%EC%8C%88%EB%B0%A5",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r95",
@@ -1650,7 +1763,8 @@
    "lng": 126.864999,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%83%9C%EC%96%91%EC%9D%B4%EB%84%A4",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r96",
@@ -1665,7 +1779,8 @@
    "lng": 126.8803,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%84%9C%EC%84%9D%EB%93%A4%EB%B3%B4%EB%A6%AC%EB%B0%A5",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r97",
@@ -1680,7 +1795,8 @@
    "lng": 126.908597,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%AF%B8%EA%B0%80",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r98",
@@ -1695,7 +1811,8 @@
    "lng": 126.90031,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%B0%B1%EB%85%84%EC%98%A5",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r99",
@@ -1710,7 +1827,8 @@
    "lng": 126.924357,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%99%A9%ED%86%B3%EA%B8%B8%20%EC%9E%A5%EB%8F%99%EC%A0%90",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r100",
@@ -1725,7 +1843,8 @@
    "lng": 126.927165,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%84%A0%EC%B1%84",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r101",
@@ -1740,7 +1859,8 @@
    "lng": 126.924565,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%B3%84%EC%B1%84",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r102",
@@ -1755,7 +1875,8 @@
    "lng": 126.92712,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%A4%91%EC%A0%95",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "전남"
   },
   {
    "id": "r103",
@@ -1770,7 +1891,8 @@
    "lng": 126.893824,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%95%84%EA%B6%81%EC%9D%B4",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r104",
@@ -1785,7 +1907,8 @@
    "lng": 126.905972,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%95%B4%EC%86%A1",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r105",
@@ -1800,7 +1923,8 @@
    "lng": 126.915642,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9D%B8%EC%B4%8C",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r106",
@@ -1815,7 +1939,8 @@
    "lng": 126.917029,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%82%98%EB%88%94%EB%8F%84%ED%86%A0%EB%A6%AC",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r107",
@@ -1830,7 +1955,8 @@
    "lng": 126.849345,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20THE%EC%86%A5",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r108",
@@ -1845,7 +1971,8 @@
    "lng": 126.946617,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%88%98%EC%9E%90%ED%83%80",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r109",
@@ -1860,7 +1987,8 @@
    "lng": 126.875119,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%95%B4%EC%8B%A4%EB%8B%AC%EC%8B%A4",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "전남"
   },
   {
    "id": "r110",
@@ -1875,7 +2003,8 @@
    "lng": 126.902019,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B1%84%EC%9B%80%EB%8A%98",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "전남"
   },
   {
    "id": "r111",
@@ -1890,7 +2019,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%B3%84%EB%B9%9B%EC%8A%A4%ED%91%BC",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r112",
@@ -1905,7 +2035,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%88%98%EC%99%84%EC%BD%94%EB%8B%A4%EB%A6%AC%EC%B0%9C",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r113",
@@ -1920,7 +2051,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%93%A4%EC%95%A0",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r114",
@@ -1935,7 +2067,8 @@
    "lng": 126.915246,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%82%B0%EB%93%A4%EC%95%A0",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "전남"
   },
   {
    "id": "r115",
@@ -1950,7 +2083,8 @@
    "lng": 126.868504,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%84%A0%ED%9D%AC%EB%84%A4",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r116",
@@ -1967,7 +2101,8 @@
    "lng": 126.842494,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B2%A8%EB%8B%A8%EC%88%9C%EC%9A%B0%EB%A6%AC",
    "verified_tier": "top36",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r117",
@@ -1982,7 +2117,8 @@
    "lng": 126.909377,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%201011",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "전남"
   },
   {
    "id": "r118",
@@ -1997,7 +2133,8 @@
    "lng": 126.915278,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%95%9C%EC%98%A5%EC%8B%9D%EB%8B%B9",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r119",
@@ -2012,7 +2149,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%8D%BC%EB%95%80",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r120",
@@ -2027,7 +2165,8 @@
    "lng": 126.892146,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9B%90%EA%B8%B0%EC%98%A5",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r121",
@@ -2042,7 +2181,8 @@
    "lng": 126.844879,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%95%98%ED%95%B4%EA%B0%802",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r122",
@@ -2057,7 +2197,8 @@
    "lng": 126.922384,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%B2%94%EB%91%90%EC%A0%95",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r123",
@@ -2072,7 +2213,8 @@
    "lng": 126.921788,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%84%B8%EB%B3%B4%EB%84%A4",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "전남"
   },
   {
    "id": "r124",
@@ -2087,7 +2229,8 @@
    "lng": 126.808237,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B1%B4%EA%B0%95%EC%8B%9D%EB%8B%B9",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r125",
@@ -2102,7 +2245,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%82%A8%EB%8F%84%EC%A0%95",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r126",
@@ -2117,7 +2261,8 @@
    "lng": 126.879494,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%8B%AC%EA%B2%BD%ED%9D%AC",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r127",
@@ -2132,7 +2277,8 @@
    "lng": 126.879494,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%9D%BC%EB%9D%BC%EB%9E%9C%EB%93%9C",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r128",
@@ -2147,7 +2293,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%AF%B8%EC%A7%84",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r129",
@@ -2162,7 +2309,8 @@
    "lng": 126.902468,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%84%9C%ED%95%B4%EB%B0%B1%ED%95%A9",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r130",
@@ -2177,7 +2325,8 @@
    "lng": 126.857696,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B9%80%EA%B0%95%EC%8B%AC%20%EC%B9%BC%EA%B5%AD%EC%88%98",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r131",
@@ -2192,7 +2341,8 @@
    "lng": 126.836405,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%A7%84%EA%B3%A0%EA%B0%9C%EB%B0%98%EC%A0%90",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r132",
@@ -2207,7 +2357,8 @@
    "lng": 126.916931,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%95%99%EC%A7%AC%EB%BD%95",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r133",
@@ -2222,7 +2373,8 @@
    "lng": 126.847445,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%A7%AC%EB%BD%95%EC%A7%80%EC%A1%B4",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r134",
@@ -2237,7 +2389,8 @@
    "lng": 126.811345,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B5%AD%EA%B0%80%EB%8C%80%ED%91%9C%EC%A7%AC%EB%BD%95",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "전남"
   },
   {
    "id": "r135",
@@ -2252,7 +2405,8 @@
    "lng": 126.874142,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%8F%89%ED%99%94%EC%88%98%EC%A7%AC%EB%BD%95",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r136",
@@ -2267,7 +2421,8 @@
    "lng": 126.741918,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9E%84%EA%B3%A1%EB%B0%98%EC%A0%90",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r137",
@@ -2282,7 +2437,8 @@
    "lng": 126.926477,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%AF%B8%EB%AF%B8%EC%9B%90",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r138",
@@ -2297,7 +2453,8 @@
    "lng": 126.848237,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B7%A8%EB%AF%B8%EC%A0%95",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r139",
@@ -2312,7 +2469,8 @@
    "lng": 126.917793,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%95%84%EB%B9%84%EA%BC%AC",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r140",
@@ -2327,7 +2485,8 @@
    "lng": 126.889181,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%AA%A8%EB%B0%80%EB%A7%A8",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r141",
@@ -2342,7 +2501,8 @@
    "lng": 126.908817,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B9%80%EB%AA%85%ED%99%94%EC%84%9C%EB%A6%AC%ED%83%9C%EC%BD%A9%EA%B5%AD%EC%88%98",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r142",
@@ -2357,7 +2517,8 @@
    "lng": 126.877707,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B4%80%EC%82%B0%EC%B9%A1%EB%83%89%EB%A9%B4",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r143",
@@ -2372,7 +2533,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%82%AC%ED%8F%89%EB%8B%A4%EC%8A%AC%EA%B8%B0%EC%88%98%EC%A0%9C%EB%B9%84",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r144",
@@ -2387,7 +2549,8 @@
    "lng": 126.933791,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%B6%95%EC%96%B4%EB%9E%91%EB%A9%94%EA%B8%B0%EB%9E%912%ED%98%B8%EC%A0%90",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "전남"
   },
   {
    "id": "r145",
@@ -2402,7 +2565,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B2%BD%EC%95%A0%EC%A0%9C%EC%9C%A1",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r146",
@@ -2417,7 +2581,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9D%B4%EC%8B%AC%EA%B9%80%EB%B0%A5",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r147",
@@ -2432,7 +2597,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8C%80%EC%99%95%EA%B9%80%EB%B0%A5",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r148",
@@ -2447,7 +2613,8 @@
    "lng": 126.925279,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9D%B4%ED%98%84%EA%B9%80%EB%B0%A5",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r149",
@@ -2462,7 +2629,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%86%90%EC%88%98%EA%B9%80%EB%B0%A5",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r150",
@@ -2477,7 +2645,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%88%98%ED%98%84%EC%8B%9D%ED%83%81",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r151",
@@ -2492,7 +2661,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%97%BD%EB%96%A1",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r152",
@@ -2507,7 +2677,8 @@
    "lng": 126.914458,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B2%AD%EC%9A%B4%EB%AA%A8%EB%B0%80",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r153",
@@ -2522,7 +2693,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%82%B0%EC%88%98%EC%98%A5",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r154",
@@ -2537,7 +2709,8 @@
    "lng": 126.851048,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%98%A4%EB%9A%9C%EA%B8%B0%EC%98%81%EA%B4%91%EA%B5%AD%EC%88%98",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r155",
@@ -2552,7 +2725,8 @@
    "lng": 126.931011,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%98%95%EC%A0%9C%EB%B6%84%EC%8B%9D",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r156",
@@ -2567,7 +2741,8 @@
    "lng": 126.912315,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%8A%A4%ED%94%BC%EB%93%9C%EB%B0%98%EC%A0%90",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r157",
@@ -2582,7 +2757,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9E%90%EA%B8%88%EC%84%B1",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r158",
@@ -2597,7 +2773,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%82%B0%EC%8B%9C%EC%84%B1",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r159",
@@ -2612,7 +2789,8 @@
    "lng": 126.935225,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B0%80%EB%B3%B5",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r160",
@@ -2627,7 +2805,8 @@
    "lng": 126.846135,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8B%A4%EB%8F%84%ED%95%B4%EB%AC%BC%EB%82%98%EB%9D%BC",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "전남"
   },
   {
    "id": "r161",
@@ -2642,7 +2821,8 @@
    "lng": 126.839194,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8C%80%EA%B4%91%EC%8B%9D%EB%8B%B9",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r162",
@@ -2657,7 +2837,8 @@
    "lng": 126.920556,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8F%84%ED%99%94%EC%A0%95",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r163",
@@ -2672,7 +2853,8 @@
    "lng": 126.876567,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8F%8C%EB%A7%A4%EC%88%9C%EB%91%90%EB%B6%80",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r164",
@@ -2687,7 +2869,8 @@
    "lng": 126.879929,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9A%B0%EC%95%84%ED%95%9C%EA%B2%8C%EC%9E%A5",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r165",
@@ -2702,7 +2885,8 @@
    "lng": 126.847843,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%98%A4%EC%B9%B4%EC%B8%A0",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r166",
@@ -2717,7 +2901,8 @@
    "lng": 126.891282,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%A3%A8%ED%82%A4%EC%B4%88%EB%B0%A5",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r167",
@@ -2732,7 +2917,8 @@
    "lng": 126.85442,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%83%81%EB%AC%B4%EC%B4%88%EB%B0%A5",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r168",
@@ -2747,7 +2933,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20999%EB%8B%AC%EB%9F%AC",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r169",
@@ -2762,7 +2949,8 @@
    "lng": 126.922447,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%95%84%EB%9D%BC%ED%83%80",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r170",
@@ -2777,7 +2965,8 @@
    "lng": 126.92234,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9C%A1%EC%82%B0%EB%8F%84",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r171",
@@ -2792,7 +2981,8 @@
    "lng": 126.925375,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B9%B4%EC%97%90%EB%8F%88",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r172",
@@ -2801,13 +2991,29 @@
    "users": [],
    "category": "일식",
    "area": "",
-   "note": "",
+   "note": "직접 방문 영상: 모듬카츠·히레카츠(14,000원), 11:30~21:00",
    "address": "광주광역시 동구 동명동 75-31",
    "lat": 35.149497,
    "lng": 126.925148,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B5%AC%EB%AF%B8%EA%B5%AC%EB%AF%B8",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/cGiml88Ollo",
+   "video_title": "동명동에서 돈까스 제일 맛있게 먹은 집",
+   "video_date": "2026-12-25",
+   "video_id": "cGiml88Ollo",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "cGiml88Ollo",
+     "url": "https://www.youtube.com/shorts/cGiml88Ollo",
+     "title": "동명동에서 돈까스 제일 맛있게 먹은 집",
+     "date": "2026-12-25",
+     "views": 1301
+    }
+   ],
+   "region": "광주"
   },
   {
    "id": "r173",
@@ -2822,7 +3028,8 @@
    "lng": 126.923121,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%AA%A9%ED%95%98%EC%8B%9D%EB%8B%B9",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r174",
@@ -2837,7 +3044,8 @@
    "lng": 126.922292,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%82%98%EB%A6%AC%EB%93%A4",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r175",
@@ -2852,7 +3060,8 @@
    "lng": 126.918461,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%BF%A0%EB%A1%9C%EC%8B%9C%EB%A1%9C",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r176",
@@ -2867,7 +3076,8 @@
    "lng": 126.926377,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9E%AC%EC%A3%BC%EB%8B%B9",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r177",
@@ -2882,7 +3092,8 @@
    "lng": 126.924659,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%A0%80%EC%8A%A4%ED%8A%B8%ED%85%90%EB%8F%99",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r178",
@@ -2897,7 +3108,8 @@
    "lng": 126.925827,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B7%9C%EC%8A%88",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r179",
@@ -2912,7 +3124,8 @@
    "lng": 126.878926,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B9%B4%EC%B8%A0%EB%A1%9C",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r180",
@@ -2927,7 +3140,8 @@
    "lng": 126.911035,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B9%8C%EC%8A%A4%EA%B9%8C%EC%8A%A4%EB%8F%88%EA%B9%8C%EC%8A%A4",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r181",
@@ -2942,7 +3156,8 @@
    "lng": 126.918434,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%88%98%EC%B4%88%EB%B0%A5",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r182",
@@ -2957,7 +3172,8 @@
    "lng": 126.923414,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%86%8C%EC%BD%94%EC%95%84",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r183",
@@ -2972,7 +3188,8 @@
    "lng": 126.883833,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B0%80%EB%A9%94%EC%9D%BC%EC%8B%9D",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r184",
@@ -2987,7 +3204,8 @@
    "lng": 126.849283,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%BD%83%EB%8F%84%EB%8B%88",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r185",
@@ -3002,7 +3220,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%8E%98%EC%8A%A4%ED%83%80",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r186",
@@ -3017,7 +3236,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%B9%A8%EA%B0%84%ED%86%A0%EB%A7%88%ED%86%A0%ED%94%BC%EC%9E%90",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r187",
@@ -3032,7 +3252,8 @@
    "lng": null,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%94%BC%EC%9E%90%EC%8A%A4%EC%BF%A8",
    "verified_tier": "once",
-   "coord_source": null
+   "coord_source": null,
+   "region": "광주"
   },
   {
    "id": "r188",
@@ -3047,7 +3268,8 @@
    "lng": 126.831939,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%8F%BC",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r189",
@@ -3062,7 +3284,8 @@
    "lng": 126.85229,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%AC%B4%EB%91%90",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r190",
@@ -3077,7 +3300,8 @@
    "lng": 126.927269,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%8B%9C%EC%96%B4%EB%A7%81%EB%8F%99%EB%AA%85",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r191",
@@ -3092,7 +3316,8 @@
    "lng": 126.926477,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%A0%88%EB%B8%8C",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r192",
@@ -3107,7 +3332,8 @@
    "lng": 126.925924,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B4%88%EB%B0%94%EB%A9%94",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r193",
@@ -3122,7 +3348,8 @@
    "lng": 126.925594,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%B0%B1%EC%8B%9D",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r194",
@@ -3137,7 +3364,8 @@
    "lng": 126.926371,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8F%8C%EC%95%A0",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r195",
@@ -3152,7 +3380,8 @@
    "lng": 126.881436,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8B%A4%EB%AF%B9%EC%8A%A4%EB%93%9C%EC%9B%90",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r196",
@@ -3167,7 +3396,8 @@
    "lng": 126.922568,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%8E%98%EC%9D%B4%EC%A6%88",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r197",
@@ -3182,7 +3412,8 @@
    "lng": 126.914193,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%A7%88%EB%A6%AC%EC%98%A4%EC%89%90%ED%94%84",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r198",
@@ -3197,7 +3428,8 @@
    "lng": 126.924512,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%AF%B8%EB%A6%AC%EC%95%84%EB%93%9C",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r199",
@@ -3212,7 +3444,8 @@
    "lng": 126.913773,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%96%91%EC%9D%B8%EC%A0%9C%EA%B3%BC",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r200",
@@ -3227,7 +3460,8 @@
    "lng": 126.991825,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%82%AC%EC%99%80%EB%A1%9C%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "전남"
   },
   {
    "id": "r201",
@@ -3242,7 +3476,8 @@
    "lng": 126.917614,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B6%81%EC%A0%84%EC%A0%9C%EA%B3%BC",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r202",
@@ -3257,7 +3492,8 @@
    "lng": 126.927739,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%95%9C%EC%98%A5%EC%B9%B4%ED%8E%98%20%EC%A3%BC%EC%97%B0",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r203",
@@ -3272,7 +3508,8 @@
    "lng": 126.840436,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%83%81%EB%AC%B4%ED%8C%A5%EC%A3%BD",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r204",
@@ -3281,13 +3518,29 @@
    "users": [],
    "category": "카페·기타",
    "area": "마륵동",
-   "note": "",
+   "note": "직접 방문 영상: 상무지구 데이트 레스토랑, 테이블링 웨이팅",
    "address": "광주광역시 서구 마륵로 24",
    "lat": 35.142743,
    "lng": 126.83514,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%A7%A5%EB%AC%B8%EB%8F%99",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/PMWiD5I05nk",
+   "video_title": "광주 데이트 맛집분위기 좋은 레스토랑 맥문동",
+   "video_date": "2026-10-25",
+   "video_id": "PMWiD5I05nk",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "PMWiD5I05nk",
+     "url": "https://www.youtube.com/shorts/PMWiD5I05nk",
+     "title": "광주 데이트 맛집분위기 좋은 레스토랑 맥문동",
+     "date": "2026-10-25",
+     "views": 838
+    }
+   ],
+   "region": "광주"
   },
   {
    "id": "r205",
@@ -3302,7 +3555,8 @@
    "lng": 126.882149,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9B%90%EC%83%B7%ED%98%B8%ED%94%84",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r206",
@@ -3317,7 +3571,8 @@
    "lng": 126.869688,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B9%8C%EB%9C%A8%EB%A5%B4%EC%84%B8%EC%A2%85",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r207",
@@ -3332,7 +3587,8 @@
    "lng": 126.902722,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%9C%A8%EB%9D%BD%EC%9D%98%EC%95%84%EC%B9%A8",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "전남"
   },
   {
    "id": "r208",
@@ -3347,7 +3603,8 @@
    "lng": 126.9205897,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8F%99%EB%AA%85%EB%8F%99%20%ED%96%89%EB%B3%B5%EB%8B%B4",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r209",
@@ -3362,7 +3619,8 @@
    "lng": 126.886944,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%A7%A4%EC%9A%B4%EB%8F%BC%EC%A7%80%EB%93%B1%EA%B0%88%EB%B9%84%EC%B0%9C",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r210",
@@ -3377,7 +3635,8 @@
    "lng": 126.8918217,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%93%A4%EA%B9%A8%EB%A7%88%EC%9D%84%20%EC%B9%BC%EA%B5%AD%EC%88%98",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r211",
@@ -3392,7 +3651,8 @@
    "lng": 126.9217106,
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8F%99%EB%AA%85%EB%8F%99%20%EC%9C%A1%EC%9E%A5%EC%98%A5",
    "verified_tier": "once",
-   "coord_source": "google"
+   "coord_source": "google",
+   "region": "광주"
   },
   {
    "id": "r212",
@@ -3408,7 +3668,8 @@
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9A%B4%EC%95%94%EB%8F%99%20%EB%82%B4%EA%B3%A0%ED%96%A5%EA%B5%AD%EB%B0%A5",
    "verified_tier": "once",
    "coord_source": "google",
-   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn"
+   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn",
+   "region": "광주"
   },
   {
    "id": "r213",
@@ -3424,7 +3685,8 @@
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%83%81%EB%AC%B4%20%EB%B3%84%EB%AF%B8%EC%A7%91",
    "verified_tier": "once",
    "coord_source": "google",
-   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn"
+   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn",
+   "region": "광주"
   },
   {
    "id": "r214",
@@ -3440,7 +3702,8 @@
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%A3%BC%EC%9B%94%EB%8F%99%20%EB%8B%A4%ED%95%B4%EA%B5%AD%EB%B0%A5",
    "verified_tier": "once",
    "coord_source": "google",
-   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn"
+   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn",
+   "region": "광주"
   },
   {
    "id": "r215",
@@ -3457,7 +3720,8 @@
    "lng": 126.84530319838044,
    "coord_source": "kakao",
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B2%A8%EB%8B%A8%20%EB%B6%88%EA%B5%AC%EB%A9%8D",
-   "verified_tier": "once"
+   "verified_tier": "once",
+   "region": "광주"
   },
   {
    "id": "r216",
@@ -3474,7 +3738,8 @@
    "lng": 126.856297847342,
    "coord_source": "kakao",
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9A%B4%EC%B2%9C%EB%8F%99%20%EC%9E%A5%EC%96%B4%EC%B4%9D%EA%B0%81",
-   "verified_tier": "once"
+   "verified_tier": "once",
+   "region": "광주"
   },
   {
    "id": "r217",
@@ -3491,7 +3756,8 @@
    "lng": 126.885589659569,
    "coord_source": "kakao",
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%86%8D%EC%84%B1%EB%8F%99%20%EC%B2%AD%ED%95%B4%EC%8B%9D%EC%9C%A1%EC%8B%9D%EB%8B%B9",
-   "verified_tier": "once"
+   "verified_tier": "once",
+   "region": "광주"
   },
   {
    "id": "r218",
@@ -3507,7 +3773,8 @@
    "coord_source": "google",
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%98%A4%EC%B9%98%EB%8F%99%20%EC%95%A0%EC%A7%84%EA%B3%B0%ED%83%95",
    "verified_tier": "once",
-   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn"
+   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn",
+   "region": "광주"
   },
   {
    "id": "r219",
@@ -3523,7 +3790,8 @@
    "coord_source": "kakao",
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%86%A1%EC%A0%95%EB%8F%99%20%EC%8B%9C%EB%AF%BC%EA%B5%AD%EB%B0%A5",
    "verified_tier": "once",
-   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn"
+   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn",
+   "region": "광주"
   },
   {
    "id": "r220",
@@ -3539,7 +3807,8 @@
    "coord_source": "kakao",
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8F%99%EC%B2%9C%EB%8F%99%20%EC%95%84%EB%A6%AC%EC%98%81%EA%B5%AD%EB%B0%A5",
    "verified_tier": "once",
-   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn"
+   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn",
+   "region": "광주"
   },
   {
    "id": "r221",
@@ -3555,7 +3824,3095 @@
    "coord_source": "kakao",
    "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%91%90%EC%95%94%EB%8F%99%20%EB%B3%84%EB%AF%B8%ED%95%B4%EC%9E%A5%EA%B5%AD",
    "verified_tier": "once",
-   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn"
+   "source": "https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn",
+   "region": "광주"
+  },
+  {
+   "id": "r222",
+   "name": "융캉찌에",
+   "count": 0,
+   "users": [],
+   "category": "중식·면·분식",
+   "area": "부산 광안리",
+   "note": "부산 광안리 대만식 — 우육탕면 11,000원·탄탄면 10,000원",
+   "address": "부산 수영구 광안해변로277번길 10",
+   "lat": 35.156392,
+   "lng": 129.124225,
+   "naver_url": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EA%B4%91%EC%95%88%EB%A6%AC%20%EC%9C%B5%EC%BA%89%EC%B0%8C%EC%97%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/wit8hFt56JE",
+   "video_title": "부산 광안리에서 대만 비행기 값 아끼는 찐맛집",
+   "video_date": "2026-12-31",
+   "video_id": "wit8hFt56JE",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "wit8hFt56JE",
+     "url": "https://www.youtube.com/shorts/wit8hFt56JE",
+     "title": "부산 광안리에서 대만 비행기 값 아끼는 찐맛집",
+     "date": "2026-12-31",
+     "views": 1369
+    }
+   ]
+  },
+  {
+   "id": "r223",
+   "name": "대게수산 상무지구",
+   "count": 0,
+   "users": [],
+   "category": "회·해산물",
+   "area": "상무지구",
+   "note": "상무지구 대게·킹크랩 — 게딱지 볶음밥",
+   "address": "전남광주통합특별시 서구 상무대로695번길 1",
+   "lat": 35.142892,
+   "lng": 126.840302,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8C%80%EA%B2%8C%EC%88%98%EC%82%B0%20%EC%83%81%EB%AC%B4%EC%A7%80%EA%B5%AC",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/wYHYAoC6TxM",
+   "video_title": "살이 이렇게 꽉 찬 A급 킹크랩, 광주에서 가족 외식 갈 곳 정리 👇",
+   "video_date": "2026-12-30",
+   "video_id": "wYHYAoC6TxM",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "wYHYAoC6TxM",
+     "url": "https://www.youtube.com/shorts/wYHYAoC6TxM",
+     "title": "살이 이렇게 꽉 찬 A급 킹크랩, 광주에서 가족 외식 갈 곳 정리 👇",
+     "date": "2026-12-30",
+     "views": 1331
+    }
+   ]
+  },
+  {
+   "id": "r224",
+   "name": "타코초",
+   "count": 0,
+   "users": [],
+   "category": "술집·이자카야",
+   "area": "충장로",
+   "note": "충장로 요리주점 — 유린기·우삼겹탕면",
+   "address": "전남광주통합특별시 동구 충장로 85-7",
+   "lat": 35.148401,
+   "lng": 126.916776,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%83%80%EC%BD%94%EC%B4%88",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/NwcF5QCJGU4",
+   "video_title": "충장로 술집 어디 갈지 고민될 때, 여기 저장해 두면 끝이에요 👇",
+   "video_date": "2026-12-30",
+   "video_id": "NwcF5QCJGU4",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "NwcF5QCJGU4",
+     "url": "https://www.youtube.com/shorts/NwcF5QCJGU4",
+     "title": "충장로 술집 어디 갈지 고민될 때, 여기 저장해 두면 끝이에요 👇",
+     "date": "2026-12-30",
+     "views": 1398
+    }
+   ]
+  },
+  {
+   "id": "r225",
+   "name": "피아크 카페엔베이커리",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "부산 영도",
+   "note": "부산 영도 오션뷰 카페&베이커리 — 베이커리 80여 종",
+   "address": "부산 영도구 해양로195번길 180",
+   "lat": 35.086373,
+   "lng": 129.076756,
+   "naver_url": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EC%98%81%EB%8F%84%20%ED%94%BC%EC%95%84%ED%81%AC%20%EC%B9%B4%ED%8E%98%EC%97%94%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/j_hZlbWLFlU",
+   "video_title": "부산 여행 갈 때 무조건 들러야 하는 영도 초대형 오션뷰 카페",
+   "video_date": "2026-12-30",
+   "video_id": "j_hZlbWLFlU",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "j_hZlbWLFlU",
+     "url": "https://www.youtube.com/shorts/j_hZlbWLFlU",
+     "title": "부산 여행 갈 때 무조건 들러야 하는 영도 초대형 오션뷰 카페",
+     "date": "2026-12-30",
+     "views": 326
+    }
+   ]
+  },
+  {
+   "id": "r226",
+   "name": "오아스커피",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "전남 영광 백수",
+   "note": "영광 백수해안도로 절벽 오션뷰 카페 — 지도에 'OAS. coffee' 상호 미등록, 영상 설명 주소(해안로 737) 좌표",
+   "address": "전남광주통합특별시 영광군 백수읍 해안로 737",
+   "lat": null,
+   "lng": null,
+   "naver_url": "https://map.naver.com/p/search/%EC%A0%84%EB%82%A8%20%EC%98%81%EA%B4%91%20%EB%B0%B1%EC%88%98%20%EC%98%A4%EC%95%84%EC%8A%A4%EC%BB%A4%ED%94%BC",
+   "verified_tier": "visited",
+   "coord_source": null,
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/z0fRIzZO-tc",
+   "video_title": "제주도 갈 필요 없는 광주 1시간 거리 절벽 오션뷰 카페, 노을 꿀팁",
+   "video_date": "2026-12-28",
+   "video_id": "z0fRIzZO-tc",
+   "video_count": 2,
+   "videos": [
+    {
+     "id": "z0fRIzZO-tc",
+     "url": "https://www.youtube.com/shorts/z0fRIzZO-tc",
+     "title": "제주도 갈 필요 없는 광주 1시간 거리 절벽 오션뷰 카페, 노을 꿀팁",
+     "date": "2026-12-28",
+     "views": 1583
+    },
+    {
+     "id": "Zc2Tykf-YkM",
+     "url": "https://www.youtube.com/shorts/Zc2Tykf-YkM",
+     "title": "영광 신상 오션뷰 카페 🌊광주 근교에서 바람 쐬러 떠난 영광,백수해안도로 드라이브하다 발견한 곳이에요.",
+     "date": "2026-12-24",
+     "views": 1326
+    }
+   ]
+  },
+  {
+   "id": "r227",
+   "name": "수완솥밥감자탕 수완본점",
+   "count": 0,
+   "users": [],
+   "category": "국밥·곰탕·탕",
+   "area": "수완지구",
+   "note": "수완지구 뼈해장국 12,000원 + 솥밥",
+   "address": "전남광주통합특별시 광산구 수등로94번길 52",
+   "lat": 35.18108,
+   "lng": 126.818696,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%88%98%EC%99%84%EC%86%A5%EB%B0%A5%EA%B0%90%EC%9E%90%ED%83%95%20%EC%88%98%EC%99%84%EB%B3%B8%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/5eCEueGzYWk",
+   "video_title": "요즘 점심 한 끼도 만 원 훌쩍 넘는데, 이 구성이면 진짜 혜자 아닌가요? 12,000원 뼈해장국에 ’갓 지은 솥밥‘이 기본으로 나옵니다",
+   "video_date": "2026-12-28",
+   "video_id": "5eCEueGzYWk",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "5eCEueGzYWk",
+     "url": "https://www.youtube.com/shorts/5eCEueGzYWk",
+     "title": "요즘 점심 한 끼도 만 원 훌쩍 넘는데, 이 구성이면 진짜 혜자 아닌가요? 12,000원 뼈해장국에 ’갓 지은 솥밥‘이 기본으로 나옵니다",
+     "date": "2026-12-28",
+     "views": 1222
+    }
+   ]
+  },
+  {
+   "id": "r228",
+   "name": "빨간떡볶이",
+   "count": 0,
+   "users": [],
+   "category": "중식·면·분식",
+   "area": "부산 해운대",
+   "note": "해운대 분식 — 떡볶이 4,000원·오뎅 1,000원, 수·일 휴무",
+   "address": "부산 해운대구 우동1로20번길 74",
+   "lat": 35.165532,
+   "lng": 129.160506,
+   "naver_url": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%20%EB%B9%A8%EA%B0%84%EB%96%A1%EB%B3%B6%EC%9D%B4",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/l-7crGJR5Qs",
+   "video_title": "빨간떡볶이인데 매운맛 전혀 없이 말랑달달한 떡볶이",
+   "video_date": "2026-12-23",
+   "video_id": "l-7crGJR5Qs",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "l-7crGJR5Qs",
+     "url": "https://www.youtube.com/shorts/l-7crGJR5Qs",
+     "title": "빨간떡볶이인데 매운맛 전혀 없이 말랑달달한 떡볶이",
+     "date": "2026-12-23",
+     "views": 1227
+    }
+   ]
+  },
+  {
+   "id": "r229",
+   "name": "길사시미전문점",
+   "count": 0,
+   "users": [],
+   "category": "회·해산물",
+   "area": "부산 해운대",
+   "note": "해운대 사시미·초밥 전문",
+   "address": "부산 해운대구 해운대로 744-17",
+   "lat": 35.166036,
+   "lng": 129.170814,
+   "naver_url": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%20%EA%B8%B8%EC%82%AC%EC%8B%9C%EB%AF%B8%EC%A0%84%EB%AC%B8%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/BSdC69CUmSg",
+   "video_title": "배달 퀄리티가 웬만한 횟집 뺨치는 해운대 사시미 전문점",
+   "video_date": "2026-12-22",
+   "video_id": "BSdC69CUmSg",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "BSdC69CUmSg",
+     "url": "https://www.youtube.com/shorts/BSdC69CUmSg",
+     "title": "배달 퀄리티가 웬만한 횟집 뺨치는 해운대 사시미 전문점",
+     "date": "2026-12-22",
+     "views": 1281
+    }
+   ]
+  },
+  {
+   "id": "r230",
+   "name": "흑송 우동소바 송정본점",
+   "count": 0,
+   "users": [],
+   "category": "일식",
+   "area": "부산 송정",
+   "note": "부산 송정 우동소바 — 10:00~19:30, 월 휴무",
+   "address": "부산 해운대구 송정광어골로 73",
+   "lat": 35.175011,
+   "lng": 129.196513,
+   "naver_url": "https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EC%86%A1%EC%A0%95%20%ED%9D%91%EC%86%A1%20%EC%9A%B0%EB%8F%99%EC%86%8C%EB%B0%94%20%EC%86%A1%EC%A0%95%EB%B3%B8%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/KPstmjPeL6w",
+   "video_title": "부산 송정 바닷가 쪽 가면 한 번쯤 들르게 되는 곳, 흑송이에요. 우동 한그릇!",
+   "video_date": "2026-12-19",
+   "video_id": "KPstmjPeL6w",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "KPstmjPeL6w",
+     "url": "https://www.youtube.com/shorts/KPstmjPeL6w",
+     "title": "부산 송정 바닷가 쪽 가면 한 번쯤 들르게 되는 곳, 흑송이에요. 우동 한그릇!",
+     "date": "2026-12-19",
+     "views": 1232
+    }
+   ]
+  },
+  {
+   "id": "r231",
+   "name": "전남친순대",
+   "count": 0,
+   "users": [],
+   "category": "중식·면·분식",
+   "area": "동명동",
+   "note": "동명동 순대·떡볶이·막걸리 — 지도상 '전남친순대 광주본점'은 북구 운용로로 표기되어 주소 불일치, 좌표 미확인",
+   "address": "",
+   "lat": null,
+   "lng": null,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%A0%84%EB%82%A8%EC%B9%9C%EC%88%9C%EB%8C%80",
+   "verified_tier": "visited",
+   "coord_source": null,
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/5zOsRVLDuGk",
+   "video_title": "광주 동명동 전남친순대에서 떡볶이에 막걸리 한잔 했어요.",
+   "video_date": "2026-12-16",
+   "video_id": "5zOsRVLDuGk",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "5zOsRVLDuGk",
+     "url": "https://www.youtube.com/shorts/5zOsRVLDuGk",
+     "title": "광주 동명동 전남친순대에서 떡볶이에 막걸리 한잔 했어요.",
+     "date": "2026-12-16",
+     "views": 1221
+    }
+   ]
+  },
+  {
+   "id": "r232",
+   "name": "아카이타코",
+   "count": 0,
+   "users": [],
+   "category": "중식·면·분식",
+   "area": "충장로",
+   "note": "충장로 타코야끼 8알 7,000원 — 월 휴무",
+   "address": "전남광주통합특별시 동구 중앙로160번길 12-1",
+   "lat": 35.147503,
+   "lng": 126.914378,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%95%84%EC%B9%B4%EC%9D%B4%ED%83%80%EC%BD%94",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/Q3HlWYiDzmA",
+   "video_title": "충장로 가면 꼭 들르는 타코야끼집 아카이타코",
+   "video_date": "2026-12-14",
+   "video_id": "Q3HlWYiDzmA",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "Q3HlWYiDzmA",
+     "url": "https://www.youtube.com/shorts/Q3HlWYiDzmA",
+     "title": "충장로 가면 꼭 들르는 타코야끼집 아카이타코",
+     "date": "2026-12-14",
+     "views": 179
+    }
+   ]
+  },
+  {
+   "id": "r233",
+   "name": "신사와칼국수",
+   "count": 0,
+   "users": [],
+   "category": "중식·면·분식",
+   "area": "담양 대전면",
+   "note": "담양 대전면 칼국수 — 쌈돈까스도 유명",
+   "address": "전남광주통합특별시 담양군 대전면 대치5길 131",
+   "lat": 35.286824,
+   "lng": 126.881371,
+   "naver_url": "https://map.naver.com/p/search/%EB%8B%B4%EC%96%91%20%EB%8C%80%EC%A0%84%EB%A9%B4%20%EC%8B%A0%EC%82%AC%EC%99%80%EC%B9%BC%EA%B5%AD%EC%88%98",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/QIH02ZLzHxE",
+   "video_title": "담양에서 진짜 맛있게 먹은 칼국수집이에요 신사와칼국수 쌈돈까스도 유명하던데 담번엔 돈까스 먹으러 가려구요!",
+   "video_date": "2026-12-12",
+   "video_id": "QIH02ZLzHxE",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "QIH02ZLzHxE",
+     "url": "https://www.youtube.com/shorts/QIH02ZLzHxE",
+     "title": "담양에서 진짜 맛있게 먹은 칼국수집이에요 신사와칼국수 쌈돈까스도 유명하던데 담번엔 돈까스 먹으러 가려구요!",
+     "date": "2026-12-12",
+     "views": 1339
+    }
+   ]
+  },
+  {
+   "id": "r234",
+   "name": "주바시",
+   "count": 0,
+   "users": [],
+   "category": "술집·이자카야",
+   "area": "동명동",
+   "note": "동명동 전복파스타·사시미 술집 — 17:30~01:00",
+   "address": "전남광주통합특별시 동구 동계로10번길 8",
+   "lat": 35.15244,
+   "lng": 126.925,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%A3%BC%EB%B0%94%EC%8B%9C",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/02w3JDRUEOo",
+   "video_title": "제가 진짜 좋아하는 단골집이에요 같이 시킨 전복파스타는 비린 맛 없이 고소해서 꼭 같이 드셔야 해요.저장해 두고 동명동 갈 때 들러 보세요",
+   "video_date": "2026-12-10",
+   "video_id": "02w3JDRUEOo",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "02w3JDRUEOo",
+     "url": "https://www.youtube.com/shorts/02w3JDRUEOo",
+     "title": "제가 진짜 좋아하는 단골집이에요 같이 시킨 전복파스타는 비린 맛 없이 고소해서 꼭 같이 드셔야 해요.저장해 두고 동명동 갈 때 들러 보세요",
+     "date": "2026-12-10",
+     "views": 207
+    }
+   ]
+  },
+  {
+   "id": "r235",
+   "name": "플래티커피",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "담양 읍",
+   "note": "담양 휘낭시에·커피",
+   "address": "전남광주통합특별시 담양군 담양읍 담주3길 25-1",
+   "lat": 35.321878,
+   "lng": 126.980692,
+   "naver_url": "https://map.naver.com/p/search/%EB%8B%B4%EC%96%91%20%EC%9D%8D%20%ED%94%8C%EB%9E%98%ED%8B%B0%EC%BB%A4%ED%94%BC",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/ZbNFUx75wQ0",
+   "video_title": "담양 휘낭시에 맛집 플래티 커피 담양 오는이유!!!",
+   "video_date": "2026-12-05",
+   "video_id": "ZbNFUx75wQ0",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "ZbNFUx75wQ0",
+     "url": "https://www.youtube.com/shorts/ZbNFUx75wQ0",
+     "title": "담양 휘낭시에 맛집 플래티 커피 담양 오는이유!!!",
+     "date": "2026-12-05",
+     "views": 255
+    }
+   ]
+  },
+  {
+   "id": "r236",
+   "name": "김순옥댓잎찹쌀도너츠 본점",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "담양 읍",
+   "note": "담양 향교길 본점 기준(백동점·메타점 있음)",
+   "address": "전남광주통합특별시 담양군 담양읍 향교길 6-1",
+   "lat": 35.32478,
+   "lng": 126.985865,
+   "naver_url": "https://map.naver.com/p/search/%EB%8B%B4%EC%96%91%20%EC%9D%8D%20%EA%B9%80%EC%88%9C%EC%98%A5%EB%8C%93%EC%9E%8E%EC%B0%B9%EC%8C%80%EB%8F%84%EB%84%88%EC%B8%A0%20%EB%B3%B8%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/X_4TXSn1BpU",
+   "video_title": "담양 갈때마다 무조건 사먹는 도너츠 여기는 꼭 들려보세요 하루지나서 먹어도 맛남",
+   "video_date": "2026-12-02",
+   "video_id": "X_4TXSn1BpU",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "X_4TXSn1BpU",
+     "url": "https://www.youtube.com/shorts/X_4TXSn1BpU",
+     "title": "담양 갈때마다 무조건 사먹는 도너츠 여기는 꼭 들려보세요 하루지나서 먹어도 맛남",
+     "date": "2026-12-02",
+     "views": 1333
+    }
+   ]
+  },
+  {
+   "id": "r237",
+   "name": "무해",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "동명동",
+   "note": "동명동 카페 — 데이트 코스로 소개",
+   "address": "전남광주통합특별시 동구 동계로 6",
+   "lat": 35.152242,
+   "lng": 126.924364,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%AC%B4%ED%95%B4",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/jSNB8l70d7M",
+   "video_title": "데이트 하기 좋은 광주 동명동 카페 무해",
+   "video_date": "2026-11-25",
+   "video_id": "jSNB8l70d7M",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "jSNB8l70d7M",
+     "url": "https://www.youtube.com/shorts/jSNB8l70d7M",
+     "title": "데이트 하기 좋은 광주 동명동 카페 무해",
+     "date": "2026-11-25",
+     "views": 524
+    }
+   ]
+  },
+  {
+   "id": "r238",
+   "name": "두봉만두",
+   "count": 0,
+   "users": [],
+   "category": "중식·면·분식",
+   "area": "여수",
+   "note": "여수 만두집 — 지도에서 '두봉만두' 상호 미확인(구봉만두 등 유사명만 검색), 좌표 미확인",
+   "address": "",
+   "lat": null,
+   "lng": null,
+   "naver_url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EB%91%90%EB%B4%89%EB%A7%8C%EB%91%90",
+   "verified_tier": "visited",
+   "coord_source": null,
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/ztOVpjQW9nY",
+   "video_title": "여수갔으면 여기 만두는 한번 꼭 드셔보세요 줄서서 먹는 이유가 있네요 두봉만두 삼합만두",
+   "video_date": "2026-11-19",
+   "video_id": "ztOVpjQW9nY",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "ztOVpjQW9nY",
+     "url": "https://www.youtube.com/shorts/ztOVpjQW9nY",
+     "title": "여수갔으면 여기 만두는 한번 꼭 드셔보세요 줄서서 먹는 이유가 있네요 두봉만두 삼합만두",
+     "date": "2026-11-19",
+     "views": 797
+    }
+   ]
+  },
+  {
+   "id": "r239",
+   "name": "계곡산장",
+   "count": 0,
+   "users": [],
+   "category": "한식·백반",
+   "area": "하동 삼성궁",
+   "note": "하동 삼성궁 600m 계곡 산채 정식 — 30년 전통",
+   "address": "경남 하동군 청암면 청학로 2548",
+   "lat": 35.242097,
+   "lng": 127.708729,
+   "naver_url": "https://map.naver.com/p/search/%ED%95%98%EB%8F%99%20%EC%82%BC%EC%84%B1%EA%B6%81%20%EA%B3%84%EA%B3%A1%EC%82%B0%EC%9E%A5",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/vvUPDu7iC1A",
+   "video_title": "삼성궁 구경하고 그냥 지나치면 아쉬운 맛집 하동 삼성궁600m, 30년전통 계곡산장",
+   "video_date": "2026-11-18",
+   "video_id": "vvUPDu7iC1A",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "vvUPDu7iC1A",
+     "url": "https://www.youtube.com/shorts/vvUPDu7iC1A",
+     "title": "삼성궁 구경하고 그냥 지나치면 아쉬운 맛집 하동 삼성궁600m, 30년전통 계곡산장",
+     "date": "2026-11-18",
+     "views": 1180
+    }
+   ]
+  },
+  {
+   "id": "r240",
+   "name": "주주베오봉",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "순천 낙안읍성",
+   "note": "순천 낙안읍성 뷰 카페 — 전통차·브런치·디저트",
+   "address": "전남광주통합특별시 순천시 낙안면 읍성로 418",
+   "lat": 34.91071,
+   "lng": 127.341124,
+   "naver_url": "https://map.naver.com/p/search/%EC%88%9C%EC%B2%9C%20%EB%82%99%EC%95%88%EC%9D%8D%EC%84%B1%20%EC%A3%BC%EC%A3%BC%EB%B2%A0%EC%98%A4%EB%B4%89",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/Hmi_5XXnmCE",
+   "video_title": "순천 낙안읍성 뷰맛집 예쁜 카페 전통차부터 브런치 디저트까지 -주주베오봉-",
+   "video_date": "2026-11-17",
+   "video_id": "Hmi_5XXnmCE",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "Hmi_5XXnmCE",
+     "url": "https://www.youtube.com/shorts/Hmi_5XXnmCE",
+     "title": "순천 낙안읍성 뷰맛집 예쁜 카페 전통차부터 브런치 디저트까지 -주주베오봉-",
+     "date": "2026-11-17",
+     "views": 608
+    }
+   ]
+  },
+  {
+   "id": "r241",
+   "name": "백미옥 광주동천직영점",
+   "count": 0,
+   "users": [],
+   "category": "한식·백반",
+   "area": "동천동",
+   "note": "동천동 국밥·안주 — 유림로98번길 43",
+   "address": "전남광주통합특별시 서구 유림로98번길 43",
+   "lat": 35.17111,
+   "lng": 126.868717,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%B0%B1%EB%AF%B8%EC%98%A5%20%EA%B4%91%EC%A3%BC%EB%8F%99%EC%B2%9C%EC%A7%81%EC%98%81%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/13Y1PGCkKOQ",
+   "video_title": "소주를 부르는 맛이에요 동천동 백미옥",
+   "video_date": "2026-11-16",
+   "video_id": "13Y1PGCkKOQ",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "13Y1PGCkKOQ",
+     "url": "https://www.youtube.com/shorts/13Y1PGCkKOQ",
+     "title": "소주를 부르는 맛이에요 동천동 백미옥",
+     "date": "2026-11-16",
+     "views": 1194
+    }
+   ]
+  },
+  {
+   "id": "r242",
+   "name": "피타베이커스",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "여수",
+   "note": "여수 통제영5길 베이커리 — 여수샌드",
+   "address": "전남광주통합특별시 여수시 통제영5길 5",
+   "lat": 34.740574,
+   "lng": 127.735412,
+   "naver_url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%ED%94%BC%ED%83%80%EB%B2%A0%EC%9D%B4%EC%BB%A4%EC%8A%A4",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/VbUkyVQdWgs",
+   "video_title": "피타베이커스 여수샌드 여수 여행 빵지순례 필수코스",
+   "video_date": "2026-11-13",
+   "video_id": "VbUkyVQdWgs",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "VbUkyVQdWgs",
+     "url": "https://www.youtube.com/shorts/VbUkyVQdWgs",
+     "title": "피타베이커스 여수샌드 여수 여행 빵지순례 필수코스",
+     "date": "2026-11-13",
+     "views": 277
+    }
+   ]
+  },
+  {
+   "id": "r243",
+   "name": "닭장맥주 동천점",
+   "count": 0,
+   "users": [],
+   "category": "술집·이자카야",
+   "area": "동천동",
+   "note": "동천동 호프·치킨 — 하남대로 690",
+   "address": "전남광주통합특별시 서구 하남대로 690",
+   "lat": 35.171404,
+   "lng": 126.86821,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8B%AD%EC%9E%A5%EB%A7%A5%EC%A3%BC%20%EB%8F%99%EC%B2%9C%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/Y6PDiCs-J9k",
+   "video_title": "광주 동천동 안주맛집 맥주맛집 치킨맛집 분위기맛집 닭장맥주",
+   "video_date": "2026-11-12",
+   "video_id": "Y6PDiCs-J9k",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "Y6PDiCs-J9k",
+     "url": "https://www.youtube.com/shorts/Y6PDiCs-J9k",
+     "title": "광주 동천동 안주맛집 맥주맛집 치킨맛집 분위기맛집 닭장맥주",
+     "date": "2026-11-12",
+     "views": 445
+    }
+   ]
+  },
+  {
+   "id": "r244",
+   "name": "덕일감자국 본점",
+   "count": 0,
+   "users": [],
+   "category": "국밥·곰탕·탕",
+   "area": "여수 소라면",
+   "note": "여수 소라면 감자국 — 포장 주문 많은 로컬집",
+   "address": "전남광주통합특별시 여수시 소라면 죽림중앙로 46",
+   "lat": 34.764431,
+   "lng": 127.637648,
+   "naver_url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EC%86%8C%EB%9D%BC%EB%A9%B4%20%EB%8D%95%EC%9D%BC%EA%B0%90%EC%9E%90%EA%B5%AD%20%EB%B3%B8%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/HG8MOuUYf9U",
+   "video_title": "여수 로컬 찐맛집 덕일감자국 밥시간도 아니였는데 밥먹는 30분동안 포장주문만 10개 넘게 들어오네요 진짜맛있음",
+   "video_date": "2026-11-07",
+   "video_id": "HG8MOuUYf9U",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "HG8MOuUYf9U",
+     "url": "https://www.youtube.com/shorts/HG8MOuUYf9U",
+     "title": "여수 로컬 찐맛집 덕일감자국 밥시간도 아니였는데 밥먹는 30분동안 포장주문만 10개 넘게 들어오네요 진짜맛있음",
+     "date": "2026-11-07",
+     "views": 1286
+    }
+   ]
+  },
+  {
+   "id": "r245",
+   "name": "모이핀 스카이점",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "여수 돌산",
+   "note": "여수 돌산 오션뷰 대형카페 스카이점",
+   "address": "전남광주통합특별시 여수시 돌산읍 무술목길 59",
+   "lat": 34.689011,
+   "lng": 127.779191,
+   "naver_url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EB%8F%8C%EC%82%B0%20%EB%AA%A8%EC%9D%B4%ED%95%80%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/WgG_nWeq5dY",
+   "video_title": "뷰 하나로 여수 여행 코스에 넣을만한 곳",
+   "video_date": "2026-11-06",
+   "video_id": "WgG_nWeq5dY",
+   "video_count": 2,
+   "videos": [
+    {
+     "id": "WgG_nWeq5dY",
+     "url": "https://www.youtube.com/shorts/WgG_nWeq5dY",
+     "title": "뷰 하나로 여수 여행 코스에 넣을만한 곳",
+     "date": "2026-11-06",
+     "views": 9
+    },
+    {
+     "id": "LN7C49nNqOI",
+     "url": "https://www.youtube.com/shorts/LN7C49nNqOI",
+     "title": "여수여행 가면 꼭 들려야하는 대형카페 여수 모이핀 스카이점뷰맛집 커피맛집 빵맛집 분위기맛집 힐링카페입니다",
+     "date": "2026-10-31",
+     "views": 259
+    }
+   ]
+  },
+  {
+   "id": "r246",
+   "name": "하우머치아이러브유",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "동명동",
+   "note": "동명동 카페 하우머치 아이러브유",
+   "address": "전남광주통합특별시 동구 백서로 180-2",
+   "lat": 35.144152,
+   "lng": 126.924505,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%95%98%EC%9A%B0%EB%A8%B8%EC%B9%98%EC%95%84%EC%9D%B4%EB%9F%AC%EB%B8%8C%EC%9C%A0",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/LuIpEJBZL48",
+   "video_title": "동명동 조대근처 아늑한 분위기 카페 추천 하우머치 아이러브유",
+   "video_date": "2026-11-05",
+   "video_id": "LuIpEJBZL48",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "LuIpEJBZL48",
+     "url": "https://www.youtube.com/shorts/LuIpEJBZL48",
+     "title": "동명동 조대근처 아늑한 분위기 카페 추천 하우머치 아이러브유",
+     "date": "2026-11-05",
+     "views": 890
+    }
+   ]
+  },
+  {
+   "id": "r247",
+   "name": "코안",
+   "count": 0,
+   "users": [],
+   "category": "술집·이자카야",
+   "area": "동명동",
+   "note": "동명동 신상 룸 이자카야 — 지도에서 상호 미확인, 좌표 미확인",
+   "address": "",
+   "lat": null,
+   "lng": null,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%BD%94%EC%95%88",
+   "verified_tier": "visited",
+   "coord_source": null,
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/E5EuIEZ0MGU",
+   "video_title": "동명동 신상 룸 술집 이자카야 코안 사시미 파스타 모두 정말 맛있어 요저는 이런 분위기가 좋더라구요",
+   "video_date": "2026-11-04",
+   "video_id": "E5EuIEZ0MGU",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "E5EuIEZ0MGU",
+     "url": "https://www.youtube.com/shorts/E5EuIEZ0MGU",
+     "title": "동명동 신상 룸 술집 이자카야 코안 사시미 파스타 모두 정말 맛있어 요저는 이런 분위기가 좋더라구요",
+     "date": "2026-11-04",
+     "views": 533
+    }
+   ]
+  },
+  {
+   "id": "r248",
+   "name": "사랑각 동명점",
+   "count": 0,
+   "users": [],
+   "category": "술집·이자카야",
+   "area": "동명동",
+   "note": "동명동 한옥 감성 술집 사랑각 동명점",
+   "address": "전남광주통합특별시 동구 제봉로110번길 9-2",
+   "lat": 35.148766,
+   "lng": 126.922918,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%82%AC%EB%9E%91%EA%B0%81%20%EB%8F%99%EB%AA%85%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/Pt6wuKY3GwA",
+   "video_title": "요즘 제일 핫플인 동명동 사랑각 분위기 좋 맛있어요  한옥분위기술이 술술 들어갑니다",
+   "video_date": "2026-11-04",
+   "video_id": "Pt6wuKY3GwA",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "Pt6wuKY3GwA",
+     "url": "https://www.youtube.com/shorts/Pt6wuKY3GwA",
+     "title": "요즘 제일 핫플인 동명동 사랑각 분위기 좋 맛있어요  한옥분위기술이 술술 들어갑니다",
+     "date": "2026-11-04",
+     "views": 26
+    }
+   ]
+  },
+  {
+   "id": "r249",
+   "name": "우스브런치 웅천점",
+   "count": 0,
+   "users": [],
+   "category": "양식·피자",
+   "area": "여수 웅천",
+   "note": "여수 웅천 브런치 카페 — 테이블링 예약 추천",
+   "address": "전남광주통합특별시 여수시 웅천2길 5",
+   "lat": 34.74867,
+   "lng": 127.682041,
+   "naver_url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EC%9B%85%EC%B2%9C%20%EC%9A%B0%EC%8A%A4%EB%B8%8C%EB%9F%B0%EC%B9%98%20%EC%9B%85%EC%B2%9C%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/qGThJTuUbEI",
+   "video_title": "여수 점심 게장 질렸다면 여기 꼭 들려보세요",
+   "video_date": "2026-10-31",
+   "video_id": "qGThJTuUbEI",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "qGThJTuUbEI",
+     "url": "https://www.youtube.com/shorts/qGThJTuUbEI",
+     "title": "여수 점심 게장 질렸다면 여기 꼭 들려보세요",
+     "date": "2026-10-31",
+     "views": 1152
+    }
+   ]
+  },
+  {
+   "id": "r250",
+   "name": "양와당 여수점",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "여수",
+   "note": "여수 도원로 전통차 카페 — 쌍화차·팥빙수·양갱",
+   "address": "전남광주통합특별시 여수시 도원로 185-1",
+   "lat": 34.761241,
+   "lng": 127.651717,
+   "naver_url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EC%96%91%EC%99%80%EB%8B%B9%20%EC%97%AC%EC%88%98%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/BJcADFPZD-0",
+   "video_title": "여수 부모님 모시고 가기 좋은 카페 양와당 입니다!쌍화차 팥빙수 양갱  다 너무 맛있어요",
+   "video_date": "2026-10-29",
+   "video_id": "BJcADFPZD-0",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "BJcADFPZD-0",
+     "url": "https://www.youtube.com/shorts/BJcADFPZD-0",
+     "title": "여수 부모님 모시고 가기 좋은 카페 양와당 입니다!쌍화차 팥빙수 양갱  다 너무 맛있어요",
+     "date": "2026-10-29",
+     "views": 1141
+    }
+   ]
+  },
+  {
+   "id": "r251",
+   "name": "여수활어티비 회포장",
+   "count": 0,
+   "users": [],
+   "category": "회·해산물",
+   "area": "여수",
+   "note": "여수 이순신광장 근처 회 포장 — 13:00~23:00",
+   "address": "전남광주통합특별시 여수시 중앙로 89",
+   "lat": 34.73966,
+   "lng": 127.737332,
+   "naver_url": "https://map.naver.com/p/search/%EC%97%AC%EC%88%98%20%EC%97%AC%EC%88%98%ED%99%9C%EC%96%B4%ED%8B%B0%EB%B9%84%20%ED%9A%8C%ED%8F%AC%EC%9E%A5",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/Ssescb5Nj7g",
+   "video_title": "여수 포장 회 맛집 활어티비",
+   "video_date": "2026-10-26",
+   "video_id": "Ssescb5Nj7g",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "Ssescb5Nj7g",
+     "url": "https://www.youtube.com/shorts/Ssescb5Nj7g",
+     "title": "여수 포장 회 맛집 활어티비",
+     "date": "2026-10-26",
+     "views": 1554
+    }
+   ]
+  },
+  {
+   "id": "r252",
+   "name": "한인쏘맥 화정점",
+   "count": 0,
+   "users": [],
+   "category": "술집·이자카야",
+   "area": "화정동",
+   "note": "화정동 맥주집 — 지도에서 상호 미확인, 좌표 미확인",
+   "address": "",
+   "lat": null,
+   "lng": null,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%95%9C%EC%9D%B8%EC%8F%98%EB%A7%A5%20%ED%99%94%EC%A0%95%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": null,
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/ZxTOwYspaTY",
+   "video_title": "한인쏘맥 화정점 챔피언스필드 근처 신상술집",
+   "video_date": "2026-10-25",
+   "video_id": "ZxTOwYspaTY",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "ZxTOwYspaTY",
+     "url": "https://www.youtube.com/shorts/ZxTOwYspaTY",
+     "title": "한인쏘맥 화정점 챔피언스필드 근처 신상술집",
+     "date": "2026-10-25",
+     "views": 426
+    }
+   ]
+  },
+  {
+   "id": "r253",
+   "name": "넌",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "충장로",
+   "note": "충장로 빈티지 유럽 감성 카페",
+   "address": "전남광주통합특별시 동구 중앙로 176",
+   "lat": 35.149262,
+   "lng": 126.914515,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%84%8C",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/xtmGF7gf7w4",
+   "video_title": "광주 충장로 빈티지 유럽감성 카페 [넌]",
+   "video_date": "2026-10-23",
+   "video_id": "xtmGF7gf7w4",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "xtmGF7gf7w4",
+     "url": "https://www.youtube.com/shorts/xtmGF7gf7w4",
+     "title": "광주 충장로 빈티지 유럽감성 카페 [넌]",
+     "date": "2026-10-23",
+     "views": 264
+    }
+   ]
+  },
+  {
+   "id": "r254",
+   "name": "시골빵집누빵",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "무안",
+   "note": "무안 오픈런 빵집 — 일·월 휴무",
+   "address": "전남광주통합특별시 무안군 무안읍 성남2길 19",
+   "lat": 34.986003,
+   "lng": 126.473995,
+   "naver_url": "https://map.naver.com/p/search/%EB%AC%B4%EC%95%88%20%EC%8B%9C%EA%B3%A8%EB%B9%B5%EC%A7%91%EB%88%84%EB%B9%B5",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/hKhtBubtxEE",
+   "video_title": "여긴 진짜다! 광주근교 무안 오픈런 빵집 시골빵집누빵 #광주근교",
+   "video_date": "2026-10-23",
+   "video_id": "hKhtBubtxEE",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "hKhtBubtxEE",
+     "url": "https://www.youtube.com/shorts/hKhtBubtxEE",
+     "title": "여긴 진짜다! 광주근교 무안 오픈런 빵집 시골빵집누빵 #광주근교",
+     "date": "2026-10-23",
+     "views": 1054
+    }
+   ]
+  },
+  {
+   "id": "r255",
+   "name": "삼평식당",
+   "count": 0,
+   "users": [],
+   "category": "고기·구이",
+   "area": "동명동",
+   "note": "동명동 냉삼 — 16:30~01:00 (지도 표기 삼평식당)",
+   "address": "광주광역시 동구 장동 번지 1층 83-3",
+   "lat": 35.148453,
+   "lng": 126.924628,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%82%BC%ED%8F%89%EC%8B%9D%EB%8B%B9",
+   "verified_tier": "visited",
+   "coord_source": "google",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/iJ6VYGfpEPQ",
+   "video_title": "삼평식당 동명점 냉삼 맛집",
+   "video_date": "2026-10-21",
+   "video_id": "iJ6VYGfpEPQ",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "iJ6VYGfpEPQ",
+     "url": "https://www.youtube.com/shorts/iJ6VYGfpEPQ",
+     "title": "삼평식당 동명점 냉삼 맛집",
+     "date": "2026-10-21",
+     "views": 942
+    }
+   ]
+  },
+  {
+   "id": "r256",
+   "name": "MEMORIA in Itaewon",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "서울 이태원",
+   "note": "서울 이태원 늦게까지 하는 카페(MEMORIA in Itaewon)",
+   "address": "서울특별시 용산구 이태원로19길",
+   "lat": 37.534489,
+   "lng": 126.991788,
+   "naver_url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9D%B4%ED%83%9C%EC%9B%90%20MEMORIA%20in%20Itaewon",
+   "verified_tier": "visited",
+   "coord_source": "google",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/t0JfrwEC2r0",
+   "video_title": "이태원 메모리아 늦게까지 운영하는 이태원 카페",
+   "video_date": "2026-10-20",
+   "video_id": "t0JfrwEC2r0",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "t0JfrwEC2r0",
+     "url": "https://www.youtube.com/shorts/t0JfrwEC2r0",
+     "title": "이태원 메모리아 늦게까지 운영하는 이태원 카페",
+     "date": "2026-10-20",
+     "views": 407
+    }
+   ]
+  },
+  {
+   "id": "r257",
+   "name": "스탠다드브레드 성수",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "서울 성수",
+   "note": "서울 성수 베이커리 카페",
+   "address": "서울 성동구 성수이로18길 37",
+   "lat": 37.541644,
+   "lng": 127.061131,
+   "naver_url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%B1%EC%88%98%20%EC%8A%A4%ED%83%A0%EB%8B%A4%EB%93%9C%EB%B8%8C%EB%A0%88%EB%93%9C%20%EC%84%B1%EC%88%98",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/opEEft7_Zdk",
+   "video_title": "성수 빵지순례 필수코스!!늦게 가면 빵이 없어요성수 베이커리 카페 빵집 스탠다드브레드",
+   "video_date": "2026-10-20",
+   "video_id": "opEEft7_Zdk",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "opEEft7_Zdk",
+     "url": "https://www.youtube.com/shorts/opEEft7_Zdk",
+     "title": "성수 빵지순례 필수코스!!늦게 가면 빵이 없어요성수 베이커리 카페 빵집 스탠다드브레드",
+     "date": "2026-10-20",
+     "views": 1228
+    }
+   ]
+  },
+  {
+   "id": "r258",
+   "name": "아임도넛 신세계강남점",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "서울 신세계 강남",
+   "note": "신세계백화점 강남점 지하 1층 생도넛",
+   "address": "서울 서초구 신반포로 176",
+   "lat": 37.504418,
+   "lng": 127.004916,
+   "naver_url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%8B%A0%EC%84%B8%EA%B3%84%20%EA%B0%95%EB%82%A8%20%EC%95%84%EC%9E%84%EB%8F%84%EB%84%9B%20%EC%8B%A0%EC%84%B8%EA%B3%84%EA%B0%95%EB%82%A8%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/naazfZCVNf4",
+   "video_title": "아임도넛 강남점 신세계백화점 지하 1층 디저트맛집",
+   "video_date": "2026-10-18",
+   "video_id": "naazfZCVNf4",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "naazfZCVNf4",
+     "url": "https://www.youtube.com/shorts/naazfZCVNf4",
+     "title": "아임도넛 강남점 신세계백화점 지하 1층 디저트맛집",
+     "date": "2026-10-18",
+     "views": 1348
+    }
+   ]
+  },
+  {
+   "id": "r259",
+   "name": "갓덴스시 센트럴시티점",
+   "count": 0,
+   "users": [],
+   "category": "일식",
+   "area": "서울 고속터미널",
+   "note": "서울 고속터미널 센트럴시티 초밥",
+   "address": "서울 서초구 신반포로 176",
+   "lat": 37.503502,
+   "lng": 127.004569,
+   "naver_url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EA%B3%A0%EC%86%8D%ED%84%B0%EB%AF%B8%EB%84%90%20%EA%B0%93%EB%8D%B4%EC%8A%A4%EC%8B%9C%20%EC%84%BC%ED%8A%B8%EB%9F%B4%EC%8B%9C%ED%8B%B0%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/lhWTFAc4wI8",
+   "video_title": "서울 고속버스터미널에 있는 초밥맛집 갓덴스시 센트럴시티점",
+   "video_date": "2026-10-17",
+   "video_id": "lhWTFAc4wI8",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "lhWTFAc4wI8",
+     "url": "https://www.youtube.com/shorts/lhWTFAc4wI8",
+     "title": "서울 고속버스터미널에 있는 초밥맛집 갓덴스시 센트럴시티점",
+     "date": "2026-10-17",
+     "views": 1910
+    }
+   ]
+  },
+  {
+   "id": "r260",
+   "name": "별미곱창 본점",
+   "count": 0,
+   "users": [],
+   "category": "고기·구이",
+   "area": "서울 방이동",
+   "note": "서울 방이동 곱창 — 본점 기준(방이2호점 인접)",
+   "address": "서울 송파구 오금로11길 11",
+   "lat": 37.514636,
+   "lng": 127.108338,
+   "naver_url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%B0%A9%EC%9D%B4%EB%8F%99%20%EB%B3%84%EB%AF%B8%EA%B3%B1%EC%B0%BD%20%EB%B3%B8%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/rdaPIKDIM_A",
+   "video_title": "방이동 하면 별미곱창이죠 서울 방이동 곱창 맛집 맛있어요 볶음밥 필수 사람 많은 이유가 있어요",
+   "video_date": "2026-10-16",
+   "video_id": "rdaPIKDIM_A",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "rdaPIKDIM_A",
+     "url": "https://www.youtube.com/shorts/rdaPIKDIM_A",
+     "title": "방이동 하면 별미곱창이죠 서울 방이동 곱창 맛집 맛있어요 볶음밥 필수 사람 많은 이유가 있어요",
+     "date": "2026-10-16",
+     "views": 1282
+    }
+   ]
+  },
+  {
+   "id": "r261",
+   "name": "쌍교숯불갈비 담양본점",
+   "count": 0,
+   "users": [],
+   "category": "고기·구이",
+   "area": "담양 봉산면",
+   "note": "담양 봉산면 숯불갈비 본점",
+   "address": "전남광주통합특별시 담양군 봉산면 송강정로 212",
+   "lat": 35.253259,
+   "lng": 126.95222,
+   "naver_url": "https://map.naver.com/p/search/%EB%8B%B4%EC%96%91%20%EB%B4%89%EC%82%B0%EB%A9%B4%20%EC%8C%8D%EA%B5%90%EC%88%AF%EB%B6%88%EA%B0%88%EB%B9%84%20%EB%8B%B4%EC%96%91%EB%B3%B8%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/ACfGEyaKXhE",
+   "video_title": "광주사람이라면 한번쯤 가본 쌍교숯불갈비 광주 근교 담양 맛집 #광주근교 #맛집",
+   "video_date": "2026-10-14",
+   "video_id": "ACfGEyaKXhE",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "ACfGEyaKXhE",
+     "url": "https://www.youtube.com/shorts/ACfGEyaKXhE",
+     "title": "광주사람이라면 한번쯤 가본 쌍교숯불갈비 광주 근교 담양 맛집 #광주근교 #맛집",
+     "date": "2026-10-14",
+     "views": 1462
+    }
+   ]
+  },
+  {
+   "id": "r262",
+   "name": "무등돈 동명점",
+   "count": 0,
+   "users": [],
+   "category": "고기·구이",
+   "area": "동명동",
+   "note": "동명동 삼겹살 — 직원이 구워 주는 집",
+   "address": "전남광주통합특별시 동구 제봉로 116",
+   "lat": 35.148714,
+   "lng": 126.922229,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%AC%B4%EB%93%B1%EB%8F%88%20%EB%8F%99%EB%AA%85%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/PBIfOp-LLFU",
+   "video_title": "광주 동명동 맛도리 고깃집 추천 무등돈 다 구워주시니 아이들이랑 오기도 좋아요",
+   "video_date": "2026-10-13",
+   "video_id": "PBIfOp-LLFU",
+   "video_count": 2,
+   "videos": [
+    {
+     "id": "PBIfOp-LLFU",
+     "url": "https://www.youtube.com/shorts/PBIfOp-LLFU",
+     "title": "광주 동명동 맛도리 고깃집 추천 무등돈 다 구워주시니 아이들이랑 오기도 좋아요",
+     "date": "2026-10-13",
+     "views": 1260
+    },
+    {
+     "id": "sDLeugajB_Q",
+     "url": "https://www.youtube.com/shorts/sDLeugajB_Q",
+     "title": "광주 동명동 맛집 무등돈",
+     "date": "2026-08-17",
+     "views": 1852
+    }
+   ]
+  },
+  {
+   "id": "r263",
+   "name": "오이시호르몬 불꽃",
+   "count": 0,
+   "users": [],
+   "category": "고기·구이",
+   "area": "첨단",
+   "note": "첨단 호르몬·불꽃 구이",
+   "address": "광주광역시 광산구 임방울대로826번길 7-4 오이시호르몬",
+   "lat": 35.21704,
+   "lng": 126.848965,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%98%A4%EC%9D%B4%EC%8B%9C%ED%98%B8%EB%A5%B4%EB%AA%AC%20%EB%B6%88%EA%BD%83",
+   "verified_tier": "visited",
+   "coord_source": "google",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/idsWEMQYsU4",
+   "video_title": "광주에서 일본 여행간 기분 느끼고 싶을때 전 여기가요 첨단 오이시호르몬 불꽃 가격 좋고 분위기 좋고 맛 좋고",
+   "video_date": "2026-10-11",
+   "video_id": "idsWEMQYsU4",
+   "video_count": 2,
+   "videos": [
+    {
+     "id": "idsWEMQYsU4",
+     "url": "https://www.youtube.com/shorts/idsWEMQYsU4",
+     "title": "광주에서 일본 여행간 기분 느끼고 싶을때 전 여기가요 첨단 오이시호르몬 불꽃 가격 좋고 분위기 좋고 맛 좋고",
+     "date": "2026-10-11",
+     "views": 1000
+    },
+    {
+     "id": "QW1CZnqAcWs",
+     "url": "https://www.youtube.com/shorts/QW1CZnqAcWs",
+     "title": "광주 첨단 맛집 오이시호르몬 불꽃",
+     "date": "2026-08-23",
+     "views": 249
+    }
+   ]
+  },
+  {
+   "id": "r264",
+   "name": "테넌트커피",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "동명동",
+   "note": "동명동 제봉로 114 카페",
+   "address": "전남광주통합특별시 동구 제봉로 114",
+   "lat": 35.148585,
+   "lng": 126.922171,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%85%8C%EB%84%8C%ED%8A%B8%EC%BB%A4%ED%94%BC",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/t2C8W25AOvs",
+   "video_title": "광주 동명동 신상 카페 테턴트커피 커피맛집",
+   "video_date": "2026-10-10",
+   "video_id": "t2C8W25AOvs",
+   "video_count": 2,
+   "videos": [
+    {
+     "id": "t2C8W25AOvs",
+     "url": "https://www.youtube.com/shorts/t2C8W25AOvs",
+     "title": "광주 동명동 신상 카페 테턴트커피 커피맛집",
+     "date": "2026-10-10",
+     "views": 238
+    },
+    {
+     "id": "rMGJD3yWt68",
+     "url": "https://www.youtube.com/shorts/rMGJD3yWt68",
+     "title": "광주 동명동 테넌트 커피 분위기 좋은 카페",
+     "date": "2026-08-09",
+     "views": 388
+    }
+   ]
+  },
+  {
+   "id": "r265",
+   "name": "구읍뱃터파시",
+   "count": 0,
+   "users": [],
+   "category": "회·해산물",
+   "area": "인천 영종도",
+   "note": "인천 영종도 구읍뱃터 회 전문점",
+   "address": "인천 영종구 영종진광장로 39",
+   "lat": 37.495033,
+   "lng": 126.578598,
+   "naver_url": "https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EC%98%81%EC%A2%85%EB%8F%84%20%EA%B5%AC%EC%9D%8D%EB%B1%83%ED%84%B0%ED%8C%8C%EC%8B%9C",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/KVLQIx7qJgM",
+   "video_title": "인천 영종도에는 숙박하면 회 한판을 서비스로 주는곳이 있네요  구읍뱃터 파시",
+   "video_date": "2026-10-07",
+   "video_id": "KVLQIx7qJgM",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "KVLQIx7qJgM",
+     "url": "https://www.youtube.com/shorts/KVLQIx7qJgM",
+     "title": "인천 영종도에는 숙박하면 회 한판을 서비스로 주는곳이 있네요  구읍뱃터 파시",
+     "date": "2026-10-07",
+     "views": 1616
+    }
+   ]
+  },
+  {
+   "id": "r266",
+   "name": "경복궁삼계탕 영종점",
+   "count": 0,
+   "users": [],
+   "category": "한식·백반",
+   "area": "인천 영종도",
+   "note": "영종도 구읍뱃터 영종점 기준(영종하늘도시점 있음)",
+   "address": "인천 영종구 영종진광장로 45",
+   "lat": 37.495657,
+   "lng": 126.578527,
+   "naver_url": "https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EC%98%81%EC%A2%85%EB%8F%84%20%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%82%BC%EA%B3%84%ED%83%95%20%EC%98%81%EC%A2%85%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/0qIQ6atu2zM",
+   "video_title": "인천 여행중 찾아낸 영종도 숨겨진 맛집 경복궁삼계탕 최고강추합니다 덕분에 너무 맛있게 잘먹고 잘 놀다왔어요",
+   "video_date": "2026-10-05",
+   "video_id": "0qIQ6atu2zM",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "0qIQ6atu2zM",
+     "url": "https://www.youtube.com/shorts/0qIQ6atu2zM",
+     "title": "인천 여행중 찾아낸 영종도 숨겨진 맛집 경복궁삼계탕 최고강추합니다 덕분에 너무 맛있게 잘먹고 잘 놀다왔어요",
+     "date": "2026-10-05",
+     "views": 1194
+    }
+   ]
+  },
+  {
+   "id": "r267",
+   "name": "푸만만",
+   "count": 0,
+   "users": [],
+   "category": "중식·면·분식",
+   "area": "서울 더현대",
+   "note": "서울 더현대 지하 1층 대만식 중화요리",
+   "address": "서울특별시 영등포구 여의대로 108 더현대 서울 지하 1층",
+   "lat": 37.525916,
+   "lng": 126.928493,
+   "naver_url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%8D%94%ED%98%84%EB%8C%80%20%ED%91%B8%EB%A7%8C%EB%A7%8C",
+   "verified_tier": "visited",
+   "coord_source": "google",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/Gm0NO8z9_HI",
+   "video_title": "서울 더현대 색다른 대만식 중화요리 푸만만",
+   "video_date": "2026-10-04",
+   "video_id": "Gm0NO8z9_HI",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "Gm0NO8z9_HI",
+     "url": "https://www.youtube.com/shorts/Gm0NO8z9_HI",
+     "title": "서울 더현대 색다른 대만식 중화요리 푸만만",
+     "date": "2026-10-04",
+     "views": 1309
+    }
+   ]
+  },
+  {
+   "id": "r268",
+   "name": "뜰안",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "서울 익선동",
+   "note": "서울 익선동 한옥 카페",
+   "address": "서울 종로구 수표로28길 17-35",
+   "lat": 37.573682,
+   "lng": 126.989382,
+   "naver_url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9D%B5%EC%84%A0%EB%8F%99%20%EB%9C%B0%EC%95%88",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/nc0vX6Sk9-o",
+   "video_title": "서울 종로 익선동 힐링카페 뜰안 아늑한 한옥카페입니다.",
+   "video_date": "2026-10-03",
+   "video_id": "nc0vX6Sk9-o",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "nc0vX6Sk9-o",
+     "url": "https://www.youtube.com/shorts/nc0vX6Sk9-o",
+     "title": "서울 종로 익선동 힐링카페 뜰안 아늑한 한옥카페입니다.",
+     "date": "2026-10-03",
+     "views": 1081
+    }
+   ]
+  },
+  {
+   "id": "r269",
+   "name": "갱소년",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "광주 송정역",
+   "note": "광주 송정역 디저트 카페",
+   "address": "전남광주통합특별시 광산구 송정로8번길 7-4",
+   "lat": 35.136603,
+   "lng": 126.792107,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B0%B1%EC%86%8C%EB%85%84",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/FSVkFbfI07g",
+   "video_title": "광주 송정역 디저트 카페 갱소년 선물추천 힐링스팟이요!!!",
+   "video_date": "2026-10-03",
+   "video_id": "FSVkFbfI07g",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "FSVkFbfI07g",
+     "url": "https://www.youtube.com/shorts/FSVkFbfI07g",
+     "title": "광주 송정역 디저트 카페 갱소년 선물추천 힐링스팟이요!!!",
+     "date": "2026-10-03",
+     "views": 1375
+    }
+   ]
+  },
+  {
+   "id": "r270",
+   "name": "원더베이글하우스",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "서울 도봉구",
+   "note": "서울 도봉구 베이글집(방학역 근처로 소개)",
+   "address": "서울 도봉구 도봉로 749",
+   "lat": 37.671432,
+   "lng": 127.043515,
+   "naver_url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%8F%84%EB%B4%89%EA%B5%AC%20%EC%9B%90%EB%8D%94%EB%B2%A0%EC%9D%B4%EA%B8%80%ED%95%98%EC%9A%B0%EC%8A%A4",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/vkvZ6Ai8pdU",
+   "video_title": "서울여행에서 우연히 들린 베이글 맛집개애애애애애애대대대존맛따봉👍방학역 근처입니다",
+   "video_date": "2026-10-02",
+   "video_id": "vkvZ6Ai8pdU",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "vkvZ6Ai8pdU",
+     "url": "https://www.youtube.com/shorts/vkvZ6Ai8pdU",
+     "title": "서울여행에서 우연히 들린 베이글 맛집개애애애애애애대대대존맛따봉👍방학역 근처입니다",
+     "date": "2026-10-02",
+     "views": 336
+    }
+   ]
+  },
+  {
+   "id": "r271",
+   "name": "잠바주스 제주공항점",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "제주공항",
+   "note": "제주공항 잠바주스",
+   "address": "제주특별자치도 제주시 공항로 2",
+   "lat": 33.506872,
+   "lng": 126.49416,
+   "naver_url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EA%B3%B5%ED%95%AD%20%EC%9E%A0%EB%B0%94%EC%A3%BC%EC%8A%A4%20%EC%A0%9C%EC%A3%BC%EA%B3%B5%ED%95%AD%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/eb1WrPosVUk",
+   "video_title": "제주 공항 카페 잠바주스 체크인 후 들고 들어갈수있어요 ㅎㅎ",
+   "video_date": "2026-10-01",
+   "video_id": "eb1WrPosVUk",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "eb1WrPosVUk",
+     "url": "https://www.youtube.com/shorts/eb1WrPosVUk",
+     "title": "제주 공항 카페 잠바주스 체크인 후 들고 들어갈수있어요 ㅎㅎ",
+     "date": "2026-10-01",
+     "views": 48
+    }
+   ]
+  },
+  {
+   "id": "r272",
+   "name": "플로팅 까사델커피 (L7 롯데호텔)",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "광주 L7 롯데호텔",
+   "note": "L7 롯데호텔 광주 호텔 카페",
+   "address": "전남광주통합특별시 동구 천변우로 369",
+   "lat": 35.147765,
+   "lng": 126.9118,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%94%8C%EB%A1%9C%ED%8C%85%20%EA%B9%8C%EC%82%AC%EB%8D%B8%EC%BB%A4%ED%94%BC%20%28L7%20%EB%A1%AF%EB%8D%B0%ED%98%B8%ED%85%94%29",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/cziMGv84YCo",
+   "video_title": "광주에 몇 안되는 호텔카페 L7롯데호텔 플로팅 까사델커피",
+   "video_date": "2026-09-30",
+   "video_id": "cziMGv84YCo",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "cziMGv84YCo",
+     "url": "https://www.youtube.com/shorts/cziMGv84YCo",
+     "title": "광주에 몇 안되는 호텔카페 L7롯데호텔 플로팅 까사델커피",
+     "date": "2026-09-30",
+     "views": 1358
+    }
+   ]
+  },
+  {
+   "id": "r273",
+   "name": "무조짐",
+   "count": 0,
+   "users": [],
+   "category": "양식·피자",
+   "area": "동명동",
+   "note": "동명동 타코·퀘사디아 — 지도에서 상호 미확인, 좌표 미확인",
+   "address": "",
+   "lat": null,
+   "lng": null,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%AC%B4%EC%A1%B0%EC%A7%90",
+   "verified_tier": "visited",
+   "coord_source": null,
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/m4Y-bZN1xzw",
+   "video_title": "광주 동명동 타코 맛집 이런게 가끔 엄청 땡길때가 있어요 타코 퀘사디아",
+   "video_date": "2026-09-29",
+   "video_id": "m4Y-bZN1xzw",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "m4Y-bZN1xzw",
+     "url": "https://www.youtube.com/shorts/m4Y-bZN1xzw",
+     "title": "광주 동명동 타코 맛집 이런게 가끔 엄청 땡길때가 있어요 타코 퀘사디아",
+     "date": "2026-09-29",
+     "views": 1310
+    }
+   ]
+  },
+  {
+   "id": "r274",
+   "name": "카페 서로",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "전남 영광 대마면",
+   "note": "영광 대마면 힐링 카페",
+   "address": "전남광주통합특별시 영광군 대마면 원당길1길 8",
+   "lat": 35.295509,
+   "lng": 126.558593,
+   "naver_url": "https://map.naver.com/p/search/%EC%A0%84%EB%82%A8%20%EC%98%81%EA%B4%91%20%EB%8C%80%EB%A7%88%EB%A9%B4%20%EC%B9%B4%ED%8E%98%20%EC%84%9C%EB%A1%9C",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/kpbbTlrHeJ8",
+   "video_title": "굴비만 알았지..영광에 이런 멋진곳ㅇㅣ!!  전남 영광 힐링 카페 추천 [서로]",
+   "video_date": "2026-09-28",
+   "video_id": "kpbbTlrHeJ8",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "kpbbTlrHeJ8",
+     "url": "https://www.youtube.com/shorts/kpbbTlrHeJ8",
+     "title": "굴비만 알았지..영광에 이런 멋진곳ㅇㅣ!!  전남 영광 힐링 카페 추천 [서로]",
+     "date": "2026-09-28",
+     "views": 1238
+    }
+   ]
+  },
+  {
+   "id": "r275",
+   "name": "호남수산",
+   "count": 0,
+   "users": [],
+   "category": "회·해산물",
+   "area": "쌍촌동",
+   "note": "쌍촌동 운천로 수산·회 — 저녁 웨이팅",
+   "address": "전남광주통합특별시 서구 운천로 103",
+   "lat": 35.141858,
+   "lng": 126.857853,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%98%B8%EB%82%A8%EC%88%98%EC%82%B0",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/hEk8yzvqm1o",
+   "video_title": "광주 쌍촌동 호남수산 여기는 꼭 가보세요! 6시만되면 테이블꽉차버리는데 이유가 있었네요 ㅎㅎ 수산물이 너~~무 싱싱해요",
+   "video_date": "2026-09-25",
+   "video_id": "hEk8yzvqm1o",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "hEk8yzvqm1o",
+     "url": "https://www.youtube.com/shorts/hEk8yzvqm1o",
+     "title": "광주 쌍촌동 호남수산 여기는 꼭 가보세요! 6시만되면 테이블꽉차버리는데 이유가 있었네요 ㅎㅎ 수산물이 너~~무 싱싱해요",
+     "date": "2026-09-25",
+     "views": 1478
+    }
+   ]
+  },
+  {
+   "id": "r276",
+   "name": "테사노테라스",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "동명동",
+   "note": "동명동 젤라또 카페",
+   "address": "전남광주통합특별시 동구 동명로 26",
+   "lat": 35.151328,
+   "lng": 126.923929,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%85%8C%EC%82%AC%EB%85%B8%ED%85%8C%EB%9D%BC%EC%8A%A4",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/o1Mzi2eEym0",
+   "video_title": "[광주 신상카페] 동명동 젤라또 맛집 카페 테사노테라스",
+   "video_date": "2026-09-22",
+   "video_id": "o1Mzi2eEym0",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "o1Mzi2eEym0",
+     "url": "https://www.youtube.com/shorts/o1Mzi2eEym0",
+     "title": "[광주 신상카페] 동명동 젤라또 맛집 카페 테사노테라스",
+     "date": "2026-09-22",
+     "views": 573
+    }
+   ]
+  },
+  {
+   "id": "r277",
+   "name": "오름지기",
+   "count": 0,
+   "users": [],
+   "category": "한식·백반",
+   "area": "제주 조천읍",
+   "note": "제주 조천읍 고기국수",
+   "address": "제주특별자치도 제주시 조천읍 선화길 38",
+   "lat": 33.458659,
+   "lng": 126.713257,
+   "naver_url": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%A1%B0%EC%B2%9C%EC%9D%8D%20%EC%98%A4%EB%A6%84%EC%A7%80%EA%B8%B0",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/aoBcOAbAiaA",
+   "video_title": "제주 지브리 전시 구경후 먹을만한 고기국수 로컬식당",
+   "video_date": "2026-09-19",
+   "video_id": "aoBcOAbAiaA",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "aoBcOAbAiaA",
+     "url": "https://www.youtube.com/shorts/aoBcOAbAiaA",
+     "title": "제주 지브리 전시 구경후 먹을만한 고기국수 로컬식당",
+     "date": "2026-09-19",
+     "views": 1279
+    }
+   ]
+  },
+  {
+   "id": "r278",
+   "name": "대원정",
+   "count": 0,
+   "users": [],
+   "category": "한식·백반",
+   "area": "보성",
+   "note": "보성 다향아트밸리 꼬막정식(1인 22,000원)",
+   "address": "전남광주통합특별시 보성군 보성읍 녹차로 783",
+   "lat": 34.715833,
+   "lng": 127.086144,
+   "naver_url": "https://map.naver.com/p/search/%EB%B3%B4%EC%84%B1%20%EB%8C%80%EC%9B%90%EC%A0%95",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/ebo4YJqMh-g",
+   "video_title": "보성놀러갔다 맛나게 먹은 꼬막정식!",
+   "video_date": "2026-09-16",
+   "video_id": "ebo4YJqMh-g",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "ebo4YJqMh-g",
+     "url": "https://www.youtube.com/shorts/ebo4YJqMh-g",
+     "title": "보성놀러갔다 맛나게 먹은 꼬막정식!",
+     "date": "2026-09-16",
+     "views": 1237
+    }
+   ]
+  },
+  {
+   "id": "r279",
+   "name": "동국",
+   "count": 0,
+   "users": [],
+   "category": "국밥·곰탕·탕",
+   "area": "동명동",
+   "note": "동명동 국밥 — 11:30~20:30, 월 휴무",
+   "address": "전남광주통합특별시 동구 동명로 52",
+   "lat": 35.151213,
+   "lng": 126.926097,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%8F%99%EA%B5%AD",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/0W0DZyl8gcE",
+   "video_title": "색다른 국밥이 먹고싶다면 광주 동명동 동국",
+   "video_date": "2026-09-15",
+   "video_id": "0W0DZyl8gcE",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "0W0DZyl8gcE",
+     "url": "https://www.youtube.com/shorts/0W0DZyl8gcE",
+     "title": "색다른 국밥이 먹고싶다면 광주 동명동 동국",
+     "date": "2026-09-15",
+     "views": 1523
+    }
+   ]
+  },
+  {
+   "id": "r280",
+   "name": "참치왕이정규",
+   "count": 0,
+   "users": [],
+   "category": "회·해산물",
+   "area": "서구 하남대로",
+   "note": "서구 하남대로 참치 전문점 — 16:00~23:30",
+   "address": "전남광주통합특별시 서구 하남대로 690",
+   "lat": 35.17148,
+   "lng": 126.868181,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B0%B8%EC%B9%98%EC%99%95%EC%9D%B4%EC%A0%95%EA%B7%9C",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/vsubwyUegi4",
+   "video_title": "참치가 너~무 땡겨서 배달로~ 참치왕이정규 광주 참치맛집",
+   "video_date": "2026-09-14",
+   "video_id": "vsubwyUegi4",
+   "video_count": 2,
+   "videos": [
+    {
+     "id": "vsubwyUegi4",
+     "url": "https://www.youtube.com/shorts/vsubwyUegi4",
+     "title": "참치가 너~무 땡겨서 배달로~ 참치왕이정규 광주 참치맛집",
+     "date": "2026-09-14",
+     "views": 1110
+    },
+    {
+     "id": "w1cnRD3wx4o",
+     "url": "https://www.youtube.com/shorts/w1cnRD3wx4o",
+     "title": "광주 혼술참치 맛집 참치왕이정규 가서먹음 더맛있음",
+     "date": "2026-07-16",
+     "views": 557
+    }
+   ]
+  },
+  {
+   "id": "r281",
+   "name": "까망감",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "담양 용면",
+   "note": "담양 용면 추월산로 감성 카페",
+   "address": "전남광주통합특별시 담양군 용면 추월산로 900-9",
+   "lat": 35.395831,
+   "lng": 127.000086,
+   "naver_url": "https://map.naver.com/p/search/%EB%8B%B4%EC%96%91%20%EC%9A%A9%EB%A9%B4%20%EA%B9%8C%EB%A7%9D%EA%B0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/MgdMvVBQC_8",
+   "video_title": "담양 드라이브 갈만한 분위기 좋은 감성 카페 까망감",
+   "video_date": "2026-09-13",
+   "video_id": "MgdMvVBQC_8",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "MgdMvVBQC_8",
+     "url": "https://www.youtube.com/shorts/MgdMvVBQC_8",
+     "title": "담양 드라이브 갈만한 분위기 좋은 감성 카페 까망감",
+     "date": "2026-09-13",
+     "views": 1224
+    }
+   ]
+  },
+  {
+   "id": "r282",
+   "name": "기와",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "동명동",
+   "note": "동명동 한옥 카페 기와",
+   "address": "전남광주통합특별시 동구 동명로20번길 17",
+   "lat": 35.150812,
+   "lng": 126.925283,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B8%B0%EC%99%80",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/flQYNVHK93Q",
+   "video_title": "광주 동명동에 새로 오픈한 기와 카페",
+   "video_date": "2026-09-12",
+   "video_id": "flQYNVHK93Q",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "flQYNVHK93Q",
+     "url": "https://www.youtube.com/shorts/flQYNVHK93Q",
+     "title": "광주 동명동에 새로 오픈한 기와 카페",
+     "date": "2026-09-12",
+     "views": 3139
+    }
+   ]
+  },
+  {
+   "id": "r283",
+   "name": "미즈노씨네 트리하우스",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "전북 김제",
+   "note": "김제 만경읍 트리하우스 카페",
+   "address": "전북특별자치도 김제시 만경읍 대동1길 49-5",
+   "lat": 35.853032,
+   "lng": 126.851231,
+   "naver_url": "https://map.naver.com/p/search/%EC%A0%84%EB%B6%81%20%EA%B9%80%EC%A0%9C%20%EB%AF%B8%EC%A6%88%EB%85%B8%EC%94%A8%EB%84%A4%20%ED%8A%B8%EB%A6%AC%ED%95%98%EC%9A%B0%EC%8A%A4",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/K1kRuMYm3xI",
+   "video_title": "한국에 이런곳이?? 토토로가 나올거같은 감성 미즈노씨네 트리하우스",
+   "video_date": "2026-09-11",
+   "video_id": "K1kRuMYm3xI",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "K1kRuMYm3xI",
+     "url": "https://www.youtube.com/shorts/K1kRuMYm3xI",
+     "title": "한국에 이런곳이?? 토토로가 나올거같은 감성 미즈노씨네 트리하우스",
+     "date": "2026-09-11",
+     "views": 1321
+    }
+   ]
+  },
+  {
+   "id": "r284",
+   "name": "아빠덕애",
+   "count": 0,
+   "users": [],
+   "category": "고기·구이",
+   "area": "전북 김제",
+   "note": "김제 오리구이",
+   "address": "전북특별자치도 김제시 하공로 41",
+   "lat": 35.814234,
+   "lng": 126.887977,
+   "naver_url": "https://map.naver.com/p/search/%EC%A0%84%EB%B6%81%20%EA%B9%80%EC%A0%9C%20%EC%95%84%EB%B9%A0%EB%8D%95%EC%95%A0",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/eLy4RI5G62M",
+   "video_title": "또또~ 맛집 찾아버림 오리고기 김재 아빠덕애",
+   "video_date": "2026-09-11",
+   "video_id": "eLy4RI5G62M",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "eLy4RI5G62M",
+     "url": "https://www.youtube.com/shorts/eLy4RI5G62M",
+     "title": "또또~ 맛집 찾아버림 오리고기 김재 아빠덕애",
+     "date": "2026-09-11",
+     "views": 1214
+    }
+   ]
+  },
+  {
+   "id": "r285",
+   "name": "일담 충장직영점",
+   "count": 0,
+   "users": [],
+   "category": "일식",
+   "area": "충장로",
+   "note": "충장로 돈까스·덮밥",
+   "address": "전남광주통합특별시 동구 서석로 41",
+   "lat": 35.146647,
+   "lng": 126.917904,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9D%BC%EB%8B%B4%20%EC%B6%A9%EC%9E%A5%EC%A7%81%EC%98%81%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/J4HuXiaFXkc",
+   "video_title": "충장로 덮밥 맛집 시내갈일 있으면 또 갈듯 #충장로맛집 #덮밥맛집 #광주맛집추천 일담",
+   "video_date": "2026-09-10",
+   "video_id": "J4HuXiaFXkc",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "J4HuXiaFXkc",
+     "url": "https://www.youtube.com/shorts/J4HuXiaFXkc",
+     "title": "충장로 덮밥 맛집 시내갈일 있으면 또 갈듯 #충장로맛집 #덮밥맛집 #광주맛집추천 일담",
+     "date": "2026-09-10",
+     "views": 263
+    }
+   ]
+  },
+  {
+   "id": "r286",
+   "name": "한정선 녹 서울역점",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "서울역",
+   "note": "서울역 한정선 녹 — 무화과 찹쌀떡",
+   "address": "서울 중구 한강대로 405",
+   "lat": 37.554441,
+   "lng": 126.971022,
+   "naver_url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EC%97%AD%20%ED%95%9C%EC%A0%95%EC%84%A0%20%EB%85%B9%20%EC%84%9C%EC%9A%B8%EC%97%AD%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/pDd2UlOOFyc",
+   "video_title": "서울역 한정선 무화과찹쌀떡",
+   "video_date": "2026-09-07",
+   "video_id": "pDd2UlOOFyc",
+   "video_count": 2,
+   "videos": [
+    {
+     "id": "pDd2UlOOFyc",
+     "url": "https://www.youtube.com/shorts/pDd2UlOOFyc",
+     "title": "서울역 한정선 무화과찹쌀떡",
+     "date": "2026-09-07",
+     "views": 1611
+    },
+    {
+     "id": "ENQbhVb1dBg",
+     "url": "https://www.youtube.com/shorts/ENQbhVb1dBg",
+     "title": "한정선 찹쌀떡 지방러에게 사형선고 내리다..",
+     "date": "2026-08-24",
+     "views": 1302
+    }
+   ]
+  },
+  {
+   "id": "r287",
+   "name": "남도예담",
+   "count": 0,
+   "users": [],
+   "category": "한식·백반",
+   "area": "담양 월산면",
+   "note": "담양 월산면 떡갈비 — 반반떡갈비 대통정식 34,000원",
+   "address": "전남광주통합특별시 담양군 월산면 담장로 143",
+   "lat": 35.335364,
+   "lng": 126.962063,
+   "naver_url": "https://map.naver.com/p/search/%EB%8B%B4%EC%96%91%20%EC%9B%94%EC%82%B0%EB%A9%B4%20%EB%82%A8%EB%8F%84%EC%98%88%EB%8B%B4",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/sXFtSLLOIQo",
+   "video_title": "광주근교 떡갈비 맛집 담양 남도예담",
+   "video_date": "2026-09-06",
+   "video_id": "sXFtSLLOIQo",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "sXFtSLLOIQo",
+     "url": "https://www.youtube.com/shorts/sXFtSLLOIQo",
+     "title": "광주근교 떡갈비 맛집 담양 남도예담",
+     "date": "2026-09-06",
+     "views": 1347
+    }
+   ]
+  },
+  {
+   "id": "r288",
+   "name": "밀크레페",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "담양 월산면",
+   "note": "담양 월산면 카페 — 더치커피·크레페",
+   "address": "전남광주통합특별시 담양군 월산면 담장로 67",
+   "lat": 35.330408,
+   "lng": 126.967906,
+   "naver_url": "https://map.naver.com/p/search/%EB%8B%B4%EC%96%91%20%EC%9B%94%EC%82%B0%EB%A9%B4%20%EB%B0%80%ED%81%AC%EB%A0%88%ED%8E%98",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/1VvnVNLsy4I",
+   "video_title": "광주 근교 카페 담양 밀크레페",
+   "video_date": "2026-09-04",
+   "video_id": "1VvnVNLsy4I",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "1VvnVNLsy4I",
+     "url": "https://www.youtube.com/shorts/1VvnVNLsy4I",
+     "title": "광주 근교 카페 담양 밀크레페",
+     "date": "2026-09-04",
+     "views": 216
+    }
+   ]
+  },
+  {
+   "id": "r289",
+   "name": "고메스퀘어 광주상무점",
+   "count": 0,
+   "users": [],
+   "category": "고기·구이",
+   "area": "상무지구",
+   "note": "상무지구 삼겹살·아이스크림 후식",
+   "address": "전남광주통합특별시 서구 운천로 261",
+   "lat": 35.155932,
+   "lng": 126.853997,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B3%A0%EB%A9%94%EC%8A%A4%ED%80%98%EC%96%B4%20%EA%B4%91%EC%A3%BC%EC%83%81%EB%AC%B4%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/USHoY9ZibQo",
+   "video_title": "상무지구 삼겹살 고기 맛집 후식 아이스크림도 맛있어요 고메스퀘어 주차도 가능!",
+   "video_date": "2026-09-02",
+   "video_id": "USHoY9ZibQo",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "USHoY9ZibQo",
+     "url": "https://www.youtube.com/shorts/USHoY9ZibQo",
+     "title": "상무지구 삼겹살 고기 맛집 후식 아이스크림도 맛있어요 고메스퀘어 주차도 가능!",
+     "date": "2026-09-02",
+     "views": 1390
+    }
+   ]
+  },
+  {
+   "id": "r290",
+   "name": "이런저런",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "양림동",
+   "note": "양림동 감성 카페 — 김밥·맥주·오니기리",
+   "address": "전남광주통합특별시 남구 사직안길 14",
+   "lat": 35.143506,
+   "lng": 126.913153,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9D%B4%EB%9F%B0%EC%A0%80%EB%9F%B0",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/TBQFKH4wfb8",
+   "video_title": "이런거 저런거 다 있는 양림동 감성 카페 이런저런",
+   "video_date": "2026-08-31",
+   "video_id": "TBQFKH4wfb8",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "TBQFKH4wfb8",
+     "url": "https://www.youtube.com/shorts/TBQFKH4wfb8",
+     "title": "이런거 저런거 다 있는 양림동 감성 카페 이런저런",
+     "date": "2026-08-31",
+     "views": 1252
+    }
+   ]
+  },
+  {
+   "id": "r291",
+   "name": "카페이장님댁",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "담양 가사문학면",
+   "note": "담양 가사문학면 카페 이장님댁 — 고양이·물멍",
+   "address": "전남광주통합특별시 담양군 가사문학면 백아로 2609-14",
+   "lat": 35.130982,
+   "lng": 127.086033,
+   "naver_url": "https://map.naver.com/p/search/%EB%8B%B4%EC%96%91%20%EA%B0%80%EC%82%AC%EB%AC%B8%ED%95%99%EB%A9%B4%20%EC%B9%B4%ED%8E%98%EC%9D%B4%EC%9E%A5%EB%8B%98%EB%8C%81",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/NyrVp0NsaFA",
+   "video_title": "광주 근교 카페 담양 냥집사님들 필수코스 이장님댁 물멍 산멍 고양이멍 힐링 그자체에요 ㅎㅎ",
+   "video_date": "2026-08-29",
+   "video_id": "NyrVp0NsaFA",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "NyrVp0NsaFA",
+     "url": "https://www.youtube.com/shorts/NyrVp0NsaFA",
+     "title": "광주 근교 카페 담양 냥집사님들 필수코스 이장님댁 물멍 산멍 고양이멍 힐링 그자체에요 ㅎㅎ",
+     "date": "2026-08-29",
+     "views": 526
+    }
+   ]
+  },
+  {
+   "id": "r292",
+   "name": "야타이신주",
+   "count": 0,
+   "users": [],
+   "category": "술집·이자카야",
+   "area": "상무지구",
+   "note": "상무지구 요리주점 — 지도엔 '야타이산큐'만 검색되어 동일 매장 확인 불가, 좌표 미확인",
+   "address": "",
+   "lat": null,
+   "lng": null,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%95%BC%ED%83%80%EC%9D%B4%EC%8B%A0%EC%A3%BC",
+   "verified_tier": "visited",
+   "coord_source": null,
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/6OZf4t9OQoc",
+   "video_title": "광주 상무지구 육각형술집 가볍게 2차 가실분 여기로 가세요 #맛집",
+   "video_date": "2026-08-29",
+   "video_id": "6OZf4t9OQoc",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "6OZf4t9OQoc",
+     "url": "https://www.youtube.com/shorts/6OZf4t9OQoc",
+     "title": "광주 상무지구 육각형술집 가볍게 2차 가실분 여기로 가세요 #맛집",
+     "date": "2026-08-29",
+     "views": 1262
+    }
+   ]
+  },
+  {
+   "id": "r293",
+   "name": "할머니학화호도과자 본점",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "천안",
+   "note": "천안 할머니 학화 호두과자 본점 — 영상 표기 '학화호두과자'",
+   "address": "충남 천안시 동남구 만남로 62",
+   "lat": 36.81902,
+   "lng": 127.159104,
+   "naver_url": "https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%ED%95%A0%EB%A8%B8%EB%8B%88%ED%95%99%ED%99%94%ED%98%B8%EB%8F%84%EA%B3%BC%EC%9E%90%20%EB%B3%B8%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/CAroX05ivUU",
+   "video_title": "천안은 호두과자지요~~ 근처 놀러가면 이거꼭 먹고 오기 찜",
+   "video_date": "2026-08-29",
+   "video_id": "CAroX05ivUU",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "CAroX05ivUU",
+     "url": "https://www.youtube.com/shorts/CAroX05ivUU",
+     "title": "천안은 호두과자지요~~ 근처 놀러가면 이거꼭 먹고 오기 찜",
+     "date": "2026-08-29",
+     "views": 1266
+    }
+   ]
+  },
+  {
+   "id": "r294",
+   "name": "천리향 본점",
+   "count": 0,
+   "users": [],
+   "category": "중식·면·분식",
+   "area": "쌍촌동",
+   "note": "광주 서구 양꼬치 천리향 본점",
+   "address": "전남광주통합특별시 서구 상무대로868번길 22-1",
+   "lat": 35.148137,
+   "lng": 126.857466,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B2%9C%EB%A6%AC%ED%96%A5%20%EB%B3%B8%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/7DiVKFHkNK8",
+   "video_title": "광주 양꼬치는 여기 저장하세요 #맛집",
+   "video_date": "2026-08-27",
+   "video_id": "7DiVKFHkNK8",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "7DiVKFHkNK8",
+     "url": "https://www.youtube.com/shorts/7DiVKFHkNK8",
+     "title": "광주 양꼬치는 여기 저장하세요 #맛집",
+     "date": "2026-08-27",
+     "views": 353
+    }
+   ]
+  },
+  {
+   "id": "r295",
+   "name": "코튼드수플레",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "담양 고서면",
+   "note": "담양 고서면 수플레 카페 — 13:00 오픈, 월 휴무",
+   "address": "전남광주통합특별시 담양군 고서면 가사문학로 327",
+   "lat": 35.223321,
+   "lng": 126.973526,
+   "naver_url": "https://map.naver.com/p/search/%EB%8B%B4%EC%96%91%20%EA%B3%A0%EC%84%9C%EB%A9%B4%20%EC%BD%94%ED%8A%BC%EB%93%9C%EC%88%98%ED%94%8C%EB%A0%88",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/x9vz9ghxzfU",
+   "video_title": "담양 코튼드수플레 #맛집 #여행 #카페",
+   "video_date": "2026-08-26",
+   "video_id": "x9vz9ghxzfU",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "x9vz9ghxzfU",
+     "url": "https://www.youtube.com/shorts/x9vz9ghxzfU",
+     "title": "담양 코튼드수플레 #맛집 #여행 #카페",
+     "date": "2026-08-26",
+     "views": 200
+    }
+   ]
+  },
+  {
+   "id": "r296",
+   "name": "고강정전통한과식닭강정 광주동천본점",
+   "count": 0,
+   "users": [],
+   "category": "중식·면·분식",
+   "area": "동천동",
+   "note": "광주 닭강정 고강정 — 지도 표기 '고강정전통한과식닭강정 광주동천본점'",
+   "address": "전남광주통합특별시 서구 유림로98번길 3",
+   "lat": 35.171296,
+   "lng": 126.864443,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B3%A0%EA%B0%95%EC%A0%95%EC%A0%84%ED%86%B5%ED%95%9C%EA%B3%BC%EC%8B%9D%EB%8B%AD%EA%B0%95%EC%A0%95%20%EA%B4%91%EC%A3%BC%EB%8F%99%EC%B2%9C%EB%B3%B8%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/W_nxJwkTxt8",
+   "video_title": "야구장갈때 꼭 사가세요 식어도 맛남 광주 닭강정 맛집",
+   "video_date": "2026-08-25",
+   "video_id": "W_nxJwkTxt8",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "W_nxJwkTxt8",
+     "url": "https://www.youtube.com/shorts/W_nxJwkTxt8",
+     "title": "야구장갈때 꼭 사가세요 식어도 맛남 광주 닭강정 맛집",
+     "date": "2026-08-25",
+     "views": 1123
+    }
+   ]
+  },
+  {
+   "id": "r297",
+   "name": "교토 오니마루 신세계백화점 강남점",
+   "count": 0,
+   "users": [],
+   "category": "일식",
+   "area": "서울 신세계 강남",
+   "note": "신세계백화점 강남점 오니기리",
+   "address": "서울특별시 서초구 신반포로 176 샤넬 화장품 - 신세계백화점 강남점 B1층",
+   "lat": 37.504998,
+   "lng": 127.00423,
+   "naver_url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%8B%A0%EC%84%B8%EA%B3%84%20%EA%B0%95%EB%82%A8%20%EA%B5%90%ED%86%A0%20%EC%98%A4%EB%8B%88%EB%A7%88%EB%A3%A8%20%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90%20%EA%B0%95%EB%82%A8%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "google",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/OwQkBfaLje8",
+   "video_title": "강남 고속터미널 버스타시는분들 이거 무조건 꼭 드세요 오니기리 맛집 교토오니마루",
+   "video_date": "2026-08-24",
+   "video_id": "OwQkBfaLje8",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "OwQkBfaLje8",
+     "url": "https://www.youtube.com/shorts/OwQkBfaLje8",
+     "title": "강남 고속터미널 버스타시는분들 이거 무조건 꼭 드세요 오니기리 맛집 교토오니마루",
+     "date": "2026-08-24",
+     "views": 1361
+    }
+   ]
+  },
+  {
+   "id": "r298",
+   "name": "주포수산",
+   "count": 0,
+   "users": [],
+   "category": "회·해산물",
+   "area": "전남 함평",
+   "note": "함평 주포로 민물장어 — 화 휴무",
+   "address": "전남광주통합특별시 함평군 함평읍 주포로 563",
+   "lat": 35.087235,
+   "lng": 126.446963,
+   "naver_url": "https://map.naver.com/p/search/%EC%A0%84%EB%82%A8%20%ED%95%A8%ED%8F%89%20%EC%A3%BC%ED%8F%AC%EC%88%98%EC%82%B0",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/mhtBbefDC50",
+   "video_title": "광주 근교 함평 장어 맛집 주포수산 민물장어",
+   "video_date": "2026-08-24",
+   "video_id": "mhtBbefDC50",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "mhtBbefDC50",
+     "url": "https://www.youtube.com/shorts/mhtBbefDC50",
+     "title": "광주 근교 함평 장어 맛집 주포수산 민물장어",
+     "date": "2026-08-24",
+     "views": 274
+    }
+   ]
+  },
+  {
+   "id": "r299",
+   "name": "똔꼬집 한우곱창 본점",
+   "count": 0,
+   "users": [],
+   "category": "고기·구이",
+   "area": "금호동",
+   "note": "금호동 한우곱창 본점 — 금호 주차빌딩 2시간 무료",
+   "address": "전남광주통합특별시 서구 금화로85번길 4-28",
+   "lat": 35.133385,
+   "lng": 126.858854,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%98%94%EA%BC%AC%EC%A7%91%20%ED%95%9C%EC%9A%B0%EA%B3%B1%EC%B0%BD%20%EB%B3%B8%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/EuNwJ-FahL8",
+   "video_title": "광주 곱창맛집 똔꼬집 주차무료",
+   "video_date": "2026-08-22",
+   "video_id": "EuNwJ-FahL8",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "EuNwJ-FahL8",
+     "url": "https://www.youtube.com/shorts/EuNwJ-FahL8",
+     "title": "광주 곱창맛집 똔꼬집 주차무료",
+     "date": "2026-08-22",
+     "views": 208
+    }
+   ]
+  },
+  {
+   "id": "r300",
+   "name": "찰리버거",
+   "count": 0,
+   "users": [],
+   "category": "양식·피자",
+   "area": "무안",
+   "note": "무안 수제버거",
+   "address": "전라남도 무안군 면성1길 33",
+   "lat": 34.992374,
+   "lng": 126.477452,
+   "naver_url": "https://map.naver.com/p/search/%EB%AC%B4%EC%95%88%20%EC%B0%B0%EB%A6%AC%EB%B2%84%EA%B1%B0",
+   "verified_tier": "visited",
+   "coord_source": "google",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/LCr3GNQdkeQ",
+   "video_title": "전남 무안 수제버거 맛집 찰리버거",
+   "video_date": "2026-08-21",
+   "video_id": "LCr3GNQdkeQ",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "LCr3GNQdkeQ",
+     "url": "https://www.youtube.com/shorts/LCr3GNQdkeQ",
+     "title": "전남 무안 수제버거 맛집 찰리버거",
+     "date": "2026-08-21",
+     "views": 349
+    }
+   ]
+  },
+  {
+   "id": "r301",
+   "name": "바람섬",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "전북 부안",
+   "note": "부안 변산면 브런치 카페",
+   "address": "전북특별자치도 부안군 변산면 변산로 3301",
+   "lat": 35.593835,
+   "lng": 126.490401,
+   "naver_url": "https://map.naver.com/p/search/%EC%A0%84%EB%B6%81%20%EB%B6%80%EC%95%88%20%EB%B0%94%EB%9E%8C%EC%84%AC",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/MkTD-uTETds",
+   "video_title": "전북 부안 브런치 맛집 카페 바람섬",
+   "video_date": "2026-08-20",
+   "video_id": "MkTD-uTETds",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "MkTD-uTETds",
+     "url": "https://www.youtube.com/shorts/MkTD-uTETds",
+     "title": "전북 부안 브런치 맛집 카페 바람섬",
+     "date": "2026-08-20",
+     "views": 1257
+    }
+   ]
+  },
+  {
+   "id": "r302",
+   "name": "마일드스탠다드",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "동명동",
+   "note": "동명동 카페 — 밤 10시까지(금·토 12시)",
+   "address": "전남광주통합특별시 동구 동계천로 159-11",
+   "lat": 35.149715,
+   "lng": 126.926296,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%A7%88%EC%9D%BC%EB%93%9C%EC%8A%A4%ED%83%A0%EB%8B%A4%EB%93%9C",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/FQbFxVDYRHw",
+   "video_title": "광주 동명동 카페 마일드스탠다드",
+   "video_date": "2026-08-19",
+   "video_id": "FQbFxVDYRHw",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "FQbFxVDYRHw",
+     "url": "https://www.youtube.com/shorts/FQbFxVDYRHw",
+     "title": "광주 동명동 카페 마일드스탠다드",
+     "date": "2026-08-19",
+     "views": 381
+    }
+   ]
+  },
+  {
+   "id": "r303",
+   "name": "H5NG(홍)",
+   "count": 0,
+   "users": [],
+   "category": "중식·면·분식",
+   "area": "서울 해방촌",
+   "note": "서울 해방촌 신흥시장 중식당 — 지도 표기 H5NG(홍)",
+   "address": "서울특별시 용산구 신흥로 95-17",
+   "lat": 37.545092,
+   "lng": 126.984977,
+   "naver_url": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%ED%95%B4%EB%B0%A9%EC%B4%8C%20H5NG%28%ED%99%8D%29",
+   "verified_tier": "visited",
+   "coord_source": "google",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/gXOfdZrRzu0",
+   "video_title": "해방촌 신흥시장 맛집 H5NG 서울 중식당 맛집",
+   "video_date": "2026-08-14",
+   "video_id": "gXOfdZrRzu0",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "gXOfdZrRzu0",
+     "url": "https://www.youtube.com/shorts/gXOfdZrRzu0",
+     "title": "해방촌 신흥시장 맛집 H5NG 서울 중식당 맛집",
+     "date": "2026-08-14",
+     "views": 1708
+    }
+   ]
+  },
+  {
+   "id": "r304",
+   "name": "런오브더밀",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "동명동",
+   "note": "동명동 카페 런오브더밀 — 밤늦게까지 (영상 표기 '른오브더밀')",
+   "address": "광주광역시 동구 장동 103 10번지 1층",
+   "lat": 35.147444,
+   "lng": 126.922326,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%9F%B0%EC%98%A4%EB%B8%8C%EB%8D%94%EB%B0%80",
+   "verified_tier": "visited",
+   "coord_source": "google",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/bJAhgC3QFBw",
+   "video_title": "광주 동명동 첨단 지브리감성 카페",
+   "video_date": "2026-08-12",
+   "video_id": "bJAhgC3QFBw",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "bJAhgC3QFBw",
+     "url": "https://www.youtube.com/shorts/bJAhgC3QFBw",
+     "title": "광주 동명동 첨단 지브리감성 카페",
+     "date": "2026-08-12",
+     "views": 268
+    }
+   ]
+  },
+  {
+   "id": "r305",
+   "name": "카키노키",
+   "count": 0,
+   "users": [],
+   "category": "일식",
+   "area": "동명동",
+   "note": "동명동 돈까스 — 11:30~21:00, ACC 주차 1시간",
+   "address": "전남광주통합특별시 동구 장동로 23-57",
+   "lat": 35.149054,
+   "lng": 126.924275,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%B9%B4%ED%82%A4%EB%85%B8%ED%82%A4",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/5AtDvqOp-ZI",
+   "video_title": "광주 동명동 돈까스 맛집 카키노키",
+   "video_date": "2026-08-10",
+   "video_id": "5AtDvqOp-ZI",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "5AtDvqOp-ZI",
+     "url": "https://www.youtube.com/shorts/5AtDvqOp-ZI",
+     "title": "광주 동명동 돈까스 맛집 카키노키",
+     "date": "2026-08-10",
+     "views": 538
+    }
+   ]
+  },
+  {
+   "id": "r306",
+   "name": "목화식당",
+   "count": 0,
+   "users": [],
+   "category": "한식·백반",
+   "area": "첨단·동명동",
+   "note": "광주 첨단·동명동 식당으로 소개 — 지도에서 '목화식당' 미확인('목하식당'만 검색), 좌표 미확인",
+   "address": "",
+   "lat": null,
+   "lng": null,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%AA%A9%ED%99%94%EC%8B%9D%EB%8B%B9",
+   "verified_tier": "visited",
+   "coord_source": null,
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/VDe95eKpQ-8",
+   "video_title": "광주 맛집 목화식당 (첨단) 동명동도 있어요 데이트 코스 추천!!",
+   "video_date": "2026-08-10",
+   "video_id": "VDe95eKpQ-8",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "VDe95eKpQ-8",
+     "url": "https://www.youtube.com/shorts/VDe95eKpQ-8",
+     "title": "광주 맛집 목화식당 (첨단) 동명동도 있어요 데이트 코스 추천!!",
+     "date": "2026-08-10",
+     "views": 1022
+    }
+   ]
+  },
+  {
+   "id": "r307",
+   "name": "눈치 금호점",
+   "count": 0,
+   "users": [],
+   "category": "카페·기타",
+   "area": "금호동",
+   "note": "금호동 롤크레이프 카페 눈치 금호점",
+   "address": "전남광주통합특별시 서구 금화로73번길 10-1",
+   "lat": 35.1333,
+   "lng": 126.85698,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%88%88%EC%B9%98%20%EA%B8%88%ED%98%B8%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/8nB9kfUJbpc",
+   "video_title": "대존맛 롤크레이프 맛집 광주 나주 카페 눈치",
+   "video_date": "2026-08-07",
+   "video_id": "8nB9kfUJbpc",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "8nB9kfUJbpc",
+     "url": "https://www.youtube.com/shorts/8nB9kfUJbpc",
+     "title": "대존맛 롤크레이프 맛집 광주 나주 카페 눈치",
+     "date": "2026-08-07",
+     "views": 1957
+    }
+   ]
+  },
+  {
+   "id": "r308",
+   "name": "해탄 나주혁신도시점",
+   "count": 0,
+   "users": [],
+   "category": "한식·백반",
+   "area": "나주 혁신도시",
+   "note": "나주 혁신도시 점심집 해탄",
+   "address": "전남광주통합특별시 나주시 상야1길 7",
+   "lat": 35.022482,
+   "lng": 126.786168,
+   "naver_url": "https://map.naver.com/p/search/%EB%82%98%EC%A3%BC%20%ED%98%81%EC%8B%A0%EB%8F%84%EC%8B%9C%20%ED%95%B4%ED%83%84%20%EB%82%98%EC%A3%BC%ED%98%81%EC%8B%A0%EB%8F%84%EC%8B%9C%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/UKXdqfExJo0",
+   "video_title": "광주근교 나주 점심 맛집 해탄",
+   "video_date": "2026-08-06",
+   "video_id": "UKXdqfExJo0",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "UKXdqfExJo0",
+     "url": "https://www.youtube.com/shorts/UKXdqfExJo0",
+     "title": "광주근교 나주 점심 맛집 해탄",
+     "date": "2026-08-06",
+     "views": 1636
+    }
+   ]
+  },
+  {
+   "id": "r309",
+   "name": "포레지아",
+   "count": 0,
+   "users": [],
+   "category": "고기·구이",
+   "area": "나주",
+   "note": "나주 캠핑장형 바베큐(포레지아) — 셀프바",
+   "address": "전남광주통합특별시 나주시 경현길 65",
+   "lat": 35.036618,
+   "lng": 126.70513,
+   "naver_url": "https://map.naver.com/p/search/%EB%82%98%EC%A3%BC%20%ED%8F%AC%EB%A0%88%EC%A7%80%EC%95%84",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/XPkMHyQh4LU",
+   "video_title": "광주 근교 초가성비 바베큐 캠핑장",
+   "video_date": "2026-08-06",
+   "video_id": "XPkMHyQh4LU",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "XPkMHyQh4LU",
+     "url": "https://www.youtube.com/shorts/XPkMHyQh4LU",
+     "title": "광주 근교 초가성비 바베큐 캠핑장",
+     "date": "2026-08-06",
+     "views": 208
+    }
+   ]
+  },
+  {
+   "id": "r310",
+   "name": "무안국밥",
+   "count": 0,
+   "users": [],
+   "category": "국밥·곰탕·탕",
+   "area": "전남 무안",
+   "note": "무안읍 면성1길 국밥집 무안국밥",
+   "address": "전남광주통합특별시 무안군 무안읍 면성1길 118",
+   "lat": 34.98781,
+   "lng": 126.473629,
+   "naver_url": "https://map.naver.com/p/search/%EC%A0%84%EB%82%A8%20%EB%AC%B4%EC%95%88%20%EB%AC%B4%EC%95%88%EA%B5%AD%EB%B0%A5",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "전남",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/y777xqasppE",
+   "video_title": "무안군 무안읍 면성1길 118 1층 국밥집 이름이 무안국밥임",
+   "video_date": "2026-08-04",
+   "video_id": "y777xqasppE",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "y777xqasppE",
+     "url": "https://www.youtube.com/shorts/y777xqasppE",
+     "title": "무안군 무안읍 면성1길 118 1층 국밥집 이름이 무안국밥임",
+     "date": "2026-08-04",
+     "views": 1942
+    }
+   ]
+  },
+  {
+   "id": "r311",
+   "name": "오리엔 하이원그랜드호텔",
+   "count": 0,
+   "users": [],
+   "category": "한식·백반",
+   "area": "강원 정선",
+   "note": "정선 하이원그랜드호텔 오리엔",
+   "address": "강원특별자치도 정선군 사북읍 하이원길 265",
+   "lat": 37.21289,
+   "lng": 128.822072,
+   "naver_url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EC%A0%95%EC%84%A0%20%EC%98%A4%EB%A6%AC%EC%97%94%20%ED%95%98%EC%9D%B4%EC%9B%90%EA%B7%B8%EB%9E%9C%EB%93%9C%ED%98%B8%ED%85%94",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/LMk17eJBPCM",
+   "video_title": "강원도 정선 하이원리조트 강원랜드 호텔 4층 오리엔",
+   "video_date": "2026-08-04",
+   "video_id": "LMk17eJBPCM",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "LMk17eJBPCM",
+     "url": "https://www.youtube.com/shorts/LMk17eJBPCM",
+     "title": "강원도 정선 하이원리조트 강원랜드 호텔 4층 오리엔",
+     "date": "2026-08-04",
+     "views": 1886
+    }
+   ]
+  },
+  {
+   "id": "r312",
+   "name": "현대메밀",
+   "count": 0,
+   "users": [],
+   "category": "중식·면·분식",
+   "area": "강원 춘천",
+   "note": "춘천 현지인 추천 메밀집(현대메밀)",
+   "address": "강원특별자치도 춘천시 남춘로5번길 29-1",
+   "lat": 37.863321,
+   "lng": 127.726836,
+   "naver_url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EC%B6%98%EC%B2%9C%20%ED%98%84%EB%8C%80%EB%A9%94%EB%B0%80",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/qwIbD40chWY",
+   "video_title": "춘천현대메밀 현지인 추천맛집",
+   "video_date": "2026-07-30",
+   "video_id": "qwIbD40chWY",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "qwIbD40chWY",
+     "url": "https://www.youtube.com/shorts/qwIbD40chWY",
+     "title": "춘천현대메밀 현지인 추천맛집",
+     "date": "2026-07-30",
+     "views": 2272
+    }
+   ]
+  },
+  {
+   "id": "r313",
+   "name": "대운식당",
+   "count": 0,
+   "users": [],
+   "category": "한식·백반",
+   "area": "강원 정선",
+   "note": "정선 여량면 대운식당 — 레일바이크 근처",
+   "address": "강원특별자치도 정선군 여량면 노추산로 775",
+   "lat": 37.516067,
+   "lng": 128.730628,
+   "naver_url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EC%A0%95%EC%84%A0%20%EB%8C%80%EC%9A%B4%EC%8B%9D%EB%8B%B9",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/xWp6c4Skj2k",
+   "video_title": "정선 레일바이크 맛집 대운식당",
+   "video_date": "2026-07-30",
+   "video_id": "xWp6c4Skj2k",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "xWp6c4Skj2k",
+     "url": "https://www.youtube.com/shorts/xWp6c4Skj2k",
+     "title": "정선 레일바이크 맛집 대운식당",
+     "date": "2026-07-30",
+     "views": 1698
+    }
+   ]
+  },
+  {
+   "id": "r314",
+   "name": "토담숯불닭갈비",
+   "count": 0,
+   "users": [],
+   "category": "고기·구이",
+   "area": "강원 춘천",
+   "note": "춘천 신북읍 숯불닭갈비",
+   "address": "강원특별자치도 춘천시 신북읍 신샘밭로 662",
+   "lat": 37.929417,
+   "lng": 127.783145,
+   "naver_url": "https://map.naver.com/p/search/%EA%B0%95%EC%9B%90%20%EC%B6%98%EC%B2%9C%20%ED%86%A0%EB%8B%B4%EC%88%AF%EB%B6%88%EB%8B%AD%EA%B0%88%EB%B9%84",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "기타",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/_0k0K3OqfZA",
+   "video_title": "AI 돌려서 맛집 다녀왔어요 토담숯불닭갈비",
+   "video_date": "2026-07-28",
+   "video_id": "_0k0K3OqfZA",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "_0k0K3OqfZA",
+     "url": "https://www.youtube.com/shorts/_0k0K3OqfZA",
+     "title": "AI 돌려서 맛집 다녀왔어요 토담숯불닭갈비",
+     "date": "2026-07-28",
+     "views": 376
+    }
+   ]
+  },
+  {
+   "id": "r315",
+   "name": "미노루",
+   "count": 0,
+   "users": [],
+   "category": "술집·이자카야",
+   "area": "동명동",
+   "note": "동명동 이자카야 미노루",
+   "address": "전남광주통합특별시 동구 동명로25번길 7-2",
+   "lat": 35.151477,
+   "lng": 126.922849,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%AF%B8%EB%85%B8%EB%A3%A8",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/VLdF3QQe8dA",
+   "video_title": "동명동 맛집 이자카야 미노루",
+   "video_date": "2026-07-25",
+   "video_id": "VLdF3QQe8dA",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "VLdF3QQe8dA",
+     "url": "https://www.youtube.com/shorts/VLdF3QQe8dA",
+     "title": "동명동 맛집 이자카야 미노루",
+     "date": "2026-07-25",
+     "views": 225
+    }
+   ]
+  },
+  {
+   "id": "r316",
+   "name": "부리나바베큐치킨 화정점",
+   "count": 0,
+   "users": [],
+   "category": "술집·이자카야",
+   "area": "화정동",
+   "note": "화정동 치킨·호프(영상 표기 '부리나치킨 광주화정점')",
+   "address": "전남광주통합특별시 서구 월드컵4강로128번길 2",
+   "lat": 35.147847,
+   "lng": 126.871965,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%B6%80%EB%A6%AC%EB%82%98%EB%B0%94%EB%B2%A0%ED%81%90%EC%B9%98%ED%82%A8%20%ED%99%94%EC%A0%95%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/4mmtxH2OhJM",
+   "video_title": "아~~~저번주에갔는데 오늘 또 갈까 고민중… 부리나치킨 광주화정점",
+   "video_date": "2026-07-21",
+   "video_id": "4mmtxH2OhJM",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "4mmtxH2OhJM",
+     "url": "https://www.youtube.com/shorts/4mmtxH2OhJM",
+     "title": "아~~~저번주에갔는데 오늘 또 갈까 고민중… 부리나치킨 광주화정점",
+     "date": "2026-07-21",
+     "views": 288
+    }
+   ]
+  },
+  {
+   "id": "r317",
+   "name": "베비에르 롯데백화점 광주점",
+   "count": 0,
+   "users": [],
+   "category": "양식·피자",
+   "area": "광주 롯데백화점",
+   "note": "롯데백화점 광주점 지하 1층 통살 새우버거",
+   "address": "전남광주통합특별시 동구 독립로 268",
+   "lat": 35.154526,
+   "lng": 126.911976,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EB%B2%A0%EB%B9%84%EC%97%90%EB%A5%B4%20%EB%A1%AF%EB%8D%B0%EB%B0%B1%ED%99%94%EC%A0%90%20%EA%B4%91%EC%A3%BC%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/KEA3emiPIJQ",
+   "video_title": "베비에르 롯데백화점 광주점 통살새우버거",
+   "video_date": "2026-07-20",
+   "video_id": "KEA3emiPIJQ",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "KEA3emiPIJQ",
+     "url": "https://www.youtube.com/shorts/KEA3emiPIJQ",
+     "title": "베비에르 롯데백화점 광주점 통살새우버거",
+     "date": "2026-07-20",
+     "views": 331
+    }
+   ]
+  },
+  {
+   "id": "r318",
+   "name": "유씨네본가누룽지삼계탕 수완점",
+   "count": 0,
+   "users": [],
+   "category": "한식·백반",
+   "area": "수완지구",
+   "note": "광산구 북문대로 누룽지 삼계탕 수완점",
+   "address": "전남광주통합특별시 광산구 북문대로 561",
+   "lat": 35.202924,
+   "lng": 126.838015,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%9C%A0%EC%94%A8%EB%84%A4%EB%B3%B8%EA%B0%80%EB%88%84%EB%A3%BD%EC%A7%80%EC%82%BC%EA%B3%84%ED%83%95%20%EC%88%98%EC%99%84%EC%A0%90",
+   "verified_tier": "visited",
+   "coord_source": "kakao",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/myvscTmJ_k8",
+   "video_title": "광주 복날 삼계탕은 여기!",
+   "video_date": "2026-07-13",
+   "video_id": "myvscTmJ_k8",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "myvscTmJ_k8",
+     "url": "https://www.youtube.com/shorts/myvscTmJ_k8",
+     "title": "광주 복날 삼계탕은 여기!",
+     "date": "2026-07-13",
+     "views": 319
+    }
+   ]
+  },
+  {
+   "id": "r319",
+   "name": "신바람곱창",
+   "count": 0,
+   "users": [],
+   "category": "고기·구이",
+   "area": "동구 문화전당",
+   "note": "동구 문화전당로 야채곱창 — 16:30~01:00",
+   "address": "전남광주통합특별시 동구 문화전당로35번길 11",
+   "lat": 35.145352,
+   "lng": 126.917952,
+   "naver_url": "https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%8B%A0%EB%B0%94%EB%9E%8C%EA%B3%B1%EC%B0%BD",
+   "verified_tier": "visited",
+   "coord_source": "google",
+   "region": "광주",
+   "visited": true,
+   "video_url": "https://www.youtube.com/shorts/_q4W40gACwg",
+   "video_title": "광주에서 곱창 먹는데 여길 안 왔다고???",
+   "video_date": "2026-07-09",
+   "video_id": "_q4W40gACwg",
+   "video_count": 1,
+   "videos": [
+    {
+     "id": "_q4W40gACwg",
+     "url": "https://www.youtube.com/shorts/_q4W40gACwg",
+     "title": "광주에서 곱창 먹는데 여길 안 왔다고???",
+     "date": "2026-07-09",
+     "views": 450
+    }
+   ]
   }
  ]
 }
