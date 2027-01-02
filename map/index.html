@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>🍜 진짜 검증된 광주 맛집 지도</title>
-<meta name="description" content="스레드 댓글 144개(120명)에서 나온 진짜 검증된 광주 맛집 220곳 · 2회 이상 추천 37곳 지도">
+<meta name="description" content="스레드 댓글 144개(120명)에서 나온 검증된 광주 맛집 221곳 + 유튜브 @matmozip 직접 방문 영상 107개(100곳)를 담은 지도 · 🎬 직접 방문 필터">
 <meta property="og:title" content="🍜 진짜 검증된 광주 맛집 지도">
-<meta property="og:description" content="스레드 댓글 144개(120명) 집계 · 광주 맛집 220곳 (2회+ 검증 37곳)">
+<meta property="og:description" content="스레드 댓글 144개(120명) 검증 맛집 221곳 + 🎬 직접 방문 영상 100곳 · 총 319곳 지도">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -32,6 +32,7 @@ h1{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.02em;font-weight:80
 .stat-inline{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .stat-pill{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#eef1f5;color:#374151;white-space:nowrap}
 .stat-pill.hot{background:#fff1eb;color:#c2410c}
+.stat-pill.vis{background:#e6f4f1;color:#0f766e}
 /* threads shortcut */
 .stat-inline .threads-cta{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:28px;background:#0b0b0c;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;padding:5px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.18)}
 .stat-inline .threads-cta:hover{background:#2a2c31}
@@ -72,11 +73,13 @@ h1{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.02em;font-weight:80
 .card:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .rank{flex:0 0 34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff}
 .rank.c5{background:var(--c5);font-size:15px}.rank.c4{background:var(--c4)}.rank.c3{background:var(--c3)}.rank.c2{background:var(--c2)}.rank.c1{background:var(--c1);font-size:12px}
+.rank.vis{background:#0f766e;font-size:15px}
 .card-main{flex:1;min-width:0}
 .card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .name{font-size:16px;font-weight:800;letter-spacing:-.01em}
 .badge{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;color:#fff;white-space:nowrap}
 .badge.c5{background:var(--c5)}.badge.c4{background:var(--c4)}.badge.c3{background:var(--c3)}.badge.c2{background:var(--c2)}.badge.c1{background:var(--c1)}
+.badge.visited{background:#0f766e}
 .cat{font-size:11px;font-weight:700;color:#4b5563;background:#eef1f5;padding:2px 7px;border-radius:6px;white-space:nowrap}
 .meta{font-size:12.5px;color:#4b5563;margin-top:3px;word-break:keep-all;overflow-wrap:anywhere}
 .meta .area{font-weight:700;color:#374151}
@@ -87,6 +90,8 @@ h1{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.02em;font-weight:80
 .nv{border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800;padding:9px 11px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:38px}
 .nv:active{opacity:.9}
 .nv.ghost{background:#eef1f5;color:#374151;font-weight:700;font-size:11.5px;padding:7px 9px;min-height:0}
+.vid{border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:12.5px;font-weight:800;padding:9px 11px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:38px}
+.vid:active{opacity:.9}
 .nocoord{font-size:11px;color:var(--muted);text-align:center}
 .empty{background:#fff;border:1px dashed #cfd5dd;border-radius:var(--radius);padding:26px 16px;text-align:center;color:var(--muted);font-size:13.5px}
 footer.foot{max-width:1240px;margin:0 auto;padding:0 14px 34px;font-size:12px;color:var(--muted);line-height:1.6}
@@ -125,12 +130,14 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
 .pin.c3{width:34px;height:34px;font-size:14px;background:var(--c3)}
 .pin.c2{width:30px;height:30px;font-size:13px;background:var(--c2)}
 .pin.c1{width:22px;height:22px;font-size:11px;background:var(--c1)}
+.pin.vis{width:30px;height:30px;font-size:13px;background:#0f766e}
 .leaflet-popup-content{margin:12px 14px 12px 12px;font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif}
 .pop-name{font-size:16px;font-weight:800;margin:0 0 4px;line-height:1.3}
 .pop-row{font-size:12.5px;color:#4b5563;margin-top:2px;word-break:keep-all}
 .pop-note{font-size:12.5px;color:#374151;margin-top:5px;word-break:keep-all}
 .pop-users{font-size:11.5px;color:var(--muted);margin-top:4px}
 .pop-btn{display:block;margin-top:10px;background:var(--accent);color:#fff;text-align:center;font-weight:800;font-size:14px;padding:10px 12px;border-radius:10px;text-decoration:none}
+.pop-btn.vid{background:#0f766e;margin-top:6px}
 .leaflet-popup-content-wrapper{border-radius:12px}
 .me-dot{width:16px;height:16px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 3px rgba(37,99,235,.25)}
 </style>
@@ -144,6 +151,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     <div class="stat-inline">
       <span class="stat-pill" id="pill-total">총 220곳</span>
       <span class="stat-pill hot" id="pill-top">2회+ 검증 37곳</span>
+      <span class="stat-pill vis" id="pill-visited">🎬 직접 방문 0곳</span>
       <span class="stat-pill" id="pill-coord">지도 좌표 확인 193곳</span>
       <a class="threads-cta" href="https://www.threads.com/@_j_choice/post/DhUO67KklKC" target="_blank" rel="noopener noreferrer">🧵 스레드 원글 보기 · 맛집 추가 추천 →</a>
     </div>
@@ -153,6 +161,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
       <div class="seg" role="tablist" aria-label="보기 전환">
         <button id="view-top" class="on" role="tab" aria-selected="true">🔥 검증 TOP 37 (2회+)</button>
         <button id="view-all" role="tab" aria-selected="false">전체 220곳</button>
+        <button id="view-visited" role="tab" aria-selected="false">🎬 직접 방문 영상</button>
       </div>
       <div class="search-wrap">
         <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="가게명·동네·메모 검색" aria-label="가게명·동네·메모 검색">
@@ -166,6 +175,12 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
       <button class="chip small" data-count="4">4회</button>
       <button class="chip small" data-count="3">3회</button>
       <button class="chip small" data-count="2">2회</button>
+    </div>
+    <div class="row" aria-label="지역 필터" id="regionrow">
+      <span class="lbl">지역</span>
+      <button class="chip small on" data-region="all">전체</button>
+      <button class="chip small" data-region="광주">광주</button>
+      <button class="chip small" data-region="other">전남·기타</button>
     </div>
     <div class="row" aria-label="메뉴 카테고리 필터" id="catrow">
       <span class="lbl">메뉴</span>
@@ -197,6 +212,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
   <div>추가 출처: 스레드 <a href="https://www.threads.com/@_j_choice/post/DhWzTq7Eqzn" target="_blank" rel="noopener noreferrer">광주 해장 국밥집 추천 글</a> 댓글 6곳 (2026-12-26)</div>
   <div>계정: <a href="https://www.threads.com/@_j_choice" target="_blank" rel="noopener noreferrer">@_j_choice 스레드 프로필</a></div>
   <div class="disc">스레드 댓글에서 이름이 나온 가게를 그대로 정리한 지도입니다. 영업 여부·메뉴·가격은 방문 전 <b>네이버 지도</b>에서 한 번 더 확인하세요.</div>
+  <div>직접 방문 영상 출처: 유튜브 <a href="https://www.youtube.com/@matmozip/shorts" target="_blank" rel="noopener noreferrer">🎬 맛도리모음집 @matmozip</a> 공개 영상 254개 전수 조사 (2027-01-02) · 방문 영상 107개 / 100곳</div>
   <div class="credit">지도: Leaflet · © OpenStreetMap contributors</div>
 </footer>
 
@@ -204,7 +220,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
 <script>
 (function(){
   'use strict';
-  var state = { view:'top', count:'all', cat:'all', q:'' };
+  var state = { view:'top', count:'all', cat:'all', region:'all', q:'' };
   var DATA = null, items = [];
   var map, layerGroup, meLayer = null, meMarker = null;
 
@@ -243,10 +259,13 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     var q = state.q.trim().toLowerCase().replace(/\s+/g,' ');
     return items.filter(function(it){
       if (state.view === 'top' && it.verified_tier !== 'top36') return false;
+      if (state.view === 'visited' && !it.visited) return false;
       if (state.count !== 'all' && it.count !== Number(state.count)) return false;
       if (state.cat !== 'all' && it.category !== state.cat) return false;
+      if (state.region === '광주' && it.region !== '광주') return false;
+      if (state.region === 'other' && it.region === '광주') return false;
       if (q){
-        var hay = [it.name, it.area, it.note, it.address, it.category].join(' ').toLowerCase();
+        var hay = [it.name, it.area, it.note, it.address, it.category, it.video_title].join(' ').toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
       return true;
@@ -254,6 +273,13 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
   }
 
   function sortItems(list){
+    if (state.view === 'visited'){
+      return list.slice().sort(function(a,b){
+        var da = a.video_date || '', db = b.video_date || '';
+        if (da !== db) return da < db ? 1 : -1;
+        return (a._idx||0) - (b._idx||0);
+      });
+    }
     return list.slice().sort(function(a,b){
       if (b.count !== a.count) return b.count - a.count;
       var ta = a.verified_tier === 'top36' ? 0 : 1, tb = b.verified_tier === 'top36' ? 0 : 1;
@@ -266,16 +292,24 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     var addr = stripProvince(it.address);
     var h = '<div>';
     h += '<div class="pop-name">' + esc(it.name) + '</div>';
-    h += '<div><span class="badge ' + countClass(it.count) + '">' + it.count + '명 추천</span> <span class="cat">' + esc(it.category) + '</span></div>';
+    h += '<div>' + (it.count > 0 ? '<span class="badge ' + countClass(it.count) + '">' + it.count + '명 추천</span> ' : '') + (it.visited ? '<span class="badge visited">🎬 직접 방문</span> ' : '') + '<span class="cat">' + esc(it.category) + '</span></div>';
     if (it.area || addr) h += '<div class="pop-row">' + (it.area ? '<b>' + esc(it.area) + '</b>' : '') + (it.area && addr ? ' · ' : '') + esc(addr) + '</div>';
     if (it.note) h += '<div class="pop-note">' + esc(it.note) + '</div>';
     if (it.users && it.users.length) h += '<div class="pop-users">추천: ' + it.users.map(function(u){return '@'+esc(u);}).join(', ') + '</div>';
     h += '<a class="pop-btn" href="' + esc(it.naver_url) + '" target="_blank" rel="noopener">네이버 지도 열기 →</a>';
+    if (it.visited && it.video_url) h += '<a class="pop-btn vid" href="' + esc(it.video_url) + '" target="_blank" rel="noopener">▶ 영상 보기 →</a>';
     h += '</div>';
     return h;
   }
 
   function pinIcon(it){
+    if (it.count < 1 && it.visited){
+      return L.divIcon({
+        className:'',
+        html:'<div class="pin vis"><span>🎬</span></div>',
+        iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-13]
+      });
+    }
     var size = {5:46,4:40,3:34,2:30,1:22}[Math.min(5,it.count)] || 22;
     return L.divIcon({
       className:'',
@@ -299,12 +333,14 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
       pts.push([it.lat, it.lng]);
     });
     if (pts.length) {
-      // 중심 덩어리 기준으로 지도 범위를 맞춘다 (담양 등 먼 지점 하나 때문에 전체가 축소되지 않게)
-      var las = pts.map(function(p){ return p[0]; }).sort(function(a,b){ return a-b; });
-      var lns = pts.map(function(p){ return p[1]; }).sort(function(a,b){ return a-b; });
-      var mla = las[Math.floor(las.length/2)], mln = lns[Math.floor(lns.length/2)];
-      var core = pts.filter(function(p){ return Math.abs(p[0]-mla) < 0.10 && Math.abs(p[1]-mln) < 0.13; });
-      var use = (core.length >= 5 && core.length >= pts.length * 0.6) ? core : pts;
+      // 기본 뷰는 광주 중심 유지: 전국 직접 방문 지점이 섞여도 광주권 지점으로 먼저 맞춘다
+      var gwangju = list.filter(function(it){ return it.lat != null && it.region === '광주'; }).map(function(it){ return [it.lat, it.lng]; });
+      var use;
+      if (state.region !== 'other' && gwangju.length >= 5) {
+        use = gwangju;
+      } else {
+        use = pts;
+      }
       map.fitBounds(L.latLngBounds(use), { padding:[30,30], maxZoom:15 });
     }
   }
@@ -315,10 +351,12 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     if (it.area) meta += '<span class="area">' + esc(it.area) + '</span>';
     if (addr) meta += (meta ? ' · ' : '') + '<span class="addr">' + esc(addr) + '</span>';
     var h = '<div class="card" role="button" tabindex="0" data-id="' + esc(it.id) + '">';
-    h += '<div class="rank ' + countClass(it.count) + '">' + it.count + '</div>';
+    if (it.count > 0) h += '<div class="rank ' + countClass(it.count) + '">' + it.count + '</div>';
+    else h += '<div class="rank vis">🎬</div>';
     h += '<div class="card-main">';
     h += '<div class="card-top"><span class="name">' + esc(it.name) + '</span>';
-    h += '<span class="badge ' + countClass(it.count) + '">' + it.count + '명 추천</span>';
+    if (it.count > 0) h += '<span class="badge ' + countClass(it.count) + '">' + it.count + '명 추천</span>';
+    if (it.visited) h += '<span class="badge visited">🎬 직접 방문</span>';
     h += '<span class="cat">' + esc(it.category) + '</span></div>';
     if (meta) h += '<div class="meta">' + meta + '</div>';
     if (it.note) h += '<div class="note">' + esc(it.note) + '</div>';
@@ -326,6 +364,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     h += '</div>';
     h += '<div class="card-actions">';
     h += '<a class="nv" href="' + esc(it.naver_url) + '" target="_blank" rel="noopener" data-stop="1">네이버 지도 →</a>';
+    if (it.visited && it.video_url) h += '<a class="vid" href="' + esc(it.video_url) + '" target="_blank" rel="noopener" data-stop="1" title="' + esc(it.video_title) + '">▶ 영상 보기' + (it.video_count > 1 ? ' +' + (it.video_count - 1) : '') + ' →</a>';
     if (it.lat == null) h += '<span class="nocoord">좌표 미확인</span>';
     h += '</div></div>';
     return h;
@@ -372,9 +411,25 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
       var card = e.target.closest('.card'); if (!card) return;
       e.preventDefault(); onCardActivate(card);
     });
-    var vt = document.getElementById('view-top'), va = document.getElementById('view-all');
-    vt.addEventListener('click', function(){ state.view='top'; vt.classList.add('on'); va.classList.remove('on'); vt.setAttribute('aria-selected','true'); va.setAttribute('aria-selected','false'); render(); });
-    va.addEventListener('click', function(){ state.view='all'; va.classList.add('on'); vt.classList.remove('on'); va.setAttribute('aria-selected','true'); vt.setAttribute('aria-selected','false'); render(); });
+    var vt = document.getElementById('view-top'), va = document.getElementById('view-all'), vv = document.getElementById('view-visited');
+    function setView(v){
+      state.view = v;
+      [['top', vt], ['all', va], ['visited', vv]].forEach(function(p){
+        var on = p[0] === v;
+        p[1].classList.toggle('on', on);
+        p[1].setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      render();
+    }
+    vt.addEventListener('click', function(){ setView('top'); });
+    va.addEventListener('click', function(){ setView('all'); });
+    vv.addEventListener('click', function(){ setView('visited'); });
+    var regrow = document.getElementById('regionrow');
+    regrow.addEventListener('click', function(e){
+      var b = e.target.closest('[data-region]'); if (!b) return;
+      Array.prototype.forEach.call(regrow.querySelectorAll('[data-region]'), function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); state.region = b.getAttribute('data-region'); render();
+    });
     Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function(b){
       b.addEventListener('click', function(){
         Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function(x){x.classList.remove('on');});
@@ -406,13 +461,17 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
 
   function fillMeta(meta){
     var s = meta.stats || {};
+    var visitedItems = items.filter(function(i){ return i.visited; });
+    var visitedVids = visitedItems.reduce(function(a, i){ return a + (i.video_count || 1); }, 0);
     if (s.user_comments && s.unique_users){
-      document.getElementById('subline').textContent = '스레드 댓글 ' + s.user_comments + '개(' + s.unique_users + '명) 집계 · 2026-12-26 기준';
+      document.getElementById('subline').textContent = '스레드 댓글 ' + s.user_comments + '개(' + s.unique_users + '명) 검증 맛집 + 유튜브 직접 방문 영상 ' + visitedVids + '개(' + visitedItems.length + '곳) · 2027-01-02 기준';
     }
     document.getElementById('pill-total').textContent = '총 ' + items.length + '곳';
     document.getElementById('pill-top').textContent = '2회+ 검증 ' + items.filter(function(i){return i.verified_tier==='top36';}).length + '곳';
+    document.getElementById('pill-visited').textContent = '🎬 직접 방문 ' + visitedItems.length + '곳';
     document.getElementById('pill-coord').textContent = '지도 좌표 확인 ' + items.filter(function(i){return i.lat != null;}).length + '곳';
     document.getElementById('view-all').textContent = '전체 ' + items.length + '곳';
+    document.getElementById('view-visited').textContent = '🎬 직접 방문 ' + visitedItems.length + '곳';
     var catrow = document.getElementById('catrow');
     (meta.categories || []).forEach(function(c){
       var b = document.createElement('button');
