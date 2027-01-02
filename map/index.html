@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>🍜 진짜 검증된 광주 맛집 지도</title>
-<meta name="description" content="스레드 댓글 144개(120명)에서 나온 검증된 광주 맛집 221곳 + 유튜브 @matmozip 직접 방문 영상 107개(100곳)를 담은 지도 · 🎬 직접 방문 필터">
+<meta name="description" content="스레드 댓글 144개(120명)에서 나온 검증된 광주 맛집 221곳 + 유튜브 @matmozip·인스타그램 @_j_choice 직접 방문 113곳(유튜브 100 · 인스타 111)을 담은 지도 · 총 331곳 · 🎬 직접 방문 필터">
 <meta property="og:title" content="🍜 진짜 검증된 광주 맛집 지도">
-<meta property="og:description" content="스레드 댓글 144개(120명) 검증 맛집 221곳 + 🎬 직접 방문 영상 100곳 · 총 319곳 지도">
+<meta property="og:description" content="스레드 댓글 144개(120명) 검증 맛집 221곳 + 🎬 직접 방문 113곳(유튜브·인스타) · 총 331곳 지도">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -92,6 +92,7 @@ h1{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.02em;font-weight:80
 .nv.ghost{background:#eef1f5;color:#374151;font-weight:700;font-size:11.5px;padding:7px 9px;min-height:0}
 .vid{border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:12.5px;font-weight:800;padding:9px 11px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:38px}
 .vid:active{opacity:.9}
+.vid.ig{background:#c13584;font-size:11.5px;letter-spacing:-.02em;padding:9px 8px}
 .nocoord{font-size:11px;color:var(--muted);text-align:center}
 .empty{background:#fff;border:1px dashed #cfd5dd;border-radius:var(--radius);padding:26px 16px;text-align:center;color:var(--muted);font-size:13.5px}
 footer.foot{max-width:1240px;margin:0 auto;padding:0 14px 34px;font-size:12px;color:var(--muted);line-height:1.6}
@@ -138,6 +139,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
 .pop-users{font-size:11.5px;color:var(--muted);margin-top:4px}
 .pop-btn{display:block;margin-top:10px;background:var(--accent);color:#fff;text-align:center;font-weight:800;font-size:14px;padding:10px 12px;border-radius:10px;text-decoration:none}
 .pop-btn.vid{background:#0f766e;margin-top:6px}
+.pop-btn.ig{background:#c13584;margin-top:6px}
 .leaflet-popup-content a.pop-btn{color:#fff}
 .leaflet-popup-content-wrapper{border-radius:12px}
 .me-dot{width:16px;height:16px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 3px rgba(37,99,235,.25)}
@@ -150,19 +152,19 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     <h1>🍜 진짜 검증된 광주 맛집 지도</h1>
     <p class="sub" id="subline">스레드 댓글 144개(120명) 집계 · 2026-12-26 기준</p>
     <div class="stat-inline">
-      <span class="stat-pill" id="pill-total">총 319곳</span>
+      <span class="stat-pill" id="pill-total">총 331곳</span>
       <span class="stat-pill hot" id="pill-top">2회+ 검증 37곳</span>
-      <span class="stat-pill vis" id="pill-visited">🎬 직접 방문 100곳</span>
-      <span class="stat-pill" id="pill-coord">지도 좌표 확인 284곳</span>
+      <span class="stat-pill vis" id="pill-visited">🎬 직접 방문 113곳</span>
+      <span class="stat-pill" id="pill-coord">지도 좌표 확인 294곳</span>
       <a class="threads-cta" href="https://www.threads.com/@_j_choice/post/DhUO67KklKC" target="_blank" rel="noopener noreferrer">🧵 스레드 원글 보기 · 맛집 추가 추천 →</a>
     </div>
   </div>
   <div class="controls">
     <div class="row">
       <div class="seg" role="tablist" aria-label="보기 전환">
-        <button id="view-visited" class="on" role="tab" aria-selected="true">🎬 직접 방문 100곳</button>
+        <button id="view-visited" class="on" role="tab" aria-selected="true">🎬 직접 방문 113곳</button>
         <button id="view-top" role="tab" aria-selected="false">🔥 검증 TOP 37 (2회+)</button>
-        <button id="view-all" role="tab" aria-selected="false">전체 319곳</button>
+        <button id="view-all" role="tab" aria-selected="false">전체 331곳</button>
       </div>
       <div class="search-wrap">
         <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="가게명·동네·메모 검색" aria-label="가게명·동네·메모 검색">
@@ -214,6 +216,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
   <div>계정: <a href="https://www.threads.com/@_j_choice" target="_blank" rel="noopener noreferrer">@_j_choice 스레드 프로필</a></div>
   <div class="disc">스레드 댓글에서 이름이 나온 가게를 그대로 정리한 지도입니다. 영업 여부·메뉴·가격은 방문 전 <b>네이버 지도</b>에서 한 번 더 확인하세요.</div>
   <div>직접 방문 영상 출처: 유튜브 <a href="https://www.youtube.com/@matmozip/shorts" target="_blank" rel="noopener noreferrer">🎬 맛도리모음집 @matmozip</a> 공개 영상 254개 전수 조사 (2027-01-02) · 방문 영상 107개 / 100곳</div>
+  <div>직접 방문 인스타 출처: 인스타그램 <a href="https://www.instagram.com/_j_choice/" target="_blank" rel="noopener noreferrer">@_j_choice</a> 게시물 535건 중 캡션 확보 323건 전수 스캔 (2027-01-02) · 직접 방문 글 117건 / 111곳 (그중 12곳 신규 추가)</div>
   <div class="credit">지도: Leaflet · © OpenStreetMap contributors</div>
 </footer>
 
@@ -234,6 +237,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     return (a || '').replace(/^전남광주통합특별시\s*/, '').replace(/^광주광역시\s*/, '').replace(/^전라남도\s*/, '');
   }
   function countClass(n){ return 'c' + Math.min(5, Math.max(1, n)); }
+  function lastDate(it){ var a = it.video_date || '', b = it.ig_date || ''; return a > b ? a : b; }
 
   function initMap(){
     if (!window.L) { document.getElementById('map').innerHTML = '<div style="padding:20px;font-size:13px;color:#6b7280">지도를 불러오지 못했어요. 새로고침해 주세요.</div>'; return; }
@@ -266,7 +270,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
       if (state.region === '광주' && it.region !== '광주') return false;
       if (state.region === 'other' && it.region === '광주') return false;
       if (q){
-        var hay = [it.name, it.area, it.note, it.address, it.category, it.video_title].join(' ').toLowerCase();
+        var hay = [it.name, it.area, it.note, it.address, it.category, it.video_title, it.ig_title].join(' ').toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
       return true;
@@ -276,7 +280,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
   function sortItems(list){
     if (state.view === 'visited'){
       return list.slice().sort(function(a,b){
-        var da = a.video_date || '', db = b.video_date || '';
+        var da = lastDate(a), db = lastDate(b);
         if (da !== db) return da < db ? 1 : -1;
         return (a._idx||0) - (b._idx||0);
       });
@@ -298,7 +302,8 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     if (it.note) h += '<div class="pop-note">' + esc(it.note) + '</div>';
     if (it.users && it.users.length) h += '<div class="pop-users">추천: ' + it.users.map(function(u){return '@'+esc(u);}).join(', ') + '</div>';
     h += '<a class="pop-btn" href="' + esc(it.naver_url) + '" target="_blank" rel="noopener">네이버 지도 열기 →</a>';
-    if (it.visited && it.video_url) h += '<a class="pop-btn vid" href="' + esc(it.video_url) + '" target="_blank" rel="noopener">▶ 영상 보기 →</a>';
+    if (it.visited && it.video_url) h += '<a class="pop-btn vid" href="' + esc(it.video_url) + '" target="_blank" rel="noopener">▶ 유튜브 영상 →</a>';
+    if (it.visited && it.ig_url) h += '<a class="pop-btn ig" href="' + esc(it.ig_url) + '" target="_blank" rel="noopener">▶ 인스타 보기' + (it.ig_count > 1 ? ' +' + (it.ig_count - 1) : '') + ' →</a>';
     h += '</div>';
     return h;
   }
@@ -365,7 +370,8 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     h += '</div>';
     h += '<div class="card-actions">';
     h += '<a class="nv" href="' + esc(it.naver_url) + '" target="_blank" rel="noopener" data-stop="1">네이버 지도 →</a>';
-    if (it.visited && it.video_url) h += '<a class="vid" href="' + esc(it.video_url) + '" target="_blank" rel="noopener" data-stop="1" title="' + esc(it.video_title) + '">▶ 영상 보기' + (it.video_count > 1 ? ' +' + (it.video_count - 1) : '') + ' →</a>';
+    if (it.visited && it.video_url) h += '<a class="vid" href="' + esc(it.video_url) + '" target="_blank" rel="noopener" data-stop="1" title="' + esc(it.video_title) + '">▶ 유튜브' + (it.video_count > 1 ? ' +' + (it.video_count - 1) : '') + ' →</a>';
+    if (it.visited && it.ig_url) h += '<a class="vid ig" href="' + esc(it.ig_url) + '" target="_blank" rel="noopener" data-stop="1" title="' + esc(it.ig_title || '인스타그램에서 보기') + '">▶ 인스타 보기' + (it.ig_count > 1 ? ' +' + (it.ig_count - 1) : '') + '</a>';
     if (it.lat == null) h += '<span class="nocoord">좌표 미확인</span>';
     h += '</div></div>';
     return h;
@@ -468,9 +474,10 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
   function fillMeta(meta){
     var s = meta.stats || {};
     var visitedItems = items.filter(function(i){ return i.visited; });
-    var visitedVids = visitedItems.reduce(function(a, i){ return a + (i.video_count || 1); }, 0);
+    var ytItems = visitedItems.filter(function(i){ return !!i.video_url; });
+    var igItems = visitedItems.filter(function(i){ return !!i.ig_url; });
     if (s.user_comments && s.unique_users){
-      document.getElementById('subline').textContent = '스레드 댓글 ' + s.user_comments + '개(' + s.unique_users + '명) 검증 맛집 + 유튜브 직접 방문 영상 ' + visitedVids + '개(' + visitedItems.length + '곳) · 2027-01-02 기준';
+      document.getElementById('subline').textContent = '스레드 댓글 ' + s.user_comments + '개(' + s.unique_users + '명) 검증 맛집 + 직접 방문 ' + visitedItems.length + '곳 (유튜브 ' + ytItems.length + ' · 인스타 ' + igItems.length + ') · 2027-01-02 기준';
     }
     document.getElementById('pill-total').textContent = '총 ' + items.length + '곳';
     document.getElementById('pill-top').textContent = '2회+ 검증 ' + items.filter(function(i){return i.verified_tier==='top36';}).length + '곳';
