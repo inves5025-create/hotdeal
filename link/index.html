@@ -48,7 +48,10 @@
 
   /* 원클릭 링크 */
   .cta{display:grid;gap:8px}
-  .kakao{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;padding:12px 14px;border-radius:16px;background:var(--kakao);color:var(--kakao-ink);font-size:17.5px;font-weight:800;letter-spacing:-.03em;text-decoration:none;box-shadow:0 3px 0 #e3cb00,0 10px 20px rgba(28,51,39,.10)}
+  .kakao{display:flex;align-items:center;justify-content:center;gap:7px;min-height:60px;padding:12px 14px;border-radius:16px;background:var(--kakao);color:var(--kakao-ink);font-size:17.5px;font-weight:800;letter-spacing:-.03em;text-decoration:none;box-shadow:0 3px 0 #e3cb00,0 10px 20px rgba(28,51,39,.10)}
+  /* 번호표 배지 ([01], [02] …) */
+  .num{flex:none;display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 5px;border-radius:7px;background:var(--green);color:var(--kakao);font:800 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .kakao .num,.map .num{height:26px;padding:0 6px;font-size:12.5px}
   .kakao .ico{font-size:19px;line-height:1}
   .kakao:active{transform:translateY(2px);box-shadow:0 1px 0 #e3cb00}
   .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -64,9 +67,10 @@
   .sec-head p{font-size:12.5px;color:var(--sub);margin-top:6px}
 
   .list{display:grid;gap:10px}
-  .item{display:flex;align-items:center;gap:12px;min-height:102px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:inherit;text-decoration:none;box-shadow:0 2px 8px rgba(43,51,45,.04)}
+  .item{display:flex;align-items:center;gap:10px;min-height:102px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;color:inherit;text-decoration:none;box-shadow:0 2px 8px rgba(43,51,45,.04)}
+  .item .num{height:27px;padding:0 5px;border-radius:8px;font-size:12px;box-shadow:0 1px 2px rgba(28,51,39,.18)}
   a.item:active{transform:scale(.985)}
-  .thumb{flex:none;width:78px;height:78px;border-radius:12px;object-fit:cover;background:#fff;border:1px solid var(--line)}
+  .thumb{flex:none;width:70px;height:70px;border-radius:12px;object-fit:cover;background:#fff;border:1px solid var(--line)}
   .info{flex:1;min-width:0}
   .name{font-size:14.5px;font-weight:700;line-height:1.35;letter-spacing:-.025em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
   .prices{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:5px}
@@ -79,18 +83,20 @@
   .go{display:inline-flex;align-items:center;gap:3px;margin-left:auto;padding:4px 11px;border-radius:999px;background:var(--green);color:#fff;font-size:11.5px;font-weight:700;line-height:1.4;letter-spacing:-.01em;white-space:nowrap}
   .noscript{margin-top:10px;font-size:12.5px;color:var(--sub);text-align:center}
 
+  /* 광주 맛집 지도 버튼 ([02]) */
+  .map{display:flex;align-items:center;justify-content:center;gap:7px;min-height:58px;padding:12px 14px;border-radius:16px;background:var(--card);border:1.5px solid var(--head);color:var(--head);font-size:16.5px;font-weight:800;letter-spacing:-.03em;text-decoration:none;box-shadow:0 3px 0 #e4decf,0 10px 20px rgba(28,51,39,.06)}
+  .map .ico{font-size:18px;line-height:1}
+  .map:active{transform:translateY(2px);box-shadow:0 1px 0 #e4decf}
+
   /* 하단 */
-  .map-row{margin-top:24px;text-align:center}
-  .map{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:8px 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--head);font-size:13.5px;font-weight:600;text-decoration:none}
-  .map:active{background:#faf8f2}
-  footer{margin-top:24px;padding:16px 6px 0;border-top:1px solid var(--line);text-align:center;font-size:11.5px;color:var(--sub);line-height:1.75}
+  footer{margin-top:26px;padding:16px 6px 0;border-top:1px solid var(--line);text-align:center;font-size:11.5px;color:var(--sub);line-height:1.75}
 
   @media (max-width:350px){
     .hero h1{font-size:25px}
     .duo a{font-size:13px;letter-spacing:-.04em}
     .kakao{font-size:16px}
   }
-  @media (prefers-reduced-motion:reduce){ .kakao:active,.duo a:active,a.item:active{transform:none} }
+  @media (prefers-reduced-motion:reduce){ .kakao:active,.map:active,.duo a:active,a.item:active{transform:none} }
 </style>
 </head>
 <body>
@@ -103,7 +109,8 @@
   </header>
 
   <section class="cta" aria-label="바로가기">
-    <a class="kakao" href="https://open.kakao.com/o/g2jSRIef" target="_blank" rel="noopener"><span class="ico" aria-hidden="true">💬</span><span>매일 특가 톡방 입장하기</span></a>
+    <a class="kakao" href="https://open.kakao.com/o/g2jSRIef" target="_blank" rel="noopener"><span class="num">[01]</span><span class="ico" aria-hidden="true">💬</span><span>매일 특가 톡방 입장하기</span></a>
+    <a class="map" href="../map/"><span class="num">[02]</span><span class="ico" aria-hidden="true">📍</span><span>광주 맛집 지도 (221곳)</span></a>
     <div class="duo">
       <a href="../talk/"><span aria-hidden="true">🔥</span>오늘의 핫딜 보기</a>
       <a class="store" href="https://singrun.kr" target="_blank" rel="noopener"><span aria-hidden="true">🛒</span>싱그런 전체 몰</a>
@@ -119,10 +126,6 @@
     <div id="list" class="list" aria-live="polite"></div>
     <noscript><p class="noscript">상품 목록을 보려면 자바스크립트를 켜 주세요. 위 <b>🛒 싱그런 전체 몰</b>에서도 보실 수 있어요.</p></noscript>
   </section>
-
-  <div class="map-row">
-    <a class="map" href="../map/">📍 광주 맛집 지도 보기</a>
-  </div>
 
   <footer>
     <p>싱그런 베스트는 운영자가 직접 판매하는 상품입니다.</p>
@@ -154,14 +157,16 @@
     return e;
   }
 
-  function card(it){
+  function card(it, no){
     var url = safeUrl(it.url), src = safeUrl(it.img);
     var a = el(url ? "a" : "div", "item");
     if (url){ a.href = url; a.target = "_blank"; a.rel = "noopener"; }
 
+    a.appendChild(el("span", "num", "[" + (no < 10 ? "0" + no : String(no)) + "]"));
+
     var img = el("img", "thumb");
     img.alt = (it.name || "상품") + " 이미지";
-    img.width = 78; img.height = 78;
+    img.width = 70; img.height = 70;
     img.loading = "lazy"; img.decoding = "async";
     img.referrerPolicy = "no-referrer";
     if (src){
@@ -206,7 +211,7 @@
     for (var i = 0; i < items.length; i++){
       var it = items[i];
       if (!it || !it.name) continue;
-      frag.appendChild(card(it)); n++;
+      frag.appendChild(card(it, 3 + n)); n++;
     }
     if (!n) return false;
     listEl.textContent = "";
