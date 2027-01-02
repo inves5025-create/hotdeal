@@ -111,7 +111,7 @@
    "visited_youtube_places": 100,
    "visited_instagram_places": 111,
    "visited_instagram_only_places": 13,
-   "instagram_posts_linked": 118,
+   "instagram_posts_linked": 119,
    "instagram_new_places": 12,
    "instagram_promoted_existing": [
     "r218"
@@ -143,7 +143,7 @@
    "술집·이자카야"
   ],
   "visited_source": "유튜브 맛도리모음집 (@matmozip · UCFFpV1P-7gIwnxtndoDjGaQ) 전체 공개 영상 254개 전수 조사 (2027-01-02)",
-  "instagram_source": "인스타그램 @_j_choice (https://www.instagram.com/_j_choice/) 게시물 535건 중 캡션 확보 323건 전수 스캔 (2027-01-02) · 직접 방문 글 117건 연결"
+  "instagram_source": "인스타그램 @_j_choice (https://www.instagram.com/_j_choice/) 게시물 535건 중 캡션 확보 323건 전수 스캔 (2027-01-02) · 직접 방문 글 118건 연결"
  },
  "restaurants": [
   {
@@ -6462,13 +6462,19 @@
    "ig_url": "https://www.instagram.com/reel/DdS2T7LB_fK/",
    "ig_date": "2026-09-15",
    "ig_title": "참치가 너~무 땡겨서 배달로 시켜봤어요 지금까지 먹었던 1인참치들에 비해 퀄리티가 확실히 좋더라구요 간만에 참치 땡길때, 혼술",
-   "ig_count": 1,
+   "ig_count": 2,
    "igs": [
     {
      "url": "https://www.instagram.com/reel/DdS2T7LB_fK/",
      "date": "2026-09-15",
      "type": "reel",
      "title": "참치가 너~무 땡겨서 배달로 시켜봤어요 지금까지 먹었던 1인참치들에 비해 퀄리티가 확실히 좋더라구요 간만에 참치 땡길때, 혼술"
+    },
+    {
+     "url": "https://www.instagram.com/reel/Da4hnToxL8q/",
+     "date": "2026-07-17",
+     "type": "reel",
+     "title": "광주 혼술참치 맛집 참치왕이정규 가서먹음 더맛있음"
     }
    ]
   },
