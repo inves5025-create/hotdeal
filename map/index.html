@@ -3,201 +3,223 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>🍜 진짜 검증된 광주 맛집 지도</title>
-<meta name="description" content="스레드 댓글 144개(120명)에서 나온 검증된 광주 맛집 221곳 + 유튜브 @matmozip·인스타그램 @_j_choice 직접 방문 114곳(유튜브 101 · 인스타 112)을 담은 지도 · 총 332곳 · 🎬 직접 방문 필터">
-<meta property="og:title" content="🍜 진짜 검증된 광주 맛집 지도">
-<meta property="og:description" content="스레드 댓글 144개(120명) 검증 맛집 221곳 + 🎬 직접 방문 114곳(유튜브·인스타) · 총 332곳 지도">
+<title>맛도리모음집 맛집 지도 · 광주 맛집 332곳</title>
+<meta name="description" content="직접 방문 114곳 · 스레드 검증 218곳, 총 332곳을 담은 광주 맛집 지도">
+<meta property="og:title" content="맛도리모음집 맛집 지도">
+<meta property="og:description" content="직접 방문 114곳 · 스레드 검증 218곳 · 총 332곳 광주 맛집 지도">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  --bg:#f6f7f9; --card:#ffffff; --ink:#16181d; --muted:#6b7280; --line:#e6e8ec;
-  --accent:#ff5a1f; --accent-ink:#ffffff;
-  --c5:#e11d48; --c4:#f97316; --c3:#f59e0b; --c2:#2563eb; --c1:#9ca3af;
-  --radius:14px;
+  --bg:#F7F6F2; --card:#FFFFFF; --ink:#1C2620; --ink2:#3C4640; --muted:#858178;
+  --line:#EAE7E0; --line2:#E1DDD3;
+  --green:#1F4E3D; --green-d:#173D30; --green-soft:#E8F0EC; --green-tint:#F1F6F3;
+  --terra:#C0714F; --terra-soft:#FBEFE8;
+  --ig:#9C5064; --ig-line:#EADDE0;
+  --radius:16px;
+  --hdr:108px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
   font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
-  line-height:1.45;-webkit-text-size-adjust:100%}
+  line-height:1.45;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 button{font-family:inherit}
 a{color:inherit}
 
-/* header */
-header.top{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
-.top-in{max-width:1240px;margin:0 auto;padding:10px 14px 8px}
-h1{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.02em;font-weight:800}
-.sub{margin:3px 0 0;font-size:12px;color:var(--muted)}
-.stat-inline{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.stat-pill{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#eef1f5;color:#374151;white-space:nowrap}
-.stat-pill.hot{background:#fff1eb;color:#c2410c}
-.stat-pill.vis{background:#e6f4f1;color:#0f766e}
-/* threads shortcut */
-.stat-inline .threads-cta{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:28px;background:#0b0b0c;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;padding:5px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.18)}
-.stat-inline .threads-cta:hover{background:#2a2c31}
-.stat-inline .threads-cta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.stat-inline .threads-cta:active{transform:scale(.98)}
-@media (min-width:900px){.stat-inline .threads-cta{margin-left:auto}}
+/* header (slim, sticky) */
+header.top{position:sticky;top:0;z-index:1000;background:rgba(247,246,242,.93);backdrop-filter:saturate(1.3) blur(10px);-webkit-backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1240px;margin:0 auto;padding:11px 16px 9px}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{margin:0;font-size:18px;line-height:1.25;letter-spacing:-.03em;font-weight:800;color:var(--ink)}
+.report{flex:none;display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--green);background:#fff;border:1px solid var(--line2);border-radius:999px;padding:5px 10px;text-decoration:none;line-height:1.2;white-space:nowrap;letter-spacing:-.01em}
+.report:hover{border-color:#CFD9D3;background:var(--green-tint)}
+.report:active{transform:scale(.97)}
+.sub{margin:4px 0 0;font-size:12px;color:var(--muted);letter-spacing:-.01em}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#ECE9E1;border-radius:12px;padding:3px;margin-top:9px}
+.seg button{border:0;background:transparent;color:#6C685F;font-size:13px;font-weight:700;padding:8px 4px;border-radius:9px;cursor:pointer;white-space:nowrap;letter-spacing:-.02em;min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.seg button.on{background:#fff;color:var(--green);font-weight:800;box-shadow:0 1px 3px rgba(20,40,30,.14),0 0 0 1px rgba(31,78,61,.05)}
+.seg button:focus-visible{outline:2px solid var(--green);outline-offset:1px}
 
-/* controls */
-.controls{max-width:1240px;margin:0 auto;padding:0 14px 8px}
-.row{display:flex;gap:6px;align-items:center;margin-top:7px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:1px}
-.row::-webkit-scrollbar{display:none}
-.seg{display:inline-flex;background:#eef1f5;border-radius:999px;padding:3px;gap:2px;flex:none}
-.seg button{border:0;background:transparent;color:#4b5563;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.seg button.on{background:var(--ink);color:#fff}
-.chip{border:1px solid var(--line);background:#fff;color:#374151;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;flex:none}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.chip.small{font-size:12px;padding:5px 10px}
-.search-wrap{position:relative;flex:1;min-width:150px;display:flex}
-.search-wrap input{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 34px 9px 11px;font-size:14px;outline:none;min-width:0}
-.search-wrap input:focus{border-color:#9ca3af}
-.search-wrap .clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:transparent;font-size:16px;color:#9ca3af;cursor:pointer;padding:4px 8px;display:none}
-.search-wrap input:not(:placeholder-shown)~.clear{display:block}
-.lbl{font-size:11.5px;color:var(--muted);font-weight:700;margin-right:2px;flex:none}
+/* filters */
+.filters-in{max-width:1240px;margin:0 auto;padding:12px 16px 0;display:flex;flex-direction:column;gap:8px}
+.search-wrap{position:relative;display:flex}
+.search-ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#9A968C;pointer-events:none}
+.search-wrap input{flex:1;width:100%;height:40px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 38px 0 37px;font-size:14px;color:var(--ink);outline:none;min-width:0;-webkit-appearance:none;appearance:none;letter-spacing:-.01em}
+.search-wrap input::placeholder{color:#A6A299}
+.search-wrap input::-webkit-search-cancel-button{-webkit-appearance:none}
+.search-wrap input:focus{border-color:#A9C1B4;box-shadow:0 0 0 3px rgba(31,78,61,.08)}
+.search-wrap .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;background:transparent;border-radius:50%;font-size:13px;color:#9A968C;cursor:pointer;display:none;align-items:center;justify-content:center}
+.search-wrap input:not(:placeholder-shown)~.clear{display:flex}
+.chiprow{display:flex;align-items:center;gap:8px;min-width:0}
+.chiprow[hidden]{display:none}
+.lbl{flex:none;font-size:11.5px;font-weight:700;color:#8B877E;width:26px;letter-spacing:-.02em}
+.chipscroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px 0;min-width:0;flex:1}
+.chipscroll::-webkit-scrollbar{display:none}
+.chip{flex:none;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#55514A;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;line-height:1;letter-spacing:-.01em}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.chip:focus-visible{outline:2px solid var(--green);outline-offset:1px}
 
 /* layout */
-.layout{max-width:1240px;margin:0 auto;padding:10px 14px 28px;display:flex;flex-direction:column;gap:10px}
-.map-wrap{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#e9edf1;box-shadow:0 1px 3px rgba(16,24,40,.05)}
-#map{width:100%;height:46vh;min-height:340px}
-.loc-btn{position:absolute;right:10px;bottom:10px;z-index:500;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:pointer}
-.loc-btn:active{transform:scale(.98)}
-.map-hint{position:absolute;left:10px;bottom:10px;z-index:500;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:8px;font-size:11px;color:#4b5563;padding:4px 8px;pointer-events:none}
+.layout{max-width:1240px;margin:0 auto;padding:12px 16px 28px;display:flex;flex-direction:column;gap:12px}
+.col-map,.col-list{min-width:0}
+.map-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#E9ECE7;box-shadow:0 1px 2px rgba(28,38,32,.04),0 10px 24px -16px rgba(28,38,32,.18)}
+#map{width:100%;height:42vh;min-height:300px}
+.loc-btn{position:absolute;right:10px;bottom:26px;z-index:500;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);background:#fff;color:var(--green);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgba(20,40,30,.14);cursor:pointer;letter-spacing:-.01em}
+.loc-btn svg{width:13px;height:13px;flex:none}
+.loc-btn:active{transform:scale(.97)}
+.map-hint{position:absolute;left:10px;top:10px;z-index:500;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:999px;font-size:10.5px;font-weight:600;color:#6E6A61;padding:4px 9px;pointer-events:none;letter-spacing:-.02em;line-height:1.3}
 .list-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 2px 0}
-.list-head .cnt{font-size:13px;font-weight:800}
+.list-head .cnt{font-size:14px;font-weight:800;color:var(--green);letter-spacing:-.02em}
 .list-head .hint{font-size:11.5px;color:var(--muted)}
-.cards{display:flex;flex-direction:column;gap:8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 12px 11px;display:flex;gap:10px;cursor:pointer;transition:box-shadow .12s ease,border-color .12s ease}
-.card:hover{border-color:#cfd5dd;box-shadow:0 2px 8px rgba(16,24,40,.06)}
-.card:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.rank{flex:0 0 34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff}
-.rank.c5{background:var(--c5);font-size:15px}.rank.c4{background:var(--c4)}.rank.c3{background:var(--c3)}.rank.c2{background:var(--c2)}.rank.c1{background:var(--c1);font-size:12px}
-.rank.vis{background:#0f766e;font-size:15px}
-.card-main{flex:1;min-width:0}
+.cards{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 13px;cursor:pointer;transition:border-color .12s ease,box-shadow .15s ease,transform .08s ease;box-shadow:0 1px 2px rgba(28,38,32,.03)}
+.card:hover{border-color:#D8D4CA;box-shadow:0 2px 6px rgba(28,38,32,.05),0 10px 22px -16px rgba(28,38,32,.2)}
+.card:active{transform:scale(.995)}
+.card:focus-visible{outline:2px solid var(--green);outline-offset:1px}
 .card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.name{font-size:16px;font-weight:800;letter-spacing:-.01em}
-.badge{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;color:#fff;white-space:nowrap}
-.badge.c5{background:var(--c5)}.badge.c4{background:var(--c4)}.badge.c3{background:var(--c3)}.badge.c2{background:var(--c2)}.badge.c1{background:var(--c1)}
-.badge.visited{background:#0f766e}
-.cat{font-size:11px;font-weight:700;color:#4b5563;background:#eef1f5;padding:2px 7px;border-radius:6px;white-space:nowrap}
-.meta{font-size:12.5px;color:#4b5563;margin-top:3px;word-break:keep-all;overflow-wrap:anywhere}
-.meta .area{font-weight:700;color:#374151}
-.meta .addr{color:var(--muted)}
-.note{font-size:12.5px;color:#374151;margin-top:3px;word-break:keep-all;overflow-wrap:anywhere}
-.users{font-size:11.5px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
-.card-actions{display:flex;flex-direction:column;justify-content:center;gap:6px;flex:0 0 auto}
-.nv{border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:800;padding:9px 11px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:38px}
-.nv:active{opacity:.9}
-.nv.ghost{background:#eef1f5;color:#374151;font-weight:700;font-size:11.5px;padding:7px 9px;min-height:0}
-.vid{border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:12.5px;font-weight:800;padding:9px 11px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:38px}
-.vid:active{opacity:.9}
-.vid.ig{background:#c13584;font-size:11.5px;letter-spacing:-.02em;padding:9px 8px}
-.nocoord{font-size:11px;color:var(--muted);text-align:center}
-.empty{background:#fff;border:1px dashed #cfd5dd;border-radius:var(--radius);padding:26px 16px;text-align:center;color:var(--muted);font-size:13.5px}
-footer.foot{max-width:1240px;margin:0 auto;padding:0 14px 34px;font-size:12px;color:var(--muted);line-height:1.6}
-footer.foot a{color:#1f2937;font-weight:700;text-decoration:underline;text-decoration-color:#c4c9d2;text-underline-offset:2px}
-footer.foot a:hover{text-decoration-color:#1f2937}
-footer.foot .disc{margin-top:4px}
-footer.foot .credit{margin-top:2px;font-size:11.5px}
-
-/* hero settings: desktop */
-@media (min-width:900px){
-  h1{font-size:23px}
-  .layout{flex-direction:row;align-items:flex-start;gap:14px;padding-top:14px}
-  .col-map{flex:1 1 56%;position:sticky;top:124px}
-  #map{height:calc(100vh - 190px);min-height:520px}
-  .col-list{flex:1 1 44%;min-width:0}
-  .cards{display:flex;flex-direction:column;gap:8px}
-  .card{flex-direction:row}
-  .card-actions{flex-direction:column}
-}
-@media (max-width:899px){
-  .col-map{width:100%}
-  .col-list{width:100%}
-  #map{height:42vh}
-  .cards{gap:8px}
-}
-@media (max-width:420px){
-  .card{padding:11px 10px}
-  .card-actions{flex:0 0 96px}
-  .nv{padding:9px 8px;font-size:12px}
-}
+.name{font-size:16.5px;font-weight:800;letter-spacing:-.025em;color:var(--ink);line-height:1.3;min-width:0}
+.badge{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;white-space:nowrap;line-height:1.1;letter-spacing:-.01em}
+.badge.vis{background:var(--green-soft);color:var(--green)}
+.badge.cnt{background:var(--green-soft);color:var(--green)}
+.badge.cnt.c4,.badge.cnt.c5{background:var(--green);color:#fff}
+.badge.cnt.c1{background:#F2F0EA;color:#6B675E}
+.cat{font-size:11px;font-weight:600;color:#77736A;background:#F4F2ED;padding:3px 7px;border-radius:6px;white-space:nowrap;line-height:1.1;letter-spacing:-.01em}
+.cat.np{background:var(--terra-soft);color:#A85F3E}
+.meta{margin-top:6px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.meta .area{color:var(--ink2);font-weight:700}
+.info{margin-top:3px;font-size:12.5px;color:#5A6660;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.acts.single{grid-template-columns:1fr}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:38px;border-radius:11px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:-.02em;white-space:nowrap;border:1px solid transparent;transition:background .12s ease,border-color .12s ease}
+.btn.nv{background:var(--green);color:#fff}
+.btn.nv:hover{background:var(--green-d)}
+.btn.ig{background:#fff;color:var(--ig);border-color:var(--ig-line)}
+.btn.ig:hover{background:#FCF6F7;border-color:#E0CCD1}
+.btn .igic{width:14px;height:14px;flex:none}
+.btn:active{transform:scale(.99)}
+.btn:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.empty{background:#fff;border:1px dashed var(--line2);border-radius:16px;padding:28px 16px;text-align:center;color:var(--muted);font-size:13.5px}
+footer.foot{max-width:1240px;margin:0 auto;padding:2px 16px 36px;font-size:11.5px;color:#948F85;line-height:1.7}
+footer.foot a{color:#4E5B54;font-weight:600;text-decoration:underline;text-decoration-color:#CFCBC1;text-underline-offset:2px}
+footer.foot a:hover{text-decoration-color:#4E5B54}
+footer.foot .disc{margin-top:6px}
+footer.foot .credit{margin-top:6px}
 
 /* leaflet pins */
-.pin{display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:800;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.28);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif}
-.pin.c5{width:46px;height:46px;font-size:18px;background:var(--c5)}
-.pin.c4{width:40px;height:40px;font-size:16px;background:var(--c4)}
-.pin.c3{width:34px;height:34px;font-size:14px;background:var(--c3)}
-.pin.c2{width:30px;height:30px;font-size:13px;background:var(--c2)}
-.pin.c1{width:22px;height:22px;font-size:11px;background:var(--c1)}
-.pin.vis{width:30px;height:30px;font-size:13px;background:#0f766e}
-.leaflet-popup-content{margin:12px 14px 12px 12px;font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif}
-.pop-name{font-size:16px;font-weight:800;margin:0 0 4px;line-height:1.3}
-.pop-row{font-size:12.5px;color:#4b5563;margin-top:2px;word-break:keep-all}
-.pop-note{font-size:12.5px;color:#374151;margin-top:5px;word-break:keep-all}
-.pop-users{font-size:11.5px;color:var(--muted);margin-top:4px}
-.pop-btn{display:block;margin-top:10px;background:var(--accent);color:#fff;text-align:center;font-weight:800;font-size:14px;padding:10px 12px;border-radius:10px;text-decoration:none}
-.pop-btn.vid{background:#0f766e;margin-top:6px}
-.pop-btn.ig{background:#c13584;margin-top:6px}
-.leaflet-popup-content a.pop-btn{color:#fff}
-.leaflet-popup-content-wrapper{border-radius:12px}
+.pin{display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:800;border:2px solid #fff;box-shadow:0 2px 6px rgba(20,40,30,.28);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;line-height:1}
+.pin.c5{width:44px;height:44px;font-size:17px;background:#143A2D}
+.pin.c4{width:40px;height:40px;font-size:16px;background:#1F4E3D}
+.pin.c3{width:34px;height:34px;font-size:14px;background:#2E6653}
+.pin.c2{width:30px;height:30px;font-size:13px;background:#4C8672}
+.pin.c1{width:26px;height:26px;font-size:12px;background:#86A99B}
+.pin.vis{width:26px;height:26px;font-size:12px;background:var(--terra)}
+.clu{display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:800;border:2px solid #fff;box-shadow:0 2px 8px rgba(20,40,30,.28);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;line-height:1;box-sizing:border-box}
+.clu span{letter-spacing:-.03em}
+.clu.k2{width:30px;height:30px;background:#5E927F;font-size:12px}
+.clu.k3{width:36px;height:36px;background:#3A7761;font-size:13px}
+.clu.k4{width:42px;height:42px;background:#255743;font-size:14px}
+.clu.k5{width:48px;height:48px;background:#143A2D;font-size:15px}
 .me-dot{width:16px;height:16px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 3px rgba(37,99,235,.25)}
+
+/* leaflet chrome + compact popup */
+.leaflet-container{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif}
+.leaflet-bar{border:1px solid var(--line2)!important;box-shadow:0 2px 8px rgba(20,40,30,.1)!important;border-radius:10px!important;overflow:hidden}
+.leaflet-bar a{color:#3F4A44!important;width:30px!important;height:30px!important;line-height:30px!important}
+.leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.78)!important;color:#77736A}
+.leaflet-popup-content-wrapper{border-radius:14px;box-shadow:0 8px 24px rgba(20,40,30,.2);padding:0;border:1px solid var(--line)}
+.leaflet-popup-content{margin:12px 12px 12px 12px!important;line-height:1.4}
+.leaflet-popup-tip{box-shadow:0 2px 6px rgba(20,40,30,.12)}
+.pop-inner{width:200px}
+.pop-name{font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.3;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pop-meta{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.pop-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.pop-acts.single{grid-template-columns:1fr}
+.pop-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:31px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;letter-spacing:-.02em;white-space:nowrap;border:1px solid transparent}
+.pop-btn.nv{background:var(--green);color:#fff}
+.pop-btn.nv:hover{background:var(--green-d)}
+.pop-btn.ig{background:#fff;color:var(--ig);border-color:var(--ig-line)}
+.pop-btn.ig:hover{background:#FCF6F7}
+.pop-btn.vid{background:var(--green-soft);color:var(--green);border-color:#D8E4DD}
+.pop-btn .igic{width:13px;height:13px;flex:none}
+.leaflet-popup-content a.pop-btn{color:inherit}
+.leaflet-popup-content a.pop-btn.nv{color:#fff}
+.leaflet-popup-content a.pop-btn.ig{color:var(--ig)}
+
+@media (min-width:900px){
+  .top-in{padding:14px 20px 10px}
+  h1{font-size:21px}
+  .sub{font-size:12.5px}
+  .seg{margin-top:11px;max-width:420px}
+  .filters-in{display:grid;grid-template-columns:300px 1fr;gap:8px 18px;align-items:center;padding:14px 20px 0}
+  .search-wrap{grid-column:1;grid-row:1}
+  .chiprow{grid-column:2}
+  .layout{flex-direction:row;align-items:flex-start;gap:20px;padding:16px 20px 32px}
+  .col-map{flex:1 1 55%;position:sticky;top:calc(var(--hdr,112px) + 14px)}
+  #map{height:calc(100vh - var(--hdr,112px) - var(--filt,96px) - 64px);min-height:420px}
+  .col-list{flex:1 1 45%}
+  .map-hint{font-size:11px;padding:5px 10px}
+}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="top-in">
-    <h1>🍜 진짜 검증된 광주 맛집 지도</h1>
-    <p class="sub" id="subline">스레드 댓글 144개(120명) 집계 · 2026-12-26 기준</p>
-    <div class="stat-inline">
-      <span class="stat-pill" id="pill-total">총 332곳</span>
-      <span class="stat-pill hot" id="pill-top">2회+ 검증 37곳</span>
-      <span class="stat-pill vis" id="pill-visited">🎬 직접 방문 114곳</span>
-      <span class="stat-pill" id="pill-coord">지도 좌표 확인 295곳</span>
-      <a class="threads-cta" href="https://www.threads.com/@_j_choice/post/DhUO67KklKC" target="_blank" rel="noopener noreferrer">🧵 스레드 원글 보기 · 맛집 추가 추천 →</a>
+    <div class="title-row">
+      <h1>맛도리모음집 맛집 지도</h1>
+      <a class="report" href="https://www.threads.com/@_j_choice/post/DhUO67KklKC" target="_blank" rel="noopener noreferrer">맛집 제보 <span aria-hidden="true">↗</span></a>
     </div>
-  </div>
-  <div class="controls">
-    <div class="row">
-      <div class="seg" role="tablist" aria-label="보기 전환">
-        <button id="view-visited" class="on" role="tab" aria-selected="true">🎬 직접 방문 114곳</button>
-        <button id="view-top" role="tab" aria-selected="false">🔥 검증 TOP 37 (2회+)</button>
-        <button id="view-all" role="tab" aria-selected="false">전체 332곳</button>
-      </div>
-      <div class="search-wrap">
-        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="가게명·동네·메모 검색" aria-label="가게명·동네·메모 검색">
-        <button class="clear" id="qclear" aria-label="검색어 지우기">✕</button>
-      </div>
-    </div>
-    <div class="row" aria-label="추천 수 필터">
-      <span class="lbl">추천</span>
-      <button class="chip small on" data-count="all">전체</button>
-      <button class="chip small" data-count="5">5회</button>
-      <button class="chip small" data-count="4">4회</button>
-      <button class="chip small" data-count="3">3회</button>
-      <button class="chip small" data-count="2">2회</button>
-    </div>
-    <div class="row" aria-label="지역 필터" id="regionrow">
-      <span class="lbl">지역</span>
-      <button class="chip small on" data-region="all">전체</button>
-      <button class="chip small" data-region="광주">광주</button>
-      <button class="chip small" data-region="other">전남·기타</button>
-    </div>
-    <div class="row" aria-label="메뉴 카테고리 필터" id="catrow">
-      <span class="lbl">메뉴</span>
-      <button class="chip on" data-cat="all">전체</button>
+    <p class="sub" id="subline">직접 방문 114 · 스레드 검증 218 · 총 332곳</p>
+    <div class="seg" role="tablist" aria-label="보기 전환">
+      <button id="view-visited" class="on" role="tab" aria-selected="true" type="button">직접 방문 114</button>
+      <button id="view-top" role="tab" aria-selected="false" type="button">검증 TOP 37</button>
+      <button id="view-all" role="tab" aria-selected="false" type="button">전체 332</button>
     </div>
   </div>
 </header>
+
+<div class="filters">
+  <div class="filters-in">
+    <div class="search-wrap">
+      <svg class="search-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="가게명·동네·메뉴 검색" aria-label="가게명·동네·메뉴 검색">
+      <button class="clear" id="qclear" type="button" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="chiprow">
+      <span class="lbl">지역</span>
+      <div class="chipscroll" id="regionrow" aria-label="지역 필터">
+        <button class="chip on" data-region="all" type="button">전체</button>
+        <button class="chip" data-region="광주" type="button">광주</button>
+        <button class="chip" data-region="other" type="button">전남·기타</button>
+      </div>
+    </div>
+    <div class="chiprow">
+      <span class="lbl">메뉴</span>
+      <div class="chipscroll" id="catrow" aria-label="메뉴 카테고리 필터">
+        <button class="chip on" data-cat="all" type="button">전체</button>
+      </div>
+    </div>
+    <div class="chiprow" id="countwrap" hidden>
+      <span class="lbl">추천</span>
+      <div class="chipscroll" id="countrow" aria-label="추천 수 필터">
+        <button class="chip on" data-count="all" type="button">전체</button>
+        <button class="chip" data-count="5" type="button">5회</button>
+        <button class="chip" data-count="4" type="button">4회</button>
+        <button class="chip" data-count="3" type="button">3회</button>
+        <button class="chip" data-count="2" type="button">2회</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <main class="layout">
   <section class="col-map">
     <div class="map-wrap">
       <div id="map" role="application" aria-label="광주 맛집 지도"></div>
-      <button class="loc-btn" id="locbtn" type="button">📍 내 위치 보기</button>
-      <span class="map-hint">핀 숫자 = 추천 횟수 · 🎬 = 직접 방문</span>
+      <span class="map-hint">✓ 직접 방문 · 숫자 = 추천 횟수 · 원 = 묶인 가게</span>
+      <button class="loc-btn" id="locbtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>내 위치 보기</button>
     </div>
   </section>
 
@@ -221,6 +243,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script>
 (function(){
   'use strict';
@@ -228,7 +251,9 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
   var SHOW_YOUTUBE_BTN = false;
   var state = { view:'visited', count:'all', cat:'all', region:'all', q:'' };
   var DATA = null, items = [];
-  var map, layerGroup, meLayer = null, meMarker = null;
+  var map, layerGroup, meLayer = null, meMarker = null, hasCluster = false;
+
+  var IG_ICON = '<svg class="igic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>';
 
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
@@ -241,8 +266,54 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
   function countClass(n){ return 'c' + Math.min(5, Math.max(1, n)); }
   function lastDate(it){ var a = it.video_date || '', b = it.ig_date || ''; return a > b ? a : b; }
 
+  // 내부 메모(출처·검증 과정·지도 표기 등)는 화면에 내보내지 않고, 손님에게 도움 되는 짧은 정보(영업시간·대표메뉴·가격·주차)만 최대 1줄로 정리한다.
+  var NOTE_BAD = /미확인|지도\s*(표기|엔|에|검색|결과|상|에서)|댓글|인스타|작성자|위치\s*태그|스레드|유튜브|영상|표기|카테고리|횟수|집계|별도|추가|제외|같은\s*유저|좌표|프랜차이즈|체인|지점|본점|기준|검색|확인|힌트|원\s*분류|사장\s*계정|언급|원댓글|글에서|추천\s*\(|@|https?:|["“”']|있음|미표기|어느\s*곳|곳인지|분류|메인\s*글|7차|해장\s*국밥집\s*글|업소|소개|비교|후기|원문|목록|추가분|신규|보정/;
+  var NOTE_PREFIX = /^직접\s*방문\s*(?:영상|인스타(?:그램)?)\s*[:·]?\s*/;
+  function cleanNote(it){
+    var note = String(it.note || '').trim();
+    if (!note) return '';
+    note = note.replace(NOTE_PREFIX, '');
+    var segs = note.split(/\s+·\s+|※|\s+—\s+/);
+    var area = String(it.area || '').trim();
+    var address = String(it.address || '').replace(/\s+/g, '');
+    var name = String(it.name || '');
+    var cand = [];
+    for (var i = 0; i < segs.length; i++){
+      var s = segs[i].replace(/^[\s·\-—]+|[\s·\-—]+$/g, '');
+      if (!s) continue;
+      if (s.split('(').length !== s.split(')').length) continue;
+      if (NOTE_BAD.test(s)) continue;
+      if (s.length >= 4 && address && address.indexOf(s.replace(/\s+/g, '')) !== -1) continue;
+      if (area.length >= 2 && s.indexOf(area) === 0){
+        var t = s.slice(area.length).replace(/^[\s·\-—,]+/, '');
+        if (t) s = t;
+      }
+      if (name.length >= 2 && s.indexOf(name) !== -1 && !/\d{1,2}\s*:\s*\d{2}/.test(s)) continue;
+      var score = 0;
+      if (/\d{1,2}\s*:\s*\d{2}|\d{1,2}\s*~\s*\d{1,2}\s*시/.test(s)) score = 3;
+      else if (/\d/.test(s)) score = 2;
+      if (/24시간|휴무|브레이크|주차|웨이팅|예약|포장|영업|오픈/.test(s)) score = Math.max(score, 2);
+      if (/[·,]/.test(s)) score = Math.max(score, 1);
+      if (/전문|인기|유명|테이블링|가성비|로컬/.test(s)) score = Math.max(score, 1);
+      if (score === 0) continue;
+      cand.push({ s: s, score: score, i: i });
+    }
+    cand.sort(function(a, b){ return (b.score - a.score) || (a.i - b.i); });
+    var out = '';
+    for (var j = 0; j < cand.length; j++){
+      var piece = cand[j].s;
+      var next = out ? out + ' · ' + piece : piece;
+      if (next.length > 44){
+        if (!out) out = piece.slice(0, 43) + '…';
+        break;
+      }
+      out = next;
+    }
+    return out;
+  }
+
   function initMap(){
-    if (!window.L) { document.getElementById('map').innerHTML = '<div style="padding:20px;font-size:13px;color:#6b7280">지도를 불러오지 못했어요. 새로고침해 주세요.</div>'; return; }
+    if (!window.L) { document.getElementById('map').innerHTML = '<div style="padding:20px;font-size:13px;color:#858178">지도를 불러오지 못했어요. 새로고침해 주세요.</div>'; return; }
     map = L.map('map', { zoomControl:true, scrollWheelZoom:false }).setView([35.1595, 126.8526], 12);
     map.zoomControl.setPosition('topright');
     // 기본: OpenStreetMap (API 키 불필요) · 실패 시 Esri World Street Map 으로 자동 전환
@@ -258,7 +329,26 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
       if (!switched && errs >= 6) { switched = true; map.removeLayer(osm); esri.addTo(map); }
     });
     osm.addTo(map);
-    layerGroup = L.layerGroup().addTo(map);
+    // 핀이 겹치는 구역은 가게 수를 보여 주는 원형 클러스터로 묶는다 (라이브러리 실패 시 일반 핀으로 대체)
+    hasCluster = (typeof L.markerClusterGroup === 'function');
+    if (hasCluster){
+      layerGroup = L.markerClusterGroup({
+        maxClusterRadius: 52,
+        showCoverageOnHover: false,
+        spiderfyOnMaxZoom: true,
+        disableClusteringAtZoom: 17,
+        removeOutsideVisibleBounds: true,
+        iconCreateFunction: function(cluster){
+          var n = cluster.getChildCount();
+          var k = n >= 40 ? 'k5' : n >= 15 ? 'k4' : n >= 6 ? 'k3' : 'k2';
+          var size = {k2:30, k3:36, k4:42, k5:48}[k];
+          return L.divIcon({ html:'<div class="clu ' + k + '"><span>' + n + '</span></div>', className:'', iconSize:[size,size], iconAnchor:[size/2,size/2] });
+        }
+      });
+      layerGroup.addTo(map);
+    } else {
+      layerGroup = L.layerGroup().addTo(map);
+    }
     meLayer = L.layerGroup().addTo(map);
   }
 
@@ -267,7 +357,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     return items.filter(function(it){
       if (state.view === 'top' && it.verified_tier !== 'top36') return false;
       if (state.view === 'visited' && !it.visited) return false;
-      if (state.count !== 'all' && it.count !== Number(state.count)) return false;
+      if (state.view !== 'visited' && state.count !== 'all' && it.count !== Number(state.count)) return false;
       if (state.cat !== 'all' && it.category !== state.cat) return false;
       if (state.region === '광주' && it.region !== '광주') return false;
       if (state.region === 'other' && it.region === '광주') return false;
@@ -297,16 +387,18 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
 
   function popupHtml(it){
     var addr = stripProvince(it.address);
-    var h = '<div>';
+    var meta = '';
+    if (it.area) meta += esc(it.area);
+    if (addr) meta += (meta ? ' · ' : '') + esc(addr);
+    var ig = (it.visited && it.ig_url) ? it.ig_url : '';
+    var h = '<div class="pop-inner">';
     h += '<div class="pop-name">' + esc(it.name) + '</div>';
-    h += '<div>' + (it.count > 0 ? '<span class="badge ' + countClass(it.count) + '">' + it.count + '명 추천</span> ' : '') + (it.visited ? '<span class="badge visited">🎬 직접 방문</span> ' : '') + '<span class="cat">' + esc(it.category) + '</span></div>';
-    if (it.area || addr) h += '<div class="pop-row">' + (it.area ? '<b>' + esc(it.area) + '</b>' : '') + (it.area && addr ? ' · ' : '') + esc(addr) + '</div>';
-    if (it.note) h += '<div class="pop-note">' + esc(it.note) + '</div>';
-    if (it.users && it.users.length) h += '<div class="pop-users">추천: ' + it.users.map(function(u){return '@'+esc(u);}).join(', ') + '</div>';
-    h += '<a class="pop-btn" href="' + esc(it.naver_url) + '" target="_blank" rel="noopener">네이버 지도 열기 →</a>';
-    if (SHOW_YOUTUBE_BTN && it.visited && it.video_url) h += '<a class="pop-btn vid" href="' + esc(it.video_url) + '" target="_blank" rel="noopener">▶ 유튜브 영상 →</a>';
-    if (it.visited && it.ig_url) h += '<a class="pop-btn ig" href="' + esc(it.ig_url) + '" target="_blank" rel="noopener">▶ 인스타 보기' + (it.ig_count > 1 ? ' +' + (it.ig_count - 1) : '') + ' →</a>';
-    h += '</div>';
+    if (meta) h += '<div class="pop-meta">' + meta + '</div>';
+    h += '<div class="pop-acts' + (ig ? '' : ' single') + '">';
+    h += '<a class="pop-btn nv" href="' + esc(it.naver_url) + '" target="_blank" rel="noopener">네이버 지도</a>';
+    if (SHOW_YOUTUBE_BTN && it.visited && it.video_url) h += '<a class="pop-btn vid" href="' + esc(it.video_url) + '" target="_blank" rel="noopener">유튜브</a>';
+    if (ig) h += '<a class="pop-btn ig" href="' + esc(ig) + '" target="_blank" rel="noopener">' + IG_ICON + '인스타</a>';
+    h += '</div></div>';
     return h;
   }
 
@@ -314,11 +406,11 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     if (it.count < 1 && it.visited){
       return L.divIcon({
         className:'',
-        html:'<div class="pin vis"><span>🎬</span></div>',
-        iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-13]
+        html:'<div class="pin vis"><span>✓</span></div>',
+        iconSize:[26,26], iconAnchor:[13,13], popupAnchor:[0,-11]
       });
     }
-    var size = {5:46,4:40,3:34,2:30,1:22}[Math.min(5,it.count)] || 22;
+    var size = {5:44,4:40,3:34,2:30,1:26}[Math.min(5,it.count)] || 26;
     return L.divIcon({
       className:'',
       html:'<div class="pin ' + countClass(it.count) + '"><span>' + it.count + '</span></div>',
@@ -332,14 +424,17 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     layerGroup.clearLayers();
     markerById = {};
     var pts = [];
+    var markers = [];
     list.forEach(function(it){
       if (it.lat == null || it.lng == null) return;
       var m = L.marker([it.lat, it.lng], { icon:pinIcon(it), title:it.name, keyboard:false });
-      m.bindPopup(popupHtml(it), { maxWidth:280, autoPanPadding:[16,16] });
-      m.addTo(layerGroup);
+      m.bindPopup(popupHtml(it), { maxWidth:240, minWidth:0, autoPanPaddingTopLeft:[12,44], autoPanPaddingBottomRight:[12,34], className:'mp-pop' });
+      markers.push(m);
       markerById[it.id] = m;
       pts.push([it.lat, it.lng]);
     });
+    if (hasCluster) layerGroup.addLayers(markers);
+    else markers.forEach(function(m){ m.addTo(layerGroup); });
     if (pts.length) {
       // 기본 뷰는 광주 중심 유지: 전국 직접 방문 지점이 섞여도 광주권 지점으로 먼저 맞춘다
       var gwangju = list.filter(function(it){ return it.lat != null && it.region === '광주'; }).map(function(it){ return [it.lat, it.lng]; });
@@ -355,26 +450,24 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
 
   function cardHtml(it){
     var addr = stripProvince(it.address);
+    var h = '<div class="card" role="button" tabindex="0" data-id="' + esc(it.id) + '">';
+    h += '<div class="card-top"><span class="name">' + esc(it.name) + '</span>';
+    if (it.count > 0) h += '<span class="badge cnt ' + countClass(it.count) + '">' + it.count + '회 추천</span>';
+    if (it.visited) h += '<span class="badge vis">직접 방문</span>';
+    h += '<span class="cat">' + esc(it.category) + '</span>';
+    if (it.lat == null) h += '<span class="cat np">지도 핀 없음</span>';
+    h += '</div>';
     var meta = '';
     if (it.area) meta += '<span class="area">' + esc(it.area) + '</span>';
-    if (addr) meta += (meta ? ' · ' : '') + '<span class="addr">' + esc(addr) + '</span>';
-    var h = '<div class="card" role="button" tabindex="0" data-id="' + esc(it.id) + '">';
-    if (it.count > 0) h += '<div class="rank ' + countClass(it.count) + '">' + it.count + '</div>';
-    else h += '<div class="rank vis">🎬</div>';
-    h += '<div class="card-main">';
-    h += '<div class="card-top"><span class="name">' + esc(it.name) + '</span>';
-    if (it.count > 0) h += '<span class="badge ' + countClass(it.count) + '">' + it.count + '명 추천</span>';
-    if (it.visited) h += '<span class="badge visited">🎬 직접 방문</span>';
-    h += '<span class="cat">' + esc(it.category) + '</span></div>';
+    if (addr) meta += (meta ? '<span class="dot"> · </span>' : '') + '<span class="addr">' + esc(addr) + '</span>';
     if (meta) h += '<div class="meta">' + meta + '</div>';
-    if (it.note) h += '<div class="note">' + esc(it.note) + '</div>';
-    if (it.users && it.users.length) h += '<div class="users">추천: ' + it.users.map(function(u){return '@'+esc(u);}).join(', ') + '</div>';
-    h += '</div>';
-    h += '<div class="card-actions">';
-    h += '<a class="nv" href="' + esc(it.naver_url) + '" target="_blank" rel="noopener" data-stop="1">네이버 지도 →</a>';
-    if (SHOW_YOUTUBE_BTN && it.visited && it.video_url) h += '<a class="vid" href="' + esc(it.video_url) + '" target="_blank" rel="noopener" data-stop="1" title="' + esc(it.video_title) + '">▶ 유튜브' + (it.video_count > 1 ? ' +' + (it.video_count - 1) : '') + ' →</a>';
-    if (it.visited && it.ig_url) h += '<a class="vid ig" href="' + esc(it.ig_url) + '" target="_blank" rel="noopener" data-stop="1" title="' + esc(it.ig_title || '인스타그램에서 보기') + '">▶ 인스타 보기' + (it.ig_count > 1 ? ' +' + (it.ig_count - 1) : '') + '</a>';
-    if (it.lat == null) h += '<span class="nocoord">좌표 미확인</span>';
+    var info = cleanNote(it);
+    if (info) h += '<div class="info">' + esc(info) + '</div>';
+    var ig = (it.visited && it.ig_url) ? it.ig_url : '';
+    h += '<div class="acts' + (ig ? '' : ' single') + '">';
+    h += '<a class="btn nv" href="' + esc(it.naver_url) + '" target="_blank" rel="noopener" data-stop="1">네이버 지도</a>';
+    if (SHOW_YOUTUBE_BTN && it.visited && it.video_url) h += '<a class="btn vid" href="' + esc(it.video_url) + '" target="_blank" rel="noopener" data-stop="1">유튜브</a>';
+    if (ig) h += '<a class="btn ig" href="' + esc(ig) + '" target="_blank" rel="noopener" data-stop="1" aria-label="인스타그램에서 보기">' + IG_ICON + '인스타 보기</a>';
     h += '</div></div>';
     return h;
   }
@@ -400,22 +493,49 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     if (!it) return;
     var m = markerById[id];
     if (m && map){
-      map.setView([it.lat, it.lng], Math.max(map.getZoom(), 16), { animate:true });
-      m.openPopup();
-      var mapEl = document.querySelector('.map-wrap');
-      if (mapEl) mapEl.scrollIntoView({behavior:'smooth', block:'nearest'});
+      if (hasCluster && layerGroup.zoomToShowLayer && !m._icon){
+        // 클러스터에 묶여 있으면 펼쳐질 때까지 확대한 뒤 팝업을 연다
+        layerGroup.zoomToShowLayer(m, function(){
+          if (map.getZoom() < 16) map.setView([it.lat, it.lng], 16, { animate:true });
+          m.openPopup();
+        });
+      } else {
+        map.setView([it.lat, it.lng], Math.max(map.getZoom(), 16), { animate:true });
+        m.openPopup();
+      }
       if (window.innerWidth < 900) {
         var mw = document.querySelector('.map-wrap');
         var hh = document.querySelector('header.top').offsetHeight;
-        var sy = mw.getBoundingClientRect().top + window.pageYOffset - hh - 6;
+        var sy = mw.getBoundingClientRect().top + window.pageYOffset - hh - 8;
         window.scrollTo({ top: Math.max(0, sy), behavior:'smooth' });
       }
     }
   }
 
+  function setView(v){
+    state.view = v;
+    [['top', document.getElementById('view-top')], ['all', document.getElementById('view-all')], ['visited', document.getElementById('view-visited')]].forEach(function(p){
+      var on = p[0] === v;
+      p[1].classList.toggle('on', on);
+      p[1].setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    // 추천 횟수 필터는 검증 TOP·전체 탭에서만 표시 (직접 방문 화면은 간결하게)
+    document.getElementById('countwrap').hidden = (v === 'visited');
+    if (v === 'visited') setCountChips('all');
+    syncHdr();
+    render();
+  }
+
+  function setCountChips(v){
+    state.count = v;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function(x){
+      x.classList.toggle('on', x.getAttribute('data-count') === v);
+    });
+  }
+
   function setupEvents(){
     document.getElementById('cards').addEventListener('click', function(e){
-      if (e.target.closest('a')) return; // 네이버 링크는 그대로
+      if (e.target.closest('a')) return; // 네이버·인스타 링크는 그대로
       var card = e.target.closest('.card'); if (!card) return;
       onCardActivate(card);
     });
@@ -426,15 +546,6 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
       e.preventDefault(); onCardActivate(card);
     });
     var vt = document.getElementById('view-top'), va = document.getElementById('view-all'), vv = document.getElementById('view-visited');
-    function setView(v){
-      state.view = v;
-      [['top', vt], ['all', va], ['visited', vv]].forEach(function(p){
-        var on = p[0] === v;
-        p[1].classList.toggle('on', on);
-        p[1].setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      render();
-    }
     vt.addEventListener('click', function(){ setView('top'); });
     va.addEventListener('click', function(){ setView('all'); });
     vv.addEventListener('click', function(){ setView('visited'); });
@@ -444,11 +555,10 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
       Array.prototype.forEach.call(regrow.querySelectorAll('[data-region]'), function(x){ x.classList.remove('on'); });
       b.classList.add('on'); state.region = b.getAttribute('data-region'); render();
     });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function(b){
-      b.addEventListener('click', function(){
-        Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function(x){x.classList.remove('on');});
-        b.classList.add('on'); state.count = b.getAttribute('data-count'); render();
-      });
+    var countrow = document.getElementById('countrow');
+    countrow.addEventListener('click', function(e){
+      var b = e.target.closest('[data-count]'); if (!b) return;
+      setCountChips(b.getAttribute('data-count')); render();
     });
     var catrow = document.getElementById('catrow');
     catrow.addEventListener('click', function(e){
@@ -473,23 +583,25 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     });
   }
 
+  function syncHdr(){
+    var h = document.querySelector('header.top');
+    if (h) document.documentElement.style.setProperty('--hdr', h.offsetHeight + 'px');
+    var f = document.querySelector('.filters');
+    if (f) document.documentElement.style.setProperty('--filt', f.offsetHeight + 'px');
+  }
+
   function fillMeta(meta){
-    var s = meta.stats || {};
     var visitedItems = items.filter(function(i){ return i.visited; });
-    var ytItems = visitedItems.filter(function(i){ return !!i.video_url; });
-    var igItems = visitedItems.filter(function(i){ return !!i.ig_url; });
-    if (s.user_comments && s.unique_users){
-      document.getElementById('subline').textContent = '스레드 댓글 ' + s.user_comments + '개(' + s.unique_users + '명) 검증 맛집 + 직접 방문 ' + visitedItems.length + '곳 (' + (SHOW_YOUTUBE_BTN ? '유튜브 ' + ytItems.length + ' · ' : '') + '인스타 ' + igItems.length + ') · 2027-01-02 기준';
-    }
-    document.getElementById('pill-total').textContent = '총 ' + items.length + '곳';
-    document.getElementById('pill-top').textContent = '2회+ 검증 ' + items.filter(function(i){return i.verified_tier==='top36';}).length + '곳';
-    document.getElementById('pill-visited').textContent = '🎬 직접 방문 ' + visitedItems.length + '곳';
-    document.getElementById('pill-coord').textContent = '지도 좌표 확인 ' + items.filter(function(i){return i.lat != null;}).length + '곳';
-    document.getElementById('view-all').textContent = '전체 ' + items.length + '곳';
-    document.getElementById('view-visited').textContent = '🎬 직접 방문 ' + visitedItems.length + '곳';
+    var threadsItems = items.filter(function(i){ return !i.visited; });
+    var topItems = items.filter(function(i){ return i.verified_tier === 'top36'; });
+    document.getElementById('subline').textContent = '직접 방문 ' + visitedItems.length + ' · 스레드 검증 ' + threadsItems.length + ' · 총 ' + items.length + '곳';
+    document.getElementById('view-visited').textContent = '직접 방문 ' + visitedItems.length;
+    document.getElementById('view-top').textContent = '검증 TOP ' + topItems.length;
+    document.getElementById('view-all').textContent = '전체 ' + items.length;
     var catrow = document.getElementById('catrow');
     (meta.categories || []).forEach(function(c){
       var b = document.createElement('button');
+      b.type = 'button';
       b.className = 'chip'; b.setAttribute('data-cat', c); b.textContent = c;
       catrow.appendChild(b);
     });
@@ -498,6 +610,8 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
   function boot(){
     initMap();
     setupEvents();
+    syncHdr();
+    window.addEventListener('resize', syncHdr);
     fetch('restaurants.json', { cache:'no-cache' })
       .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function(d){
@@ -505,6 +619,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
         items = (d.restaurants || []).map(function(x, i){ x._idx = i; return x; });
         fillMeta(d.meta || {});
         render();
+        syncHdr();
       })
       .catch(function(err){
         document.getElementById('listcount').textContent = '데이터를 불러오지 못했어요';
