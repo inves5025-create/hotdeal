@@ -224,6 +224,8 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
 <script>
 (function(){
   'use strict';
+  // 카드·팝업 버튼 스위치: 유튜브 버튼은 일단 숨김(데이터는 restaurants.json에 그대로 보존). true로 바꾸면 다시 표시된다.
+  var SHOW_YOUTUBE_BTN = false;
   var state = { view:'visited', count:'all', cat:'all', region:'all', q:'' };
   var DATA = null, items = [];
   var map, layerGroup, meLayer = null, meMarker = null;
@@ -302,7 +304,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     if (it.note) h += '<div class="pop-note">' + esc(it.note) + '</div>';
     if (it.users && it.users.length) h += '<div class="pop-users">추천: ' + it.users.map(function(u){return '@'+esc(u);}).join(', ') + '</div>';
     h += '<a class="pop-btn" href="' + esc(it.naver_url) + '" target="_blank" rel="noopener">네이버 지도 열기 →</a>';
-    if (it.visited && it.video_url) h += '<a class="pop-btn vid" href="' + esc(it.video_url) + '" target="_blank" rel="noopener">▶ 유튜브 영상 →</a>';
+    if (SHOW_YOUTUBE_BTN && it.visited && it.video_url) h += '<a class="pop-btn vid" href="' + esc(it.video_url) + '" target="_blank" rel="noopener">▶ 유튜브 영상 →</a>';
     if (it.visited && it.ig_url) h += '<a class="pop-btn ig" href="' + esc(it.ig_url) + '" target="_blank" rel="noopener">▶ 인스타 보기' + (it.ig_count > 1 ? ' +' + (it.ig_count - 1) : '') + ' →</a>';
     h += '</div>';
     return h;
@@ -370,7 +372,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     h += '</div>';
     h += '<div class="card-actions">';
     h += '<a class="nv" href="' + esc(it.naver_url) + '" target="_blank" rel="noopener" data-stop="1">네이버 지도 →</a>';
-    if (it.visited && it.video_url) h += '<a class="vid" href="' + esc(it.video_url) + '" target="_blank" rel="noopener" data-stop="1" title="' + esc(it.video_title) + '">▶ 유튜브' + (it.video_count > 1 ? ' +' + (it.video_count - 1) : '') + ' →</a>';
+    if (SHOW_YOUTUBE_BTN && it.visited && it.video_url) h += '<a class="vid" href="' + esc(it.video_url) + '" target="_blank" rel="noopener" data-stop="1" title="' + esc(it.video_title) + '">▶ 유튜브' + (it.video_count > 1 ? ' +' + (it.video_count - 1) : '') + ' →</a>';
     if (it.visited && it.ig_url) h += '<a class="vid ig" href="' + esc(it.ig_url) + '" target="_blank" rel="noopener" data-stop="1" title="' + esc(it.ig_title || '인스타그램에서 보기') + '">▶ 인스타 보기' + (it.ig_count > 1 ? ' +' + (it.ig_count - 1) : '') + '</a>';
     if (it.lat == null) h += '<span class="nocoord">좌표 미확인</span>';
     h += '</div></div>';
@@ -477,7 +479,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     var ytItems = visitedItems.filter(function(i){ return !!i.video_url; });
     var igItems = visitedItems.filter(function(i){ return !!i.ig_url; });
     if (s.user_comments && s.unique_users){
-      document.getElementById('subline').textContent = '스레드 댓글 ' + s.user_comments + '개(' + s.unique_users + '명) 검증 맛집 + 직접 방문 ' + visitedItems.length + '곳 (유튜브 ' + ytItems.length + ' · 인스타 ' + igItems.length + ') · 2027-01-02 기준';
+      document.getElementById('subline').textContent = '스레드 댓글 ' + s.user_comments + '개(' + s.unique_users + '명) 검증 맛집 + 직접 방문 ' + visitedItems.length + '곳 (' + (SHOW_YOUTUBE_BTN ? '유튜브 ' + ytItems.length + ' · ' : '') + '인스타 ' + igItems.length + ') · 2027-01-02 기준';
     }
     document.getElementById('pill-total').textContent = '총 ' + items.length + '곳';
     document.getElementById('pill-top').textContent = '2회+ 검증 ' + items.filter(function(i){return i.verified_tier==='top36';}).length + '곳';
