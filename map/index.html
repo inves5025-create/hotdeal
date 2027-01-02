@@ -150,19 +150,19 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     <h1>🍜 진짜 검증된 광주 맛집 지도</h1>
     <p class="sub" id="subline">스레드 댓글 144개(120명) 집계 · 2026-12-26 기준</p>
     <div class="stat-inline">
-      <span class="stat-pill" id="pill-total">총 220곳</span>
+      <span class="stat-pill" id="pill-total">총 319곳</span>
       <span class="stat-pill hot" id="pill-top">2회+ 검증 37곳</span>
-      <span class="stat-pill vis" id="pill-visited">🎬 직접 방문 0곳</span>
-      <span class="stat-pill" id="pill-coord">지도 좌표 확인 193곳</span>
+      <span class="stat-pill vis" id="pill-visited">🎬 직접 방문 100곳</span>
+      <span class="stat-pill" id="pill-coord">지도 좌표 확인 284곳</span>
       <a class="threads-cta" href="https://www.threads.com/@_j_choice/post/DhUO67KklKC" target="_blank" rel="noopener noreferrer">🧵 스레드 원글 보기 · 맛집 추가 추천 →</a>
     </div>
   </div>
   <div class="controls">
     <div class="row">
       <div class="seg" role="tablist" aria-label="보기 전환">
-        <button id="view-top" class="on" role="tab" aria-selected="true">🔥 검증 TOP 37 (2회+)</button>
-        <button id="view-all" role="tab" aria-selected="false">전체 220곳</button>
-        <button id="view-visited" role="tab" aria-selected="false">🎬 직접 방문 영상</button>
+        <button id="view-visited" class="on" role="tab" aria-selected="true">🎬 직접 방문 100곳</button>
+        <button id="view-top" role="tab" aria-selected="false">🔥 검증 TOP 37 (2회+)</button>
+        <button id="view-all" role="tab" aria-selected="false">전체 319곳</button>
       </div>
       <div class="search-wrap">
         <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="가게명·동네·메모 검색" aria-label="가게명·동네·메모 검색">
@@ -221,7 +221,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
 <script>
 (function(){
   'use strict';
-  var state = { view:'top', count:'all', cat:'all', region:'all', q:'' };
+  var state = { view:'visited', count:'all', cat:'all', region:'all', q:'' };
   var DATA = null, items = [];
   var map, layerGroup, meLayer = null, meMarker = null;
 
