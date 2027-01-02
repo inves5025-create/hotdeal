@@ -138,6 +138,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
 .pop-users{font-size:11.5px;color:var(--muted);margin-top:4px}
 .pop-btn{display:block;margin-top:10px;background:var(--accent);color:#fff;text-align:center;font-weight:800;font-size:14px;padding:10px 12px;border-radius:10px;text-decoration:none}
 .pop-btn.vid{background:#0f766e;margin-top:6px}
+.leaflet-popup-content a.pop-btn{color:#fff}
 .leaflet-popup-content-wrapper{border-radius:12px}
 .me-dot{width:16px;height:16px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 3px rgba(37,99,235,.25)}
 </style>
@@ -194,7 +195,7 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
     <div class="map-wrap">
       <div id="map" role="application" aria-label="광주 맛집 지도"></div>
       <button class="loc-btn" id="locbtn" type="button">📍 내 위치 보기</button>
-      <span class="map-hint">핀 숫자 = 추천 횟수</span>
+      <span class="map-hint">핀 숫자 = 추천 횟수 · 🎬 = 직접 방문</span>
     </div>
   </section>
 
@@ -395,7 +396,12 @@ footer.foot .credit{margin-top:2px;font-size:11.5px}
       m.openPopup();
       var mapEl = document.querySelector('.map-wrap');
       if (mapEl) mapEl.scrollIntoView({behavior:'smooth', block:'nearest'});
-      if (window.innerWidth < 900) window.scrollTo({ top: document.querySelector('header.top').offsetHeight - 2, behavior:'smooth' });
+      if (window.innerWidth < 900) {
+        var mw = document.querySelector('.map-wrap');
+        var hh = document.querySelector('header.top').offsetHeight;
+        var sy = mw.getBoundingClientRect().top + window.pageYOffset - hh - 6;
+        window.scrollTo({ top: Math.max(0, sy), behavior:'smooth' });
+      }
     }
   }
 
